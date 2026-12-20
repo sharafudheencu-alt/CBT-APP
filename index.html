@@ -4,22 +4,40 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>INICET-CBT Q-BANK</title>
+  <!-- Early theme hydration: prevents white flash on reload -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("inicet_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (_) {}
+    })();
+  </script>
   <style>
     /* ==========================================================================
-       DESIGN TOKENS & RESET (Zero External Dependencies)
+       DESIGN TOKENS — LIGHT & DARK MODE (Zero External Dependencies)
        ========================================================================== */
     :root {
+      color-scheme: light;
       --navy: #0f2942;
       --navy-dark: #091a2b;
       --navy-light: #1a3f63;
-      --navy-soft: #e6eef5;
+      --heading: #0f2942;
       --primary: #1d4ed8;
       --primary-hover: #1e40af;
       --primary-soft: #eff6ff;
+      --primary-ring: rgba(29, 78, 216, 0.16);
+
+      --topbar-grad: linear-gradient(135deg, #0f2942 0%, #1a3f63 100%);
+      --hero-grad: linear-gradient(135deg, #0f2942 0%, #1a3f63 100%);
+      --exam-bar-bg: #091a2b;
 
       --bg: #f1f5f9;
       --surface: #ffffff;
       --surface-alt: #f8fafc;
+      --surface-hover: #f1f5f9;
       --border: #cbd5e1;
       --border-light: #e2e8f0;
 
@@ -32,15 +50,18 @@
       --green-dark: #15803d;
       --green-soft: #f0fdf4;
       --green-border: #86efac;
+      --green-text: #14532d;
 
       --red: #dc2626;
       --red-dark: #b91c1c;
       --red-soft: #fef2f2;
       --red-border: #fca5a5;
+      --red-text: #7f1d1d;
 
       --amber: #d97706;
       --amber-soft: #fffbeb;
       --amber-border: #fcd34d;
+      --amber-text: #92400e;
 
       --purple: #7c3aed;
       --purple-dark: #6d28d9;
@@ -51,17 +72,119 @@
       --blue-soft: #eff6ff;
       --blue-border: #93c5fd;
 
-      --teal: #0f766e;
-      --teal-soft: #f0fdfa;
-      --teal-border: #5eead4;
+      --pill-subj-bg: #e0f2fe;
+      --pill-subj-fg: #0369a1;
+      --pill-subj-bd: #bae6fd;
+
+      --pill-topic-bg: #f1f5f9;
+      --pill-topic-fg: #334155;
+      --pill-topic-bd: #cbd5e1;
+
+      --pill-conf-bg: #f0f9ff;
+      --pill-conf-fg: #075985;
+      --pill-conf-bd: #bae6fd;
+
+      --pill-img-bg: #fef9c3;
+      --pill-img-fg: #854d0e;
+      --pill-img-bd: #fde047;
 
       --gray-tile: #e2e8f0;
+      --gray-tile-border: #cbd5e1;
+      --track-bg: #e2e8f0;
+      --elim-bg: #fee2e2;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --daily-bg: linear-gradient(135deg, #fff7ed 0%, #fef2f2 100%);
+      --daily-border: #fdba74;
 
       --radius: 12px;
       --radius-sm: 8px;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
       --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.1);
       --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.28);
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --navy: #1e3a5f;
+      --navy-dark: #0a101d;
+      --navy-light: #274c77;
+      --heading: #e2e8f0;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-ring: rgba(96, 165, 250, 0.28);
+
+      --topbar-grad: linear-gradient(135deg, #0b1322 0%, #16243d 100%);
+      --hero-grad: linear-gradient(135deg, #0f1b2e 0%, #1a2d4a 100%);
+      --exam-bar-bg: #090f1a;
+
+      --bg: #0b111d;
+      --surface: #131b2b;
+      --surface-alt: #1a2438;
+      --surface-hover: #212e47;
+      --border: #2c3a54;
+      --border-light: #222f45;
+
+      --text: #e2e8f0;
+      --text-muted: #a6b4c8;
+      --text-subtle: #8293ab;
+
+      /* Desaturated, crisp dark-mode accents */
+      --green: #22c55e;
+      --green-dark: #4ade80;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --green-border: rgba(74, 222, 128, 0.42);
+      --green-text: #bbf7d0;
+
+      --red: #ef4444;
+      --red-dark: #f87171;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(248, 113, 113, 0.42);
+      --red-text: #fecaca;
+
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(251, 191, 36, 0.42);
+      --amber-text: #fde68a;
+
+      --purple: #8b5cf6;
+      --purple-dark: #c4b5fd;
+      --purple-soft: rgba(139, 92, 246, 0.16);
+      --purple-border: rgba(196, 181, 253, 0.42);
+
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.15);
+      --blue-border: rgba(96, 165, 250, 0.45);
+
+      --pill-subj-bg: rgba(56, 189, 248, 0.15);
+      --pill-subj-fg: #7dd3fc;
+      --pill-subj-bd: rgba(56, 189, 248, 0.35);
+
+      --pill-topic-bg: #1e293b;
+      --pill-topic-fg: #cbd5e1;
+      --pill-topic-bd: #334155;
+
+      --pill-conf-bg: rgba(56, 189, 248, 0.14);
+      --pill-conf-fg: #bae6fd;
+      --pill-conf-bd: rgba(56, 189, 248, 0.32);
+
+      --pill-img-bg: rgba(250, 204, 21, 0.14);
+      --pill-img-fg: #fde047;
+      --pill-img-bd: rgba(250, 204, 21, 0.35);
+
+      --gray-tile: #24324a;
+      --gray-tile-border: #384967;
+      --track-bg: #24324a;
+      --elim-bg: rgba(239, 68, 68, 0.22);
+      --code-bg: #070b14;
+      --code-fg: #e2e8f0;
+      --daily-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, rgba(239, 68, 68, 0.13) 100%);
+      --daily-border: rgba(251, 146, 60, 0.42);
+
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.32);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.44);
+      --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.65);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -77,6 +200,16 @@
       overflow-x: hidden;
     }
 
+    body.theme-ready,
+    body.theme-ready .card,
+    body.theme-ready .card-header,
+    body.theme-ready .opt-row,
+    body.theme-ready .input,
+    body.theme-ready .select,
+    body.theme-ready .textarea {
+      transition: background-color 0.2s ease, color 0.18s ease, border-color 0.2s ease;
+    }
+
     button, input, select, textarea { font-family: inherit; }
     .hidden { display: none !important; }
     .tabular { font-variant-numeric: tabular-nums; }
@@ -88,7 +221,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      background: var(--topbar-grad);
       color: #fff;
       border-bottom: 3px solid #38bdf8;
       box-shadow: var(--shadow-md);
@@ -158,10 +291,25 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
       cursor: pointer;
       transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .nav-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.22); color: #fff; }
-    .nav-btn.active { background: #fff; color: var(--navy); border-color: #fff; }
+    .nav-btn.active { background: #fff; color: #0f2942; border-color: #fff; }
     .nav-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .sync-dot.synced { background: #4ade80; box-shadow: 0 0 6px rgba(74, 222, 128, 0.8); }
+    .sync-dot.syncing { background: #38bdf8; animation: pulse 0.9s infinite; }
+    .sync-dot.error { background: #f87171; }
 
     /* ==========================================================================
        SHARED COMPONENTS: BUTTONS, CARDS, INPUTS, PILLS
@@ -195,7 +343,7 @@
       margin: 0;
       font-size: 0.96rem;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--heading);
     }
 
     .card-body { padding: 16px; }
@@ -225,15 +373,17 @@
     .btn-navy:hover:not(:disabled) { background: var(--navy-light); }
     .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
     .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
-    .btn-green { background: var(--green); color: #fff; border-color: var(--green-dark); }
-    .btn-green:hover:not(:disabled) { background: var(--green-dark); }
-    .btn-purple { background: var(--purple); color: #fff; border-color: var(--purple); }
-    .btn-purple:hover:not(:disabled) { background: var(--purple-dark); }
-    .btn-purple-outline { background: var(--purple-soft); color: var(--purple-dark); border-color: var(--purple); }
-    .btn-purple-outline:hover:not(:disabled) { background: #ede9fe; }
-    .btn-secondary { background: #fff; color: var(--text); border-color: var(--border); }
-    .btn-secondary:hover:not(:disabled) { background: var(--surface-alt); border-color: #94a3b8; }
-    .btn-danger-outline { background: #fff; color: var(--red); border-color: var(--red-border); }
+    .btn-green { background: #16a34a; color: #fff; border-color: #15803d; }
+    .btn-green:hover:not(:disabled) { background: #15803d; }
+    .btn-amber { background: #ea580c; color: #fff; border-color: #c2410c; }
+    .btn-amber:hover:not(:disabled) { background: #c2410c; }
+    .btn-purple { background: #7c3aed; color: #fff; border-color: #7c3aed; }
+    .btn-purple:hover:not(:disabled) { background: #6d28d9; }
+    .btn-purple-outline { background: var(--surface); color: var(--purple-dark); border-color: var(--purple); }
+    .btn-purple-outline.active { background: #7c3aed; color: #fff; }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--text-subtle); }
+    .btn-danger-outline { background: var(--surface); color: var(--red-dark); border-color: var(--red-border); }
     .btn-danger-outline:hover:not(:disabled) { background: var(--red-soft); }
     .btn-ghost-light { background: rgba(255, 255, 255, 0.14); color: #fff; border-color: rgba(255, 255, 255, 0.28); }
     .btn-ghost-light:hover:not(:disabled) { background: rgba(255, 255, 255, 0.24); }
@@ -246,12 +396,12 @@
       border-radius: var(--radius-sm);
       font-size: 0.88rem;
       color: var(--text);
-      background: #fff;
+      background: var(--surface);
     }
     .input:focus, .select:focus, .textarea:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15);
+      box-shadow: 0 0 0 2px var(--primary-ring);
     }
     .textarea { min-height: 68px; resize: vertical; }
 
@@ -266,16 +416,15 @@
       border: 1px solid transparent;
       white-space: nowrap;
     }
-    .pill-subject { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
-    .pill-topic { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .pill-subject { background: var(--pill-subj-bg); color: var(--pill-subj-fg); border-color: var(--pill-subj-bd); }
+    .pill-topic { background: var(--pill-topic-bg); color: var(--pill-topic-fg); border-color: var(--pill-topic-bd); }
     .pill-correct { background: var(--green-soft); color: var(--green-dark); border-color: var(--green-border); }
     .pill-incorrect { background: var(--red-soft); color: var(--red-dark); border-color: var(--red-border); }
-    .pill-unanswered { background: var(--amber-soft); color: #b45309; border-color: var(--amber-border); }
+    .pill-unanswered { background: var(--amber-soft); color: var(--amber-text); border-color: var(--amber-border); }
     .pill-marked { background: var(--purple-soft); color: var(--purple-dark); border-color: var(--purple-border); }
-    .pill-conf { background: #f0f9ff; color: #075985; border-color: #bae6fd; }
-    .pill-img { background: #fef9c3; color: #854d0e; border-color: #fde047; }
-    .pill-pyq { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
-    .pill-qid { background: #f8fafc; color: #475569; border-color: #cbd5e1; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .pill-conf { background: var(--pill-conf-bg); color: var(--pill-conf-fg); border-color: var(--pill-conf-bd); }
+    .pill-img { background: var(--pill-img-bg); color: var(--pill-img-fg); border-color: var(--pill-img-bd); }
+    .pill-freq { background: var(--red-soft); color: var(--red-dark); border-color: var(--red-border); }
 
     .check-row {
       display: inline-flex;
@@ -290,14 +439,15 @@
     .check-row input { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
 
     /* ==========================================================================
-       TAB 1: CUSTOM TEST BUILDER
+       TAB 1: CUSTOM TEST BUILDER & DAILY 20 WEAK SPOTS BANNER
        ========================================================================== */
     .status-hero {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      background: var(--hero-grad);
       color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: var(--radius);
       padding: 18px 20px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -309,7 +459,7 @@
       flex-wrap: wrap;
     }
 
-    .status-hero h2 { margin: 0 0 4px; font-size: 1.18rem; }
+    .status-hero h2 { margin: 0 0 4px; font-size: 1.18rem; color: #fff; }
     .status-hero p { margin: 0; font-size: 0.84rem; color: #cbd5e1; max-width: 68ch; }
 
     .import-actions {
@@ -322,7 +472,7 @@
 
     .stats-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
       gap: 8px;
       margin-top: 14px;
     }
@@ -332,7 +482,7 @@
       border-radius: 8px;
       padding: 8px 10px;
     }
-    .mini-stat-val { font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
+    .mini-stat-val { font-size: 1.05rem; font-weight: 800; line-height: 1.2; color: #fff; }
     .mini-stat-lbl { font-size: 0.68rem; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.04em; }
 
     .progress-wrap {
@@ -357,9 +507,52 @@
       transition: width 0.15s ease;
     }
 
+    /* Daily 20 Frequently Wrong Banner */
+    .daily20-card {
+      background: var(--daily-bg);
+      border: 1.5px solid var(--daily-border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .daily20-info h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--heading);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .daily20-info p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      max-width: 72ch;
+    }
+    .daily20-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .daily20-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .builder-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
       gap: 16px;
       align-items: start;
     }
@@ -376,7 +569,7 @@
       border-radius: 8px;
       border: 1.5px solid var(--border);
       background: var(--surface-alt);
-      color: var(--navy);
+      color: var(--heading);
       font-weight: 700;
       font-size: 0.85rem;
       cursor: pointer;
@@ -387,69 +580,28 @@
       line-height: 1.15;
     }
     .preset-pill small { font-size: 0.68rem; font-weight: 500; color: var(--text-subtle); }
-    .preset-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .preset-pill.active small { color: #bae6fd; }
+    .preset-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .preset-pill.active small { color: #dbeafe; }
 
     .pool-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
-      margin-bottom: 12px;
-    }
-    .pool-pill {
-      min-height: 36px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      color: var(--text-muted);
-      font-size: 0.79rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .pool-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    /* Quick Tag Toggles (Image-Based & PYQ) */
-    .quick-tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
       margin-bottom: 14px;
     }
-    .qtag-btn {
+    .pool-pill {
       min-height: 38px;
-      padding: 6px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
       border: 1.5px solid var(--border);
-      background: #fff;
-      color: var(--text);
+      background: var(--surface);
+      color: var(--text-muted);
       font-size: 0.8rem;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.14s ease;
     }
-    .qtag-btn .cnt {
-      font-size: 0.72rem;
-      font-weight: 700;
-      opacity: 0.78;
-    }
-    .qtag-btn[data-qtag="image"].active {
-      background: #fef08a;
-      border-color: #ca8a04;
-      color: #713f12;
-    }
-    .qtag-btn[data-qtag="pyq"].active {
-      background: var(--teal);
-      border-color: var(--teal);
-      color: #fff;
-    }
-    .qtag-btn[data-qtag="pyq"].active .cnt { color: #ccfbf1; opacity: 1; }
+    .pool-pill:hover { border-color: var(--primary); color: var(--text); }
+    .pool-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .form-row-2 {
       display: grid;
@@ -498,7 +650,7 @@
       padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--surface);
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--text);
@@ -506,6 +658,7 @@
       user-select: none;
     }
     .sel-chip.selected { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-hover); }
+    html[data-theme="dark"] .sel-chip.selected { color: #93c5fd; }
     .sel-chip .cnt { font-size: 0.7rem; color: var(--text-subtle); font-weight: 700; }
 
     .start-footer {
@@ -520,10 +673,10 @@
     }
 
     /* ==========================================================================
-       TAB 2: CBT EXAM WINDOW (Desktop 2-col, Mobile full-width + drawer)
+       TAB 2: CBT EXAM WINDOW
        ========================================================================== */
     .exam-topbar {
-      background: var(--navy-dark);
+      background: var(--exam-bar-bg);
       color: #fff;
       padding: 8px 14px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
@@ -536,6 +689,17 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
+    }
+    .exam-progress-strip {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.12);
+      width: 100%;
+    }
+    .exam-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #38bdf8;
+      transition: width 0.2s ease;
     }
     .timer-chip {
       display: inline-flex;
@@ -555,7 +719,7 @@
     .exam-workspace {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 14px 14px 96px;
+      padding: 14px 14px 90px;
       display: grid;
       grid-template-columns: minmax(0, 1fr) 316px;
       gap: 16px;
@@ -565,7 +729,7 @@
     .paused-banner {
       background: var(--amber-soft);
       border-bottom: 1px solid var(--amber-border);
-      color: #92400e;
+      color: var(--amber-text);
       padding: 10px 16px;
       font-size: 0.85rem;
       font-weight: 600;
@@ -599,6 +763,7 @@
       max-height: 300px;
       border-radius: 6px;
       cursor: zoom-in;
+      background: #ffffff;
     }
     .q-img-cap {
       font-size: 0.76rem;
@@ -613,14 +778,15 @@
       align-items: stretch;
       border: 1.5px solid var(--border);
       border-radius: 10px;
-      background: #fff;
+      background: var(--surface);
       overflow: hidden;
       transition: all 0.12s ease;
     }
-    .opt-row.selected { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.14); }
-    .opt-row.correct-reveal { border-color: var(--green); background: var(--green-soft); }
-    .opt-row.wrong-reveal { border-color: var(--red); background: var(--red-soft); }
-    .opt-row.eliminated .opt-text { text-decoration: line-through; color: #94a3b8; }
+    .opt-row:hover { border-color: var(--text-subtle); }
+    .opt-row.selected { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 2px var(--primary-ring); }
+    .opt-row.correct-reveal { border-color: var(--green); background: var(--green-soft); color: var(--green-text); }
+    .opt-row.wrong-reveal { border-color: var(--red); background: var(--red-soft); color: var(--red-text); }
+    .opt-row.eliminated .opt-text { text-decoration: line-through; color: var(--text-subtle); opacity: 0.7; }
     .opt-row.eliminated .opt-letter { opacity: 0.45; }
 
     .opt-main {
@@ -642,32 +808,32 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      border: 1.5px solid #94a3b8;
+      border: 1.5px solid var(--border);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 0.82rem;
       font-weight: 700;
       color: var(--text-muted);
-      background: #fff;
+      background: var(--surface-alt);
       flex-shrink: 0;
     }
     .opt-row.selected .opt-letter { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .opt-row.correct-reveal .opt-letter { background: var(--green); border-color: var(--green); color: #fff; }
-    .opt-row.wrong-reveal .opt-letter { background: var(--red); border-color: var(--red); color: #fff; }
+    .opt-row.correct-reveal .opt-letter { background: #16a34a; border-color: #16a34a; color: #fff; }
+    .opt-row.wrong-reveal .opt-letter { background: #dc2626; border-color: #dc2626; color: #fff; }
 
     .opt-elim {
       width: 46px;
       border: none;
       border-left: 1px solid var(--border-light);
       background: transparent;
-      color: #94a3b8;
+      color: var(--text-subtle);
       cursor: pointer;
       font-size: 1rem;
       font-weight: 700;
       flex-shrink: 0;
     }
-    .opt-elim.active { background: #fee2e2; color: var(--red); }
+    .opt-elim.active { background: var(--elim-bg); color: var(--red-dark); }
 
     .conf-bar {
       margin-top: 14px;
@@ -690,19 +856,20 @@
       cursor: pointer;
     }
     .conf-chip.active[data-conf="Sure"] { background: var(--green-soft); border-color: var(--green); color: var(--green-dark); }
-    .conf-chip.active[data-conf="50-50"] { background: var(--amber-soft); border-color: var(--amber); color: #b45309; }
+    .conf-chip.active[data-conf="50-50"] { background: var(--amber-soft); border-color: var(--amber); color: var(--amber-text); }
     .conf-chip.active[data-conf="Guess"] { background: var(--purple-soft); border-color: var(--purple); color: var(--purple-dark); }
 
     .exp-box {
       margin-top: 14px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--navy);
+      border-left: 4px solid var(--primary);
       border-radius: 8px;
       padding: 12px 14px;
       font-size: 0.88rem;
       line-height: 1.55;
       white-space: pre-line;
+      color: var(--text);
     }
 
     .q-footer {
@@ -713,6 +880,15 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kbd-hint {
+      font-size: 0.72rem;
+      color: var(--text-subtle);
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -750,11 +926,11 @@
       font-weight: 700;
       flex-shrink: 0;
     }
-    .st-not-visited { background: var(--gray-tile); color: var(--text); border: 1px solid #cbd5e1; }
-    .st-not-answered { background: var(--red); color: #fff; }
-    .st-answered { background: var(--green); color: #fff; }
-    .st-marked { background: var(--purple); color: #fff; border-radius: 50%; }
-    .st-answered-marked { background: var(--purple); color: #fff; border-radius: 50%; }
+    .st-not-visited { background: var(--gray-tile); color: var(--text); border: 1px solid var(--gray-tile-border); }
+    .st-not-answered { background: #dc2626; color: #fff; }
+    .st-answered { background: #16a34a; color: #fff; }
+    .st-marked { background: #7c3aed; color: #fff; border-radius: 50%; }
+    .st-answered-marked { background: #7c3aed; color: #fff; border-radius: 50%; }
     .st-answered-marked::after {
       content: "";
       position: absolute;
@@ -763,8 +939,8 @@
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: var(--green);
-      border: 1.5px solid #fff;
+      background: #22c55e;
+      border: 1.5px solid var(--surface);
     }
 
     .palette-grid {
@@ -785,7 +961,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .p-btn.current { box-shadow: 0 0 0 2px #fff, 0 0 0 4.5px var(--primary); z-index: 2; }
+    .p-btn.current { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4.5px var(--primary); z-index: 2; }
 
     .mobile-palette-btn { display: none; }
     .drawer-backdrop {
@@ -813,8 +989,8 @@
       padding: 10px 8px;
       text-align: center;
     }
-    .stat-box.score { background: var(--primary-soft); border-color: #bfdbfe; }
-    .stat-val { font-size: 1.24rem; font-weight: 800; color: var(--navy); line-height: 1.2; }
+    .stat-box.score { background: var(--primary-soft); border-color: var(--blue-border); }
+    .stat-val { font-size: 1.24rem; font-weight: 800; color: var(--heading); line-height: 1.2; }
     .stat-box.correct .stat-val { color: var(--green); }
     .stat-box.incorrect .stat-val { color: var(--red); }
     .stat-box.unanswered .stat-val { color: var(--amber); }
@@ -831,12 +1007,12 @@
       margin-top: 8px;
     }
     .bar-row { font-size: 0.78rem; }
-    .bar-top { display: flex; justify-content: space-between; margin-bottom: 3px; font-weight: 600; color: var(--navy); }
-    .bar-track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-top { display: flex; justify-content: space-between; margin-bottom: 3px; font-weight: 600; color: var(--heading); }
+    .bar-track { height: 8px; background: var(--track-bg); border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; }
 
     .filter-bar {
-      background: #fff;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 10px 14px;
@@ -864,14 +1040,15 @@
       border: 1.5px solid var(--border-light);
       background: var(--surface-alt);
       font-size: 0.88rem;
+      color: var(--text);
     }
-    .review-opt.is-correct { background: var(--green-soft); border-color: var(--green); color: #14532d; font-weight: 600; }
-    .review-opt.is-wrong { background: var(--red-soft); border-color: var(--red); color: #7f1d1d; }
+    .review-opt.is-correct { background: var(--green-soft); border-color: var(--green); color: var(--green-text); font-weight: 600; }
+    .review-opt.is-wrong { background: var(--red-soft); border-color: var(--red); color: var(--red-text); }
     .review-opt-mark {
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: #fff;
+      background: var(--surface);
       border: 1px solid var(--border);
       display: inline-flex;
       align-items: center;
@@ -880,8 +1057,8 @@
       font-weight: 800;
       flex-shrink: 0;
     }
-    .review-opt.is-correct .review-opt-mark { background: var(--green); color: #fff; border-color: var(--green); }
-    .review-opt.is-wrong .review-opt-mark { background: var(--red); color: #fff; border-color: var(--red); }
+    .review-opt.is-correct .review-opt-mark { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .review-opt.is-wrong .review-opt-mark { background: #dc2626; color: #fff; border-color: #dc2626; }
 
     .mistake-tags-bar {
       display: flex;
@@ -901,67 +1078,28 @@
       font-size: 0.76rem;
       font-weight: 600;
       border: 1.5px solid var(--border);
-      background: #fff;
+      background: var(--surface);
       color: var(--text-muted);
       cursor: pointer;
     }
-    .tag-btn.active.t-silly { background: var(--amber); border-color: var(--amber); color: #fff; }
-    .tag-btn.active.t-concept { background: var(--red); border-color: var(--red); color: #fff; }
-    .tag-btn.active.t-memory { background: var(--purple); border-color: var(--purple); color: #fff; }
-    .tag-btn.active.t-time { background: var(--blue); border-color: var(--blue); color: #fff; }
-    .tag-btn.active.t-pyq { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .tag-btn.active.t-silly { background: #d97706; border-color: #d97706; color: #fff; }
+    .tag-btn.active.t-concept { background: #dc2626; border-color: #dc2626; color: #fff; }
+    .tag-btn.active.t-memory { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+    .tag-btn.active.t-time { background: #2563eb; border-color: #2563eb; color: #fff; }
 
-    /* ==========================================================================
-       TAB: HISTORY & SEARCH
-       ========================================================================== */
-    .subtab-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .subtab-btn {
-      min-height: 42px;
-      padding: 8px 16px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      color: var(--navy);
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .subtab-btn.active {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-    }
-
-    .search-controls-grid {
-      display: grid;
-      grid-template-columns: minmax(220px, 1.8fr) repeat(3, minmax(135px, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .session-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow-sm);
-    }
-    .session-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 12px;
+    /* Drive Sync status banner */
+    .sync-status-line {
       font-size: 0.8rem;
       color: var(--text-muted);
-      margin-top: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     /* ==========================================================================
@@ -971,14 +1109,14 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(15, 23, 42, 0.68);
+      background: rgba(8, 12, 24, 0.72);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 12px;
     }
     .modal-card {
-      background: #fff;
+      background: var(--surface);
       border-radius: 12px;
       border: 1px solid var(--border);
       box-shadow: var(--shadow-lg);
@@ -1000,7 +1138,7 @@
       gap: 10px;
       flex-shrink: 0;
     }
-    .modal-head h3 { margin: 0; font-size: 0.98rem; }
+    .modal-head h3 { margin: 0; font-size: 0.98rem; color: #fff; }
     .modal-body { padding: 14px 16px; overflow-y: auto; flex: 1; }
     .modal-foot {
       padding: 10px 16px;
@@ -1035,7 +1173,7 @@
       gap: 10px;
     }
     .exp-sec {
-      background: #fff;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 10px 12px;
@@ -1045,7 +1183,7 @@
       font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
-      color: var(--navy);
+      color: var(--heading);
       margin: 0 0 8px;
       display: flex;
       justify-content: space-between;
@@ -1063,7 +1201,7 @@
       color: var(--text-muted);
       cursor: pointer;
     }
-    .fmt-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .fmt-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .preview-ta {
       width: 100%;
       flex: 1;
@@ -1074,13 +1212,13 @@
       padding: 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      background: #0f172a;
-      color: #e2e8f0;
+      background: var(--code-bg);
+      color: var(--code-fg);
       resize: vertical;
     }
 
     .summary-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 8px; }
-    .summary-table td { padding: 8px 6px; border-bottom: 1px solid var(--border-light); }
+    .summary-table td { padding: 8px 6px; border-bottom: 1px solid var(--border-light); color: var(--text); }
     .summary-table td:last-child { text-align: right; font-weight: 700; }
 
     /* Lightbox */
@@ -1095,7 +1233,7 @@
       max-width: 94vw;
       max-height: 78vh;
       border-radius: 8px;
-      background: #fff;
+      background: #ffffff;
       box-shadow: var(--shadow-lg);
       object-fit: contain;
     }
@@ -1107,6 +1245,7 @@
       transform: translateX(-50%);
       background: var(--navy);
       color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 0.84rem;
@@ -1122,10 +1261,10 @@
        ========================================================================== */
     @media (max-width: 899px) {
       .builder-grid, .exam-workspace { grid-template-columns: 1fr; }
-      .search-controls-grid { grid-template-columns: 1fr 1fr; }
       .review-opts { grid-template-columns: 1fr; }
       .mobile-palette-btn { display: inline-flex; }
       .drawer-backdrop.open { display: block; }
+      .kbd-hint { display: none; }
       .palette-panel {
         position: fixed;
         top: 0;
@@ -1147,7 +1286,7 @@
         left: 0;
         right: 0;
         z-index: 35;
-        box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.12);
+        box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.18);
         padding: 8px 10px;
       }
       .export-grid { grid-template-columns: 1fr; overflow-y: auto; }
@@ -1157,7 +1296,7 @@
     }
     @media (max-width: 560px) {
       .preset-pills { grid-template-columns: repeat(2, 1fr); }
-      .form-row-2, .search-controls-grid { grid-template-columns: 1fr; }
+      .form-row-2 { grid-template-columns: 1fr; }
       .fmt-tabs { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
@@ -1172,15 +1311,22 @@
         <div class="brand-seal">INI</div>
         <div>
           <h1 class="brand-title">INI-CET CBT Q-Bank Shell</h1>
-          <div class="brand-sub">Offline ZIP Player &middot; IndexedDB Engine &middot; Zero External Links</div>
+          <div class="brand-sub">Offline ZIP Player &middot; Daily 20 Weak Spots &middot; Drive Sync</div>
         </div>
       </div>
       <nav class="nav-tabs" aria-label="Main Navigation">
         <button type="button" class="nav-btn active" data-nav="builder">Test Builder</button>
         <button type="button" class="nav-btn" data-nav="exam" id="navExamBtn" disabled>CBT Exam</button>
         <button type="button" class="nav-btn" data-nav="review" id="navReviewBtn" disabled>Review</button>
-        <button type="button" class="nav-btn" data-nav="history">History &amp; Search</button>
         <button type="button" class="nav-btn" data-nav="mistakes">Mistake Bank &amp; Data</button>
+        <button type="button" class="nav-btn" id="topSyncBtn" title="Sync test memory with Google Drive">
+          <span class="sync-dot" id="topSyncDot"></span>
+          <span id="topSyncLabel">Drive Sync</span>
+        </button>
+        <button type="button" class="nav-btn" id="themeToggleBtn" aria-label="Toggle dark or light mode" title="Switch Light / Dark Mode">
+          <span id="themeToggleIcon">🌙</span>
+          <span id="themeToggleText">Dark</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -1193,7 +1339,7 @@
       <div class="status-top">
         <div>
           <h2>Offline Q-Bank Library</h2>
-          <p>Import one or multiple subject <code>.zip</code> files (questions + compressed images) or standalone <code>.json</code> files. Everything stacks safely in your device's IndexedDB—100% offline.</p>
+          <p>Import your local <code>qbank.zip</code> (questions + compressed images) or standalone <code>.json</code> file. Everything stays local in IndexedDB, with optional Drive sync for your phone &amp; tablet progress.</p>
         </div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <label class="check-row" style="color:#e2e8f0; font-size:0.8rem;">
@@ -1206,10 +1352,10 @@
       </div>
 
       <div class="import-actions">
-        <button type="button" class="btn btn-green" id="importZipBtn">Import Subject ZIP(s)</button>
-        <input type="file" id="importZipInput" accept=".zip,application/zip" multiple class="hidden" />
+        <button type="button" class="btn btn-green" id="importZipBtn">Import Q-Bank (.zip)</button>
+        <input type="file" id="importZipInput" accept=".zip,application/zip" class="hidden" />
         <button type="button" class="btn btn-ghost-light" id="importJsonBtn">Import Topic (.json)</button>
-        <input type="file" id="importJsonInput" accept=".json,application/json" multiple class="hidden" />
+        <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" />
         <button type="button" class="btn btn-ghost-light btn-sm" id="loadDemoBtn">Load 5 Synthetic Smoke-Test Questions</button>
       </div>
 
@@ -1226,11 +1372,26 @@
       <div class="stats-strip">
         <div class="mini-stat"><div class="mini-stat-val tabular" id="stTotalQ">0</div><div class="mini-stat-lbl">Total Qs</div></div>
         <div class="mini-stat"><div class="mini-stat-val tabular" id="stImgQ">0</div><div class="mini-stat-lbl">Image Qs</div></div>
-        <div class="mini-stat"><div class="mini-stat-val tabular" id="stPyqQ">0</div><div class="mini-stat-lbl">PYQ Tagged</div></div>
-        <div class="mini-stat"><div class="mini-stat-val tabular" id="stAttQ">0</div><div class="mini-stat-lbl">Attempted</div></div>
         <div class="mini-stat"><div class="mini-stat-val tabular" id="stSubj">0</div><div class="mini-stat-lbl">Subjects</div></div>
         <div class="mini-stat"><div class="mini-stat-val tabular" id="stTopic">0</div><div class="mini-stat-lbl">Topics</div></div>
+        <div class="mini-stat"><div class="mini-stat-val tabular" id="stWeakActive">0</div><div class="mini-stat-lbl">Active Weak Spots</div></div>
         <div class="mini-stat"><div class="mini-stat-val tabular" id="stStorage">0 MB</div><div class="mini-stat-lbl">Storage Used</div></div>
+      </div>
+    </section>
+
+    <!-- DAILY 20 FREQUENTLY WRONG DRILL BANNER -->
+    <section class="daily20-card" aria-label="Daily 20 Frequently Wrong Deck">
+      <div class="daily20-info">
+        <h3>
+          <span>Daily 20 Frequently Wrong Drill</span>
+          <span class="pill pill-incorrect tabular" id="daily20ActivePill">0 Active Weak Spots</span>
+          <span class="pill pill-correct tabular" id="daily20GradPill">0 Mastered (2&times; Streak)</span>
+        </h3>
+        <p id="daily20Desc">Ranks your Q-Bank by highest wrong count and most recently missed. A question graduates out of this pool only after you answer it correctly <strong>2 times in a row</strong>.</p>
+        <div class="daily20-meta" id="daily20Meta"></div>
+      </div>
+      <div class="daily20-actions">
+        <button type="button" class="btn btn-amber btn-lg" id="startDaily20Btn" disabled>Start Daily 20 Drill</button>
       </div>
     </section>
 
@@ -1245,7 +1406,7 @@
             <label>Quick Question Count Presets</label>
           </div>
           <div class="preset-pills" id="countPresets">
-            <button type="button" class="preset-pill" data-count="25" data-min="23">25 Qs<small>23 min</small></button>
+            <button type="button" class="preset-pill" data-count="20" data-min="18">20 Qs<small>18 min</small></button>
             <button type="button" class="preset-pill" data-count="36" data-min="32">36 Qs<small>32 min</small></button>
             <button type="button" class="preset-pill active" data-count="50" data-min="45">50 Qs<small>45 min</small></button>
             <button type="button" class="preset-pill" data-count="all" data-min="0">All Match<small>Auto time</small></button>
@@ -1273,72 +1434,63 @@
             <div class="field">
               <label for="cfgMarking">Marking Scheme</label>
               <select id="cfgMarking" class="select">
-                <option value="inicet" selected>INI-CET (+1 / −0.333)</option>
-                <option value="neetpg">NEET-PG (+4 / −1)</option>
+                <option value="inicet" selected>INI-CET (+1 / &minus;0.333)</option>
+                <option value="neetpg">NEET-PG (+4 / &minus;1)</option>
                 <option value="noneg">No Negative (+1 / 0)</option>
               </select>
             </div>
           </div>
 
           <div style="display:flex; flex-direction:column; gap:4px; margin-top:6px;">
-            <label class="check-row"><input type="checkbox" id="cfgMfrZero" /> Exclude "Answered &amp; Marked" from marks (0 marks instead of evaluated)</label>
+            <label class="check-row"><input type="checkbox" id="cfgMfrZero" checked /> Marked for Review = 0 marks (Official INI-CET rule)</label>
             <label class="check-row"><input type="checkbox" id="cfgShuffle" checked /> Shuffle question order</label>
           </div>
         </div>
       </section>
 
-      <!-- Right: Separate Filter Tiers (Attempt Pool, Tags, Subjects, Topics) -->
+      <!-- Right: Smart Pool, Subject & Topic Filters -->
       <section class="card">
         <div class="card-header">
-          <h2>2. Filters: Pool, Tags, Subjects &amp; Topics</h2>
+          <h2>2. Smart Pool, Subjects &amp; Topics</h2>
           <span class="pill pill-subject tabular" id="matchCountPill">0 matching</span>
         </div>
         <div class="card-body">
-          <!-- Tier 1: Attempt Pool -->
-          <div class="field" style="margin-bottom:6px;"><label>Attempt Pool</label></div>
+          <div class="field" style="margin-bottom:6px;"><label>Question Pool Filter</label></div>
           <div class="pool-pills" id="poolPills">
             <button type="button" class="pool-pill active" data-pool="all">All Questions</button>
             <button type="button" class="pool-pill" data-pool="unattempted">Unattempted Only</button>
-            <button type="button" class="pool-pill" data-pool="attempted">Attempted Only</button>
-            <button type="button" class="pool-pill" data-pool="wrong">Previously Wrong</button>
+            <button type="button" class="pool-pill" data-pool="freq_wrong">Frequently Wrong (Active)</button>
+            <button type="button" class="pool-pill" data-pool="wrong">Ever Wrong</button>
+            <button type="button" class="pool-pill" data-pool="image">Image-Based Only</button>
             <button type="button" class="pool-pill" data-pool="tagged">Tagged Mistakes</button>
           </div>
 
-          <!-- Tier 2: Independent Quick Tags (Image-Based & PYQ) -->
-          <div class="field" style="margin-bottom:6px;"><label>Quick Tags (Stackable)</label></div>
-          <div class="quick-tag-row" id="builderQuickTags">
-            <button type="button" class="qtag-btn" data-qtag="image" id="tagImageBtn">Image-Based <span class="cnt tabular" id="tagImageCnt">(0)</span></button>
-            <button type="button" class="qtag-btn" data-qtag="pyq" id="tagPyqBtn">PYQ <span class="cnt tabular" id="tagPyqCnt">(0)</span></button>
-          </div>
-
-          <!-- Tier 3: Separate Subjects Selector -->
           <div class="selector-box">
             <div class="selector-head">
-              <strong style="font-size:0.82rem; color:var(--navy);">Subjects (Separate Tag)</strong>
+              <strong style="font-size:0.82rem; color:var(--heading);">Subjects</strong>
               <div style="display:flex; gap:6px;">
                 <button type="button" class="btn btn-secondary btn-sm" id="subjAllBtn">Select All</button>
                 <button type="button" class="btn btn-secondary btn-sm" id="subjClearBtn">Clear</button>
               </div>
             </div>
-            <input type="text" id="subjSearch" class="input" style="min-height:36px; font-size:0.82rem;" placeholder="Search subjects (e.g. Surgery, Integrated)..." />
+            <input type="text" id="subjSearch" class="input" style="min-height:36px; font-size:0.82rem;" placeholder="Search subjects..." />
             <div class="chip-scroll" id="subjChips"></div>
           </div>
 
-          <!-- Tier 4: Separate Topics Selector (scoped to selected subjects) -->
           <div class="selector-box">
             <div class="selector-head">
-              <strong style="font-size:0.82rem; color:var(--navy);">Topics / Chapters (Separate Tag)</strong>
+              <strong style="font-size:0.82rem; color:var(--heading);">Topics / Chapters</strong>
               <div style="display:flex; gap:6px;">
                 <button type="button" class="btn btn-secondary btn-sm" id="topicAllBtn">Select All</button>
                 <button type="button" class="btn btn-secondary btn-sm" id="topicClearBtn">Clear</button>
               </div>
             </div>
-            <input type="text" id="topicSearch" class="input" style="min-height:36px; font-size:0.82rem;" placeholder="Search topics within selected subjects..." />
+            <input type="text" id="topicSearch" class="input" style="min-height:36px; font-size:0.82rem;" placeholder="Search topics..." />
             <div class="chip-scroll" id="topicChips"></div>
           </div>
 
           <div class="start-footer">
-            <div style="font-size:0.88rem; font-weight:700; color:var(--navy);" id="matchSummaryText">0 matching questions available</div>
+            <div style="font-size:0.88rem; font-weight:700; color:var(--heading);" id="matchSummaryText">0 matching questions available</div>
             <button type="button" class="btn btn-primary btn-lg" id="startTestBtn" disabled>Start Test</button>
           </div>
         </div>
@@ -1364,6 +1516,7 @@
         </div>
       </div>
     </div>
+    <div class="exam-progress-strip"><div class="exam-progress-fill" id="examProgressFill"></div></div>
 
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
@@ -1375,13 +1528,11 @@
         </div>
 
         <div class="card-header">
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <strong id="examQNum" style="color:var(--navy);">Question 1 of 50</strong>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong id="examQNum" style="color:var(--heading);">Question 1 of 50</strong>
             <span class="pill pill-subject" id="examQSubj">Subject</span>
             <span class="pill pill-topic" id="examQTopic">Topic</span>
-            <span class="pill pill-pyq hidden" id="examQPyq">PYQ</span>
-            <span class="pill pill-img hidden" id="examQImgBadge">Image</span>
-            <button type="button" class="pill pill-marked hidden" id="examMarkedBadge" style="cursor:pointer;" title="Tap to unmark review">Marked &times;</button>
+            <span class="pill pill-freq hidden" id="examQFreq"></span>
           </div>
           <span class="tabular" style="font-size:0.8rem; font-weight:700; color:var(--text-muted);" id="examQTimer">00:00</span>
         </div>
@@ -1400,12 +1551,19 @@
           </div>
 
           <div id="practiceRevealSlot" class="hidden"></div>
+
+          <div class="kbd-hint">
+            <span>Shortcuts: <strong>1–4 / A–D</strong> Pick</span>
+            <span><strong>&rarr;</strong> Save &amp; Next</span>
+            <span><strong>&larr;</strong> Prev</span>
+            <span><strong>M</strong> Mark &amp; Next</span>
+            <span><strong>C</strong> Clear</span>
+          </div>
         </div>
 
         <div class="q-footer">
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button type="button" class="btn btn-purple btn-sm" id="markNextBtn">Mark &amp; Next</button>
-            <button type="button" class="btn btn-purple-outline btn-sm hidden" id="unmarkBtn">Unmark Review</button>
             <button type="button" class="btn btn-danger-outline btn-sm" id="clearRespBtn">Clear</button>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -1426,7 +1584,7 @@
             <div class="legend-item"><span class="swatch st-not-answered tabular" id="cntNA">0</span>Not Answered</div>
             <div class="legend-item"><span class="swatch st-answered tabular" id="cntA">0</span>Answered</div>
             <div class="legend-item"><span class="swatch st-marked tabular" id="cntM">0</span>Marked</div>
-            <div class="legend-item full"><span class="swatch st-answered-marked tabular" id="cntAM">0</span><span id="mfrRuleTxt">Answered &amp; Marked (Evaluated)</span></div>
+            <div class="legend-item full"><span class="swatch st-answered-marked tabular" id="cntAM">0</span><span id="mfrRuleTxt">Answered &amp; Marked (0 marks)</span></div>
           </div>
           <div class="palette-grid" id="paletteGrid"></div>
           <button type="button" class="btn btn-green" style="width:100%;" id="paletteSubmitBtn">Submit Test</button>
@@ -1440,7 +1598,7 @@
        ======================================================================== -->
   <main class="container hidden" id="screenReview">
     <section class="card" style="margin-bottom:16px;">
-      <div class="card-header" style="background:linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); color:#fff; border-bottom:none;">
+      <div class="card-header" style="background:var(--hero-grad); color:#fff; border-bottom:none;">
         <div>
           <h2 style="color:#fff;">Post-Submission Scorecard &amp; Mistake Review</h2>
           <span style="font-size:0.78rem; color:#cbd5e1;" id="reviewSubline">Summary</span>
@@ -1476,7 +1634,6 @@
         <option value="Unanswered">Unattempted</option>
         <option value="Marked">Marked for Review</option>
         <option value="Image">Image Qs Only</option>
-        <option value="PYQ">PYQ Only</option>
         <option value="Correct">Correct Only</option>
       </select>
       <select id="rfTag" class="select">
@@ -1493,87 +1650,53 @@
   </main>
 
   <!-- ========================================================================
-       TAB 4: ATTEMPTED HISTORY & QUESTION SEARCH
-       ======================================================================== -->
-  <main class="container hidden" id="screenHistory">
-    <div class="subtab-bar">
-      <button type="button" class="subtab-btn active" id="hsTabSearchBtn">Search &amp; Attempted MCQs</button>
-      <button type="button" class="subtab-btn" id="hsTabSessionsBtn">Past Test Sessions (<span id="hsSessionCount" class="tabular">0</span>)</button>
-    </div>
-
-    <!-- Sub-view A: Search & Attempted MCQs -->
-    <section id="hsSearchPane">
-      <div class="card" style="margin-bottom:14px;">
-        <div class="card-header">
-          <h2>Search Questions &amp; Attempted History</h2>
-          <span class="pill pill-subject tabular" id="hsMatchPill">0 matching</span>
-        </div>
-        <div class="card-body">
-          <div class="search-controls-grid">
-            <input type="search" id="hsSearchInput" class="input" placeholder="Search keyword, Q-ID, option, explanation, or doubt note..." />
-            <select id="hsScopeSel" class="select">
-              <option value="attempted" selected>Scope: Attempted History</option>
-              <option value="all">Scope: Full Imported Bank</option>
-              <option value="wrong">Scope: Previously Wrong</option>
-              <option value="correct">Scope: Previously Correct</option>
-              <option value="unattempted">Scope: Unattempted</option>
-              <option value="marked">Scope: Marked / Bookmarked</option>
-              <option value="notes">Scope: With Doubt Notes</option>
-            </select>
-            <select id="hsSubjSel" class="select">
-              <option value="all">Subject: All</option>
-            </select>
-            <select id="hsTopicSel" class="select">
-              <option value="all">Topic: All</option>
-            </select>
-          </div>
-
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="qtag-btn" data-qtag="image" id="hsTagImageBtn">Image-Based</button>
-              <button type="button" class="qtag-btn" data-qtag="pyq" id="hsTagPyqBtn">PYQ</button>
-              <select id="hsSortSel" class="select" style="width:auto; min-height:38px; font-size:0.8rem;">
-                <option value="recent" selected>Sort: Most Recent Attempt</option>
-                <option value="wrong">Sort: Most Wrong First</option>
-                <option value="default">Sort: Bank Order / Q-ID</option>
-              </select>
-              <button type="button" class="btn btn-secondary btn-sm" id="hsResetBtn">Reset Filters</button>
-            </div>
-            <button type="button" class="btn btn-primary btn-sm" id="hsStartTestBtn" disabled>Start Test from Filtered Qs</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="review-list" id="hsResultsList"></div>
-      <div style="text-align:center; margin-top:16px;" class="hidden" id="hsLoadMoreWrap">
-        <button type="button" class="btn btn-secondary" id="hsLoadMoreBtn">Load More Questions</button>
-      </div>
-    </section>
-
-    <!-- Sub-view B: Past Test Sessions -->
-    <section id="hsSessionsPane" class="hidden">
-      <div class="card" style="margin-bottom:14px;">
-        <div class="card-header">
-          <h2>Completed Test Sessions</h2>
-          <span style="font-size:0.78rem; color:var(--text-subtle);">Tap any past test to reopen its full scorecard &amp; question review.</span>
-        </div>
-      </div>
-      <div class="review-list" id="hsSessionsList"></div>
-    </section>
-  </main>
-
-  <!-- ========================================================================
-       TAB 5: MISTAKE BANK & DATA MANAGER
+       TAB 4: MISTAKE BANK, DRIVE SYNC & DATA MANAGER
        ======================================================================== -->
   <main class="container hidden" id="screenMistakes">
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px; margin-bottom:16px;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(310px, 1fr)); gap:16px; margin-bottom:16px;">
+      <!-- Google Drive Cloud Sync (Phone <-> Tablet) -->
+      <section class="card" id="driveSyncCard">
+        <div class="card-header">
+          <h2>Google Drive Sync (Phone &harr; Tablet)</h2>
+          <span class="pill pill-topic" id="syncBadgePill">Not Configured</span>
+        </div>
+        <div class="card-body">
+          <div class="sync-status-line">
+            <span class="sync-dot" id="cardSyncDot"></span>
+            <span id="syncStatusText">Connect your personal Google Apps Script URL to auto-sync wrong counts, tags, notes, and Daily 20 progress via <code>cbt_memory.json</code> in Drive.</span>
+          </div>
+
+          <div class="field" style="margin-bottom:8px;">
+            <label for="syncUrlInput">Apps Script Web App URL</label>
+            <input type="url" id="syncUrlInput" class="input" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+
+          <div class="form-row-2" style="margin-bottom:8px;">
+            <div class="field">
+              <label for="syncPinInput">Personal Sync PIN</label>
+              <input type="password" id="syncPinInput" class="input" placeholder="Same PIN as script" />
+            </div>
+            <div class="field" style="display:flex; align-items:flex-end;">
+              <label class="check-row" style="margin-bottom:2px;">
+                <input type="checkbox" id="syncAutoCheck" checked /> Auto-sync on open &amp; submit
+              </label>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="saveAndSyncBtn">Save &amp; Sync Now</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="viewAppsScriptBtn">Get Apps Script Code</button>
+          </div>
+        </div>
+      </section>
+
       <section class="card">
         <div class="card-header"><h2>Backup &amp; Restore Progress</h2></div>
         <div class="card-body">
-          <p style="margin:0 0 12px; font-size:0.84rem; color:var(--text-muted);">Export all attempt history, mistake tags, PYQ overrides, past sessions, and personal doubt notes as a lightweight <code>.json</code> backup so you never lose progress.</p>
+          <p style="margin:0 0 12px; font-size:0.84rem; color:var(--text-muted);">Offline safety net: export all attempt history, Daily 20 wrong streaks, mistake tags, and doubt notes as a lightweight <code>.json</code> file. Importing merges smartly without losing data.</p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-navy btn-sm" id="backupProgressBtn">Export Progress (.json)</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="restoreProgressBtn">Import Progress (.json)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="restoreProgressBtn">Import &amp; Merge (.json)</button>
             <input type="file" id="restoreProgressInput" accept=".json,application/json" class="hidden" />
           </div>
         </div>
@@ -1591,7 +1714,10 @@
     <section class="card">
       <div class="card-header">
         <h2>Cumulative Mistake Bank (Across All Tests)</h2>
-        <button type="button" class="btn btn-primary btn-sm" id="mistakeBankExportBtn">Export Mistakes for AI</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-amber btn-sm" id="mbStartDaily20Btn">Start Daily 20 Drill</button>
+          <button type="button" class="btn btn-primary btn-sm" id="mistakeBankExportBtn">Export Mistakes for AI</button>
+        </div>
       </div>
       <div class="card-body">
         <div class="filter-bar" style="margin-top:0;">
@@ -1604,8 +1730,11 @@
             <option value="Memory / Recall">Memory / Recall</option>
             <option value="Time Pressure / Guess">Time Pressure / Guess</option>
           </select>
-          <button type="button" class="qtag-btn" data-qtag="image" id="mbImageBtn" style="min-height:36px; padding:4px 12px; font-size:0.78rem;">Image-Based</button>
-          <button type="button" class="qtag-btn" data-qtag="pyq" id="mbPyqBtn" style="min-height:36px; padding:4px 12px; font-size:0.78rem;">PYQ</button>
+          <select id="mbSort" class="select">
+            <option value="freq">Sort: Most Frequently Wrong</option>
+            <option value="recent">Sort: Most Recently Missed</option>
+            <option value="subject">Sort: Subject A&ndash;Z</option>
+          </select>
           <span style="font-size:0.82rem; color:var(--text-subtle); margin-left:auto;" id="mbCountLbl">0 mistakes</span>
         </div>
         <div class="review-list" id="mistakeBankList"></div>
@@ -1624,7 +1753,7 @@
         <table class="summary-table">
           <tbody>
             <tr><td>Answered</td><td id="smA" class="tabular">0</td></tr>
-            <tr><td id="smAMLabel">Answered &amp; Marked for Review (Evaluated)</td><td id="smAM" class="tabular">0</td></tr>
+            <tr><td>Answered &amp; Marked for Review</td><td id="smAM" class="tabular">0</td></tr>
             <tr><td>Marked for Review (Unanswered)</td><td id="smM" class="tabular">0</td></tr>
             <tr><td>Not Answered (Visited)</td><td id="smNA" class="tabular">0</td></tr>
             <tr><td>Not Visited</td><td id="smNV" class="tabular">0</td></tr>
@@ -1639,14 +1768,42 @@
   </div>
 
   <!-- ========================================================================
-       MODAL: EXPORT MISTAKES FOR AI (NO ANKI BOT)
+       MODAL: GOOGLE APPS SCRIPT SETUP HELPER
+       ======================================================================== -->
+  <div class="modal-backdrop hidden" id="appsScriptModal" role="dialog" aria-modal="true">
+    <div class="modal-card wide" style="max-width:860px; height:auto; max-height:90vh;">
+      <div class="modal-head">
+        <div>
+          <h3>Google Drive Sync Setup (3 Minutes, One-Time)</h3>
+          <span style="font-size:0.74rem; color:#cbd5e1;">Saves <code>cbt_memory.json</code> inside your <code>INICET_Mistakes</code> Drive folder with smart timestamp merging.</span>
+        </div>
+        <button type="button" class="btn btn-ghost-light btn-sm" id="closeAppsScriptBtn">Close</button>
+      </div>
+      <div class="modal-body">
+        <ol style="margin:0 0 12px; padding-left:20px; font-size:0.85rem; color:var(--text-muted);">
+          <li>Open <strong>script.google.com</strong> &rarr; <strong>New Project</strong>, delete any starter code, and paste the script below.</li>
+          <li>Replace <code>CHANGE_THIS_PIN</code> with your own secret PIN (e.g., <code>inicet2026</code>).</li>
+          <li>Click <strong>Deploy &rarr; New deployment &rarr; Web app</strong>. Set <em>Execute as:</em> <strong>Me</strong> and <em>Who has access:</em> <strong>Anyone</strong>, then authorize Drive access.</li>
+          <li>Copy the generated <code>https://script.google.com/macros/s/.../exec</code> URL and paste it + your PIN into this app on both your phone and tablet.</li>
+        </ol>
+        <textarea id="appsScriptCodeArea" class="preview-ta" style="min-height:340px;" readonly></textarea>
+      </div>
+      <div class="modal-foot">
+        <span style="font-size:0.78rem; color:var(--text-subtle);">Uses <code>LockService</code> so concurrent phone &amp; tablet saves never corrupt your file.</span>
+        <button type="button" class="btn btn-primary btn-sm" id="copyAppsScriptBtn">Copy Apps Script</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: EXPORT MISTAKES FOR AI
        ======================================================================== -->
   <div class="modal-backdrop hidden" id="exportModal" role="dialog" aria-modal="true">
     <div class="modal-card wide">
       <div class="modal-head">
         <div>
           <h3 id="exportModalTitle">Export Mistakes for AI</h3>
-          <span style="font-size:0.74rem; color:#cbd5e1;">Filtered, clean export ready to paste into any AI.</span>
+          <span style="font-size:0.74rem; color:#cbd5e1;">Filtered, clean export ready for conceptual &amp; trap-analysis flashcards.</span>
         </div>
         <button type="button" class="btn btn-ghost-light btn-sm" id="closeExportBtn">Close</button>
       </div>
@@ -1682,7 +1839,7 @@
           </div>
 
           <div class="exp-sec">
-            <label class="check-row"><input type="checkbox" id="expIncludePrompt" checked /> Include AI Flashcard Prompt Header</label>
+            <label class="check-row"><input type="checkbox" id="expIncludePrompt" checked /> Include Conceptual AI Prompt Header</label>
           </div>
         </div>
 
@@ -1732,58 +1889,151 @@
       "use strict";
 
       /* ======================================================================
-         1. CONSTANTS & STATE (Exact IndexedDB Schema Preserved)
+         1. CONSTANTS, THEME & SYNC CONFIG
          ====================================================================== */
       const DB_NAME = "inicet_qbank_db";
       const DB_VERSION = 1;
       const LETTERS = ["A", "B", "C", "D"];
+      const WEAK_GRADUATION_STREAK = 2; // Answer right 2x in a row to graduate out of Daily 20
+      const LS_THEME = "inicet_theme";
+      const LS_SYNC = "inicet_drive_sync_cfg";
+
       const MISTAKE_TAGS = [
         { key: "Silly Mistake", cls: "t-silly" },
         { key: "Concept Gap", cls: "t-concept" },
         { key: "Memory / Recall", cls: "t-memory" },
         { key: "Time Pressure / Guess", cls: "t-time" }
       ];
-      const AI_PROMPT_HEADER =
-        "Convert the following medical exam mistakes into concise, high-yield Anki flashcards (Cloze or Q/A).\n" +
-        "Prioritize the tagged mistake reasons and personal doubt notes so I fix the exact gap.\n" +
-        "Keep each card atomic and high-yield.\n";
 
-      // PYQ auto-detection patterns (safe & non-destructive)
-      const PYQ_HEADER_RE = /\b(pyqs?|previous\s*year|ini[\s-]*cet|inicet|neet[\s-]*pg|aiims|fmge|jipmer|pgi|aipgmee)\b/i;
-      const PYQ_BODY_RE = /(\bpyqs?\b|\bini[\s-]*cet\b|\binicet\b|\bneet[\s-]*pg\b|\baipgmee\b|\b(aiims|fmge|jipmer|pgi)\s*[\(\-\/,]?\s*(may|nov|november|jan|june|jul|dec|19\d\d|20\d\d)|\((?:pyq|ini[\s-]*cet|inicet|neet[\s-]*pg|aiims|fmge|jipmer)[^\)]{0,32}\)|\[(?:pyq|ini[\s-]*cet|inicet|neet[\s-]*pg|aiims|fmge|jipmer)[^\]]{0,32}\])/i;
+      const AI_PROMPT_HEADER =
+        "Convert the following INI-CET CBT mistakes into concise, conceptual Anki flashcards (Basic + Causal Cloze).\n" +
+        "Do NOT make rote memory cards. For every mistake, explicitly analyze WHY I picked the wrong option, the clinical pivot that rules it out, and the underlying conceptual mechanism.\n" +
+        "Prioritize questions with higher Wrong Counts, mistake tags, and personal doubt notes.\n";
+
+      const APPS_SCRIPT_TEMPLATE = `// Google Apps Script Bridge for INI-CET CBT Q-Bank (Phone <-> Tablet Sync)
+// Deploy: New deployment -> Web app -> Execute as: Me | Who has access: Anyone
+const FOLDER_NAME = "INICET_Mistakes";
+const FILE_NAME = "cbt_memory.json";
+const MY_PIN = "CHANGE_THIS_PIN"; // Must match the PIN entered in your CBT app
+
+function getOrCreateFile() {
+  const folders = DriveApp.getFoldersByName(FOLDER_NAME);
+  const folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(FOLDER_NAME);
+  const files = folder.getFilesByName(FILE_NAME);
+  if (files.hasNext()) return files.next();
+  const initial = JSON.stringify({ updatedAt: 0, theme: null, history: [] }, null, 2);
+  return folder.createFile(FILE_NAME, initial, MimeType.PLAIN_TEXT);
+}
+
+function mergeHistoryLists(remoteList, localList) {
+  const map = {};
+  (remoteList || []).forEach(function (item) {
+    if (item && item.id) map[item.id] = item;
+  });
+  (localList || []).forEach(function (loc) {
+    if (!loc || !loc.id) return;
+    const rem = map[loc.id];
+    if (!rem) {
+      map[loc.id] = loc;
+      return;
+    }
+    const locTs = Number(loc.updatedAt || 0);
+    const remTs = Number(rem.updatedAt || 0);
+    const newer = locTs >= remTs ? loc : rem;
+    const older = locTs >= remTs ? rem : loc;
+
+    let tags;
+    if (locTs === 0 && remTs === 0) {
+      const set = {};
+      (rem.mistakeTags || []).forEach(function (t) { set[t] = true; });
+      (loc.mistakeTags || []).forEach(function (t) { set[t] = true; });
+      tags = Object.keys(set);
+    } else {
+      tags = Array.isArray(newer.mistakeTags) ? newer.mistakeTags.slice() : [];
+    }
+
+    const note = (locTs === 0 && remTs === 0)
+      ? (newer.note || older.note || "")
+      : String(newer.note || "");
+
+    map[loc.id] = {
+      id: loc.id,
+      attempts: Math.max(Number(rem.attempts || 0), Number(loc.attempts || 0)),
+      correctCount: Math.max(Number(rem.correctCount || 0), Number(loc.correctCount || 0)),
+      wrongCount: Math.max(Number(rem.wrongCount || 0), Number(loc.wrongCount || 0)),
+      consecutiveCorrect: Number(newer.consecutiveCorrect || 0),
+      lastMissedAt: Math.max(Number(rem.lastMissedAt || 0), Number(loc.lastMissedAt || 0)),
+      lastAttemptedAt: Math.max(Number(rem.lastAttemptedAt || 0), Number(loc.lastAttemptedAt || 0)),
+      lastResult: newer.lastResult || older.lastResult || "Unanswered",
+      mistakeTags: tags,
+      note: note,
+      bookmarked: locTs === 0 && remTs === 0 ? Boolean(rem.bookmarked || loc.bookmarked) : Boolean(newer.bookmarked),
+      updatedAt: Math.max(locTs, remTs)
+    };
+  });
+  return Object.keys(map).map(function (k) { return map[k]; });
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(15000);
+    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : "{}";
+    const body = JSON.parse(raw);
+    if (!MY_PIN || MY_PIN === "CHANGE_THIS_PIN" || body.pin !== MY_PIN) {
+      return ContentService.createTextOutput(JSON.stringify({ ok: false, error: "Invalid PIN (check MY_PIN in Apps Script)" }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    const file = getOrCreateFile();
+    let remote = { updatedAt: 0, theme: null, history: [] };
+    try {
+      const txt = file.getBlob().getDataAsString();
+      if (txt) remote = JSON.parse(txt);
+    } catch (_) {}
+
+    const mergedHistory = mergeHistoryLists(remote.history, body.history);
+    const localUpdatedAt = Number(body.updatedAt || 0);
+    const remoteUpdatedAt = Number(remote.updatedAt || 0);
+    const mergedTheme = localUpdatedAt >= remoteUpdatedAt ? (body.theme || remote.theme) : (remote.theme || body.theme);
+
+    const payload = {
+      updatedAt: Math.max(Date.now(), localUpdatedAt, remoteUpdatedAt),
+      theme: mergedTheme,
+      history: mergedHistory
+    };
+
+    file.setContent(JSON.stringify(payload, null, 2));
+    return ContentService.createTextOutput(JSON.stringify({
+      ok: true,
+      updatedAt: payload.updatedAt,
+      theme: payload.theme,
+      history: payload.history
+    })).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    try { lock.releaseLock(); } catch (_) {}
+  }
+}`;
 
       let db = null;
       let allQuestions = [];
       let historyMap = new Map();
-      let savedSessions = [];
       let imagePathSet = new Set();
-
-      // Builder filter state (4 clean independent layers)
-      let currentPool = "all";
-      let builderFilterImage = false;
-      let builderFilterPyq = false;
       let selectedSubjects = new Set();
       let selectedTopics = new Set();
-
-      // History & Search filter state
-      let hsSubTab = "search"; // "search" or "sessions"
-      let hsFilterImage = false;
-      let hsFilterPyq = false;
-      let hsVisibleLimit = 30;
-      let hsLastFiltered = [];
-      let hsSearchTimer = null;
-
-      // Mistake Bank quick tag filters
-      let mbFilterImage = false;
-      let mbFilterPyq = false;
-
+      let currentPool = "all";
       let activeSession = null;
       let timerHandle = null;
       let activeObjectUrls = [];
-      let exportScope = "session"; // "session" or "bank"
+      let exportScope = "session";
       let exportFmt = "md";
       let confirmCallback = null;
       let toastTimer = null;
+      let syncInFlight = false;
+      let currentScreen = "builder";
 
       const $ = (id) => document.getElementById(id);
 
@@ -1796,17 +2046,6 @@
       function fmtMMSS(sec) {
         const s = Math.max(0, Math.floor(sec || 0));
         return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
-      }
-
-      function fmtDateShort(iso) {
-        if (!iso) return "";
-        try {
-          const d = new Date(iso);
-          return d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "2-digit" }) +
-            " · " + d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
-        } catch (_) {
-          return "";
-        }
       }
 
       function toast(msg) {
@@ -1835,18 +2074,15 @@
         return "image/jpeg";
       }
 
-      function isPyqQuestion(q) {
-        if (!q) return false;
-        const h = historyMap.get(q.id);
-        if (h && typeof h.pyqTag === "boolean") return h.pyqTag;
-        if (q.isPyq === true) return true;
-        if (Array.isArray(q.tags) && q.tags.some((t) => /pyq/i.test(String(t)))) return true;
-        if (PYQ_HEADER_RE.test(q.subject || "") || PYQ_HEADER_RE.test(q.topic || "")) return true;
-        if (PYQ_BODY_RE.test(q.question || "") || PYQ_BODY_RE.test(q.explanation || "")) return true;
-        return false;
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => toast("Copied to clipboard!")).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
       }
 
-      function copyText(text) {
+      function fallbackCopy(text) {
         const ta = document.createElement("textarea");
         ta.value = text;
         ta.style.position = "fixed";
@@ -1904,7 +2140,231 @@
       }
 
       /* ======================================================================
-         2. INDEXEDDB ENGINE (Batched Writes — Identical Schema)
+         2. DARK / LIGHT THEME ENGINE
+         ====================================================================== */
+      function getCurrentTheme() {
+        return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      }
+
+      function applyTheme(theme, persist) {
+        const t = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+        $("themeToggleIcon").textContent = t === "dark" ? "☀️" : "🌙";
+        $("themeToggleText").textContent = t === "dark" ? "Light" : "Dark";
+        if (persist) {
+          try { localStorage.setItem(LS_THEME, t); } catch (_) {}
+        }
+      }
+
+      function toggleTheme() {
+        const next = getCurrentTheme() === "dark" ? "light" : "dark";
+        applyTheme(next, true);
+        toast(next === "dark" ? "Dark Mode enabled" : "Light Mode enabled");
+      }
+
+      /* ======================================================================
+         3. HISTORY NORMALIZATION & SMART MERGE (FOR DRIVE SYNC & BACKUPS)
+         ====================================================================== */
+      function normalizeHistoryRecord(rec) {
+        return {
+          id: String(rec.id),
+          attempts: Number(rec.attempts || 0),
+          correctCount: Number(rec.correctCount || 0),
+          wrongCount: Number(rec.wrongCount || 0),
+          consecutiveCorrect: Number(rec.consecutiveCorrect || 0),
+          lastMissedAt: Number(rec.lastMissedAt || 0),
+          lastAttemptedAt: Number(rec.lastAttemptedAt || 0),
+          lastResult: rec.lastResult || "Unanswered",
+          mistakeTags: Array.isArray(rec.mistakeTags) ? rec.mistakeTags.slice() : [],
+          note: String(rec.note || ""),
+          bookmarked: Boolean(rec.bookmarked),
+          updatedAt: Number(rec.updatedAt || 0)
+        };
+      }
+
+      function mergeHistoryRecord(aRaw, bRaw) {
+        const a = normalizeHistoryRecord(aRaw);
+        const b = normalizeHistoryRecord(bRaw);
+        const newer = a.updatedAt >= b.updatedAt ? a : b;
+        const older = a.updatedAt >= b.updatedAt ? b : a;
+        const legacyBoth = a.updatedAt === 0 && b.updatedAt === 0;
+
+        const tags = legacyBoth
+          ? [...new Set([...a.mistakeTags, ...b.mistakeTags])]
+          : newer.mistakeTags.slice();
+
+        const note = legacyBoth ? (newer.note || older.note || "") : newer.note;
+        const bookmarked = legacyBoth ? (a.bookmarked || b.bookmarked) : newer.bookmarked;
+
+        return {
+          id: a.id,
+          attempts: Math.max(a.attempts, b.attempts),
+          correctCount: Math.max(a.correctCount, b.correctCount),
+          wrongCount: Math.max(a.wrongCount, b.wrongCount),
+          consecutiveCorrect: newer.consecutiveCorrect,
+          lastMissedAt: Math.max(a.lastMissedAt, b.lastMissedAt),
+          lastAttemptedAt: Math.max(a.lastAttemptedAt, b.lastAttemptedAt),
+          lastResult: newer.lastResult || older.lastResult || "Unanswered",
+          mistakeTags: tags,
+          note,
+          bookmarked,
+          updatedAt: Math.max(a.updatedAt, b.updatedAt)
+        };
+      }
+
+      function isActiveWeakSpot(h) {
+        return Boolean(h && h.wrongCount > 0 && (h.consecutiveCorrect || 0) < WEAK_GRADUATION_STREAK);
+      }
+
+      function isGraduatedWeakSpot(h) {
+        return Boolean(h && h.wrongCount > 0 && (h.consecutiveCorrect || 0) >= WEAK_GRADUATION_STREAK);
+      }
+
+      function getRankedDaily20Questions(limit) {
+        const active = allQuestions.filter((q) => isActiveWeakSpot(historyMap.get(q.id)));
+        active.sort((a, b) => {
+          const ha = historyMap.get(a.id);
+          const hb = historyMap.get(b.id);
+          if (hb.wrongCount !== ha.wrongCount) return hb.wrongCount - ha.wrongCount;
+          if ((ha.consecutiveCorrect || 0) !== (hb.consecutiveCorrect || 0)) {
+            return (ha.consecutiveCorrect || 0) - (hb.consecutiveCorrect || 0);
+          }
+          return (hb.lastMissedAt || 0) - (ha.lastMissedAt || 0);
+        });
+        return typeof limit === "number" ? active.slice(0, limit) : active;
+      }
+
+      /* ======================================================================
+         4. GOOGLE DRIVE SYNC (APPS SCRIPT BRIDGE)
+         ====================================================================== */
+      function loadSyncConfig() {
+        try {
+          const raw = localStorage.getItem(LS_SYNC);
+          if (raw) return JSON.parse(raw);
+        } catch (_) {}
+        return { url: "", pin: "", auto: true, lastSyncedAt: 0 };
+      }
+
+      function saveSyncConfig(cfg) {
+        try { localStorage.setItem(LS_SYNC, JSON.stringify(cfg)); } catch (_) {}
+      }
+
+      function setSyncUI(state, message) {
+        const dotTop = $("topSyncDot");
+        const dotCard = $("cardSyncDot");
+        const badge = $("syncBadgePill");
+        const lblTop = $("topSyncLabel");
+
+        [dotTop, dotCard].forEach((d) => {
+          d.classList.remove("synced", "syncing", "error");
+          if (state === "synced") d.classList.add("synced");
+          if (state === "syncing") d.classList.add("syncing");
+          if (state === "error") d.classList.add("error");
+        });
+
+        if (state === "unconfigured") {
+          badge.className = "pill pill-topic";
+          badge.textContent = "Not Configured";
+          lblTop.textContent = "Drive Sync";
+        } else if (state === "syncing") {
+          badge.className = "pill pill-subject";
+          badge.textContent = "Syncing...";
+          lblTop.textContent = "Syncing...";
+        } else if (state === "synced") {
+          badge.className = "pill pill-correct";
+          badge.textContent = "Synced";
+          lblTop.textContent = "Synced";
+        } else if (state === "error") {
+          badge.className = "pill pill-incorrect";
+          badge.textContent = "Sync Error";
+          lblTop.textContent = "Sync Retry";
+        }
+        if (message) $("syncStatusText").textContent = message;
+      }
+
+      function populateSyncInputs() {
+        const cfg = loadSyncConfig();
+        $("syncUrlInput").value = cfg.url || "";
+        $("syncPinInput").value = cfg.pin || "";
+        $("syncAutoCheck").checked = cfg.auto !== false;
+        if (!cfg.url || !cfg.pin) {
+          setSyncUI("unconfigured", "Connect your personal Google Apps Script URL to auto-sync wrong counts, tags, notes, and Daily 20 progress via cbt_memory.json in Drive.");
+        } else if (cfg.lastSyncedAt) {
+          setSyncUI("synced", `Last synced: ${new Date(cfg.lastSyncedAt).toLocaleString()}`);
+        } else {
+          setSyncUI("unconfigured", "Ready to sync. Tap Save & Sync Now.");
+        }
+      }
+
+      async function syncWithGoogleDrive(silent) {
+        const cfg = loadSyncConfig();
+        if (!cfg.url || !cfg.pin) {
+          if (!silent) {
+            showScreen("mistakes");
+            toast("Add your Apps Script URL & PIN to enable Drive Sync.");
+          }
+          return false;
+        }
+        if (!navigator.onLine) {
+          setSyncUI("error", "Offline — progress is safely saved locally and will sync when back online.");
+          if (!silent) toast("Offline — saved locally.");
+          return false;
+        }
+        if (syncInFlight) return false;
+        syncInFlight = true;
+        setSyncUI("syncing", "Syncing progress with Google Drive...");
+
+        try {
+          const localHistory = Array.from(historyMap.values()).map(normalizeHistoryRecord);
+          const localMaxTs = localHistory.reduce((mx, r) => Math.max(mx, r.updatedAt || 0), 0);
+
+          const res = await fetch(cfg.url, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              pin: cfg.pin,
+              updatedAt: localMaxTs || Date.now(),
+              theme: getCurrentTheme(),
+              history: localHistory
+            })
+          });
+
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (!data || !data.ok) throw new Error((data && data.error) || "Sync rejected by script.");
+
+          const mergedToStore = [];
+          (data.history || []).forEach((cloudRec) => {
+            if (!cloudRec || !cloudRec.id) return;
+            const localRec = historyMap.get(cloudRec.id);
+            const finalRec = localRec ? mergeHistoryRecord(localRec, cloudRec) : normalizeHistoryRecord(cloudRec);
+            historyMap.set(finalRec.id, finalRec);
+            mergedToStore.push(finalRec);
+          });
+
+          if (mergedToStore.length) {
+            await idbPutBatch("history", mergedToStore, 50);
+          }
+
+          cfg.lastSyncedAt = Date.now();
+          saveSyncConfig(cfg);
+          setSyncUI("synced", `Synced ${mergedToStore.length} records at ${new Date(cfg.lastSyncedAt).toLocaleTimeString()}`);
+          await updateStorageStats();
+          if (currentScreen === "builder") renderBuilder();
+          if (currentScreen === "mistakes") renderMistakeBank();
+          if (!silent) toast(`Drive synced (${mergedToStore.length} records)!`);
+          return true;
+        } catch (err) {
+          setSyncUI("error", `Sync failed: ${err.message}`);
+          if (!silent) toast(`Drive sync failed: ${err.message}`);
+          return false;
+        } finally {
+          syncInFlight = false;
+        }
+      }
+
+      /* ======================================================================
+         5. INDEXEDDB ENGINE (Batched Writes — Preserves Existing DB Schema)
          ====================================================================== */
       function openDB() {
         return new Promise((resolve, reject) => {
@@ -1962,15 +2422,6 @@
         });
       }
 
-      function idbDelete(storeName, key) {
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction(storeName, "readwrite");
-          tx.objectStore(storeName).delete(key);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => reject(tx.error);
-        });
-      }
-
       function idbClear(storeName) {
         return new Promise((resolve, reject) => {
           const tx = db.transaction(storeName, "readwrite");
@@ -2010,7 +2461,7 @@
       }
 
       /* ======================================================================
-         3. PURE-JS ZIP READER (EOCD + Central Directory + STORED / DEFLATE)
+         6. PURE-JS ZIP READER (EOCD + Central Directory + STORED / DEFLATE)
          ====================================================================== */
       async function inflateRaw(uint8) {
         if (typeof DecompressionStream === "undefined") {
@@ -2091,7 +2542,7 @@
       }
 
       /* ======================================================================
-         4. IMPORT PIPELINES (MULTI-ZIP, MULTI-JSON, SYNTHETIC SMOKE TEST)
+         7. IMPORT PIPELINES (ZIP, STANDALONE JSON, SYNTHETIC 5-Q SMOKE TEST)
          ====================================================================== */
       function normalizeQuestionList(parsed, fallbackTopic) {
         let rawList = [];
@@ -2106,7 +2557,7 @@
         rawList.forEach((q, idx) => {
           if (!q || !q.question || !Array.isArray(q.options) || q.options.length < 4) return;
           const ans = Number(q.answerIndex);
-          const obj = {
+          out.push({
             id: q.id ? String(q.id) : `q_${Date.now().toString(36)}_${idx}`,
             subject: String(q.subject || "General").trim() || "General",
             topic: String(q.topic || defaultTopic).trim() || "General",
@@ -2117,10 +2568,7 @@
             image: q.image ? normalizePath(q.image) : "",
             imageCaption: q.imageCaption ? String(q.imageCaption).trim() : "",
             explanationImage: q.explanationImage ? normalizePath(q.explanationImage) : ""
-          };
-          if (typeof q.isPyq === "boolean") obj.isPyq = q.isPyq;
-          if (Array.isArray(q.tags)) obj.tags = q.tags;
-          out.push(obj);
+          });
         });
         return out;
       }
@@ -2133,106 +2581,89 @@
         } catch (_) {}
       }
 
-      async function handleZipFiles(fileList) {
-        const files = Array.from(fileList || []);
-        if (!files.length) return;
+      async function handleZipImport(file) {
         const strategy = document.querySelector('input[name="importStrategy"]:checked').value;
-        let totalQs = 0;
-        let totalImgs = 0;
-
         try {
+          setImportProgress(true, "Reading ZIP archive...", 5);
           await requestPersistentStorage();
+          const buffer = await file.arrayBuffer();
+          const zipCtx = parseZipEntries(buffer);
+
+          const jsonEntries = zipCtx.entries.filter((e) => e.name.toLowerCase().endsWith(".json"));
+          const imgEntries = zipCtx.entries.filter((e) => /\.(webp|jpe?g|png|gif)$/i.test(e.name));
+
+          if (!jsonEntries.length) {
+            setImportProgress(false);
+            toast("No .json question file found inside ZIP.");
+            return;
+          }
+
           if (strategy === "replace") {
-            setImportProgress(true, "Clearing previous bank...", 3);
             await idbClear("questions");
             await idbClear("images");
           }
 
-          for (let fIdx = 0; fIdx < files.length; fIdx++) {
-            const file = files[fIdx];
-            const prefix = files.length > 1 ? `[${fIdx + 1}/${files.length} ${file.name}] ` : "";
-            const basePct = (fIdx / files.length) * 100;
-            const span = 100 / files.length;
+          const imgBatch = [];
+          for (let i = 0; i < imgEntries.length; i++) {
+            const ent = imgEntries[i];
+            const raw = await extractZipEntryBytes(zipCtx, ent);
+            const blob = new Blob([raw], { type: mimeFromName(ent.name) });
+            imgBatch.push({ path: ent.name, blob });
+            const base = basename(ent.name);
+            if (base !== ent.name) imgBatch.push({ path: base, blob });
 
-            setImportProgress(true, `${prefix}Reading ZIP...`, basePct + span * 0.05);
-            const buffer = await file.arrayBuffer();
-            const zipCtx = parseZipEntries(buffer);
-
-            const jsonEntries = zipCtx.entries.filter((e) => e.name.toLowerCase().endsWith(".json"));
-            const imgEntries = zipCtx.entries.filter((e) => /\.(webp|jpe?g|png|gif)$/i.test(e.name));
-            if (!jsonEntries.length) continue;
-
-            const imgBatch = [];
-            for (let i = 0; i < imgEntries.length; i++) {
-              const ent = imgEntries[i];
-              const raw = await extractZipEntryBytes(zipCtx, ent);
-              const blob = new Blob([raw], { type: mimeFromName(ent.name) });
-              imgBatch.push({ path: ent.name, blob });
-              const base = basename(ent.name);
-              if (base !== ent.name) imgBatch.push({ path: base, blob });
-
-              if (imgBatch.length >= 50 || i === imgEntries.length - 1) {
-                await idbPutBatch("images", imgBatch.splice(0, imgBatch.length), 50);
-                const sub = 0.1 + ((i + 1) / Math.max(1, imgEntries.length)) * 0.55;
-                setImportProgress(true, `${prefix}Storing ${i + 1}/${imgEntries.length} images...`, basePct + span * sub);
-              }
+            if (imgBatch.length >= 50 || i === imgEntries.length - 1) {
+              await idbPutBatch("images", imgBatch.splice(0, imgBatch.length), 50);
+              const pct = 10 + ((i + 1) / Math.max(1, imgEntries.length)) * 55;
+              setImportProgress(true, `Storing ${i + 1} / ${imgEntries.length} images...`, pct);
             }
-            totalImgs += imgEntries.length;
-
-            const decoder = new TextDecoder("utf-8");
-            let importedQs = [];
-            for (const je of jsonEntries) {
-              const raw = await extractZipEntryBytes(zipCtx, je);
-              try {
-                const parsed = JSON.parse(decoder.decode(raw));
-                importedQs = importedQs.concat(normalizeQuestionList(parsed, basename(je.name).replace(/\.json$/i, "")));
-              } catch (_) {}
-            }
-
-            await idbPutBatch("questions", importedQs, 50, (done, total) => {
-              const sub = 0.68 + (done / Math.max(1, total)) * 0.30;
-              setImportProgress(true, `${prefix}Indexing ${done}/${total} Qs...`, basePct + span * sub);
-            });
-            totalQs += importedQs.length;
           }
 
-          await idbPut("meta", { key: "bankInfo", updatedAt: new Date().toISOString(), lastFile: files[files.length - 1].name });
+          const decoder = new TextDecoder("utf-8");
+          let importedQs = [];
+          for (const je of jsonEntries) {
+            const raw = await extractZipEntryBytes(zipCtx, je);
+            try {
+              const parsed = JSON.parse(decoder.decode(raw));
+              importedQs = importedQs.concat(normalizeQuestionList(parsed, basename(je.name).replace(/\.json$/i, "")));
+            } catch (_) {}
+          }
+
+          setImportProgress(true, `Indexing ${importedQs.length} questions...`, 70);
+          await idbPutBatch("questions", importedQs, 50, (done, total) => {
+            setImportProgress(true, `Indexing ${done} / ${total} questions...`, 70 + (done / Math.max(1, total)) * 28);
+          });
+
+          await idbPut("meta", { key: "bankInfo", updatedAt: new Date().toISOString(), lastFile: file.name });
           await loadBankFromDB();
           setImportProgress(false);
-          if (totalQs > 0) {
-            toast(`Imported ${totalQs} questions & ${totalImgs} images from ${files.length} ZIP${files.length > 1 ? "s" : ""}!`);
-          } else {
-            toast("No .json question files found inside selected ZIP(s).");
-          }
+          toast(`Imported ${importedQs.length} questions & ${imgEntries.length} images!`);
         } catch (err) {
           setImportProgress(false);
           toast(`ZIP import failed: ${err.message}`);
         }
       }
 
-      async function handleJsonFiles(fileList) {
-        const files = Array.from(fileList || []);
-        if (!files.length) return;
+      async function handleJsonImport(file) {
         const strategy = document.querySelector('input[name="importStrategy"]:checked').value;
-        let totalQs = 0;
-
         try {
+          setImportProgress(true, "Reading JSON...", 15);
           await requestPersistentStorage();
-          if (strategy === "replace") await idbClear("questions");
-
-          for (let i = 0; i < files.length; i++) {
-            const file = files[i];
-            setImportProgress(true, `Reading ${file.name} (${i + 1}/${files.length})...`, ((i + 0.2) / files.length) * 100);
-            const parsed = JSON.parse(await file.text());
-            const qs = normalizeQuestionList(parsed, file.name.replace(/\.json$/i, ""));
-            if (qs.length) {
-              await idbPutBatch("questions", qs, 50);
-              totalQs += qs.length;
-            }
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          const qs = normalizeQuestionList(parsed, file.name.replace(/\.json$/i, ""));
+          if (!qs.length) {
+            setImportProgress(false);
+            toast("No valid questions found in JSON.");
+            return;
           }
+          if (strategy === "replace") await idbClear("questions");
+          await idbPutBatch("questions", qs, 50, (done, total) => {
+            setImportProgress(true, `Indexing ${done} / ${total} questions...`, 20 + (done / total) * 75);
+          });
           await loadBankFromDB();
           setImportProgress(false);
-          toast(totalQs ? `Imported ${totalQs} questions from JSON!` : "No valid questions found in JSON.");
+          toast(`Imported ${qs.length} questions from JSON!`);
         } catch (err) {
           setImportProgress(false);
           toast(`JSON error: ${err.message}`);
@@ -2284,16 +2715,16 @@
             image: "images/demo_diag_1.png", imageCaption: "Synthetic Diagram A (Tap to Zoom)", explanationImage: ""
           },
           {
-            id: "demo_q2", subject: "Demo Science", topic: "INI-CET PYQ",
-            question: "Smoke Test 2 (INI-CET PYQ): Which marking scheme is the official INI-CET default in this CBT shell?",
+            id: "demo_q2", subject: "Demo Science", topic: "UI Smoke Test",
+            question: "Smoke Test 2: Which marking scheme is the official INI-CET default in this CBT shell?",
             options: ["+4 correct / −1 incorrect", "+1 correct / −0.333 incorrect", "+2 correct / −0.5 incorrect", "+1 correct / 0 incorrect"],
             answerIndex: 1,
-            explanation: "INI-CET uses +1 for each correct answer and −1/3 (−0.333) for each incorrect answer.",
+            explanation: "INI-CET uses +1 for each correct answer, −1/3 (−0.333) for each incorrect answer, and 0 for unattempted or Marked for Review.",
             image: "", imageCaption: "", explanationImage: ""
           },
           {
             id: "demo_q3", subject: "Demo Logic", topic: "Image & Explanation",
-            question: "Smoke Test 3 (Image + Explanation Image): How are images stored when you import subject ZIPs?",
+            question: "Smoke Test 3 (Image + Explanation Image): How are images stored when you import a large qbank.zip?",
             options: ["As external internet URLs", "As binary Blobs inside IndexedDB", "Inside browser cookies", "Inside localStorage strings"],
             answerIndex: 1,
             explanation: "Binary Blobs in IndexedDB avoid memory bloat and localStorage 5 MB caps, allowing thousands of images offline.",
@@ -2301,18 +2732,18 @@
           },
           {
             id: "demo_q4", subject: "Demo Logic", topic: "Workflow Test",
-            question: "Smoke Test 4 (PYQ): What happens when you tap Save & Next on a Marked for Review question?",
-            options: ["The review flag is automatically cleared and the tile turns green", "The review flag stays permanently stuck", "Your chosen option gets erased", "The app restarts"],
+            question: "Smoke Test 4: How many consecutive correct attempts graduate a question out of the Daily 20 Frequently Wrong pool?",
+            options: ["2 correct attempts in a row", "1 correct attempt", "10 correct attempts", "It never graduates"],
             answerIndex: 0,
-            explanation: "Save & Next automatically clears the purple Marked for Review flag, or you can tap Unmark Review directly without leaving the question.",
+            explanation: "Answering a previously wrong question correctly 2 times in a row marks it Mastered and removes it from your active Daily 20 Weak Spots pool.",
             image: "", imageCaption: "", explanationImage: ""
           },
           {
-            id: "demo_q5", subject: "Demo Workflow", topic: "Offline Storage",
-            question: "Smoke Test 5: Where can you search past attempted MCQs and view previous test sessions?",
-            options: ["History & Search tab in the top navigation bar", "Clear Entire Q-Bank", "Pause Exam", "Clear Response"],
+            id: "demo_q5", subject: "Demo Workflow", topic: "Cloud & Offline Sync",
+            question: "Smoke Test 5: Where does the Google Drive Sync bridge store your synced test history?",
+            options: ["cbt_memory.json inside your Drive INICET_Mistakes folder", "Public social media feed", "Browser cookies only", "Temporary RAM only"],
             answerIndex: 0,
-            explanation: "The History & Search tab lets you search attempted MCQs or the entire bank by keyword, subject, topic, Image-Based, or PYQ tag.",
+            explanation: "Your personal Apps Script Web App merges phone & tablet attempts into cbt_memory.json in your Google Drive.",
             image: "", imageCaption: "", explanationImage: ""
           }
         ];
@@ -2323,48 +2754,33 @@
       }
 
       /* ======================================================================
-         5. LOAD BANK, STORAGE STATS & TEST BUILDER FILTERS
+         8. LOAD BANK, STORAGE STATS, DAILY 20 BANNER & TEST BUILDER FILTERS
          ====================================================================== */
       async function loadBankFromDB() {
         allQuestions = await idbGetAll("questions");
         const histArr = await idbGetAll("history");
-        historyMap = new Map(histArr.map((h) => [h.id, h]));
-        savedSessions = await idbGetAll("sessions");
-        savedSessions.sort((a, b) => {
-          const ta = a.completedAt ? Date.parse(a.completedAt) : Number((a.id || "").split("_")[1] || 0);
-          const tb = b.completedAt ? Date.parse(b.completedAt) : Number((b.id || "").split("_")[1] || 0);
-          return tb - ta;
-        });
+        historyMap = new Map(histArr.map((h) => [h.id, normalizeHistoryRecord(h)]));
         const imgKeys = await idbGetAllKeys("images");
         imagePathSet = new Set(imgKeys);
 
-        // Preserve any existing selection if non-empty; otherwise select all
-        const allSubjSet = new Set(allQuestions.map((q) => q.subject));
-        const allTopicSet = new Set(allQuestions.map((q) => q.topic));
-        selectedSubjects = new Set(allSubjSet);
-        selectedTopics = new Set(allTopicSet);
+        selectedSubjects = new Set(allQuestions.map((q) => q.subject));
+        selectedTopics = new Set(allQuestions.map((q) => q.topic));
 
         await updateStorageStats();
         renderBuilder();
       }
 
       async function updateStorageStats() {
-        const imgQCount = allQuestions.filter((q) => Boolean(q.image)).length;
-        const pyqQCount = allQuestions.filter((q) => isPyqQuestion(q)).length;
-        const attQCount = allQuestions.filter((q) => {
-          const h = historyMap.get(q.id);
-          return h && h.attempts > 0;
-        }).length;
+        const imgQCount = allQuestions.filter((q) => q.image).length;
         const subjCount = new Set(allQuestions.map((q) => q.subject)).size;
         const topicCount = new Set(allQuestions.map((q) => q.topic)).size;
+        const activeWeak = allQuestions.filter((q) => isActiveWeakSpot(historyMap.get(q.id))).length;
 
         $("stTotalQ").textContent = allQuestions.length;
         $("stImgQ").textContent = imgQCount;
-        $("stPyqQ").textContent = pyqQCount;
-        $("stAttQ").textContent = attQCount;
         $("stSubj").textContent = subjCount;
         $("stTopic").textContent = topicCount;
-        $("hsSessionCount").textContent = savedSessions.length;
+        $("stWeakActive").textContent = activeWeak;
 
         let storageText = "0 MB";
         let persisted = false;
@@ -2381,86 +2797,96 @@
         $("stStorage").textContent = storageText;
         $("storageDetailsText").innerHTML =
           `<strong>Storage Used:</strong> ${storageText} &middot; <strong>Persistent:</strong> ${persisted ? "Yes" : "Browser Default"}<br>` +
-          `<strong>Stored:</strong> ${allQuestions.length} Questions &middot; ${imagePathSet.size} Image Keys &middot; ${attQCount} Attempted &middot; ${savedSessions.length} Past Tests`;
+          `<strong>Stored:</strong> ${allQuestions.length} Questions &middot; ${imagePathSet.size} Image Keys &middot; ${historyMap.size} Attempted Records`;
+      }
+
+      function renderDaily20Banner() {
+        const activeWeakQs = getRankedDaily20Questions();
+        const gradCount = allQuestions.filter((q) => isGraduatedWeakSpot(historyMap.get(q.id))).length;
+        const drillCount = Math.min(20, activeWeakQs.length);
+
+        $("daily20ActivePill").textContent = `${activeWeakQs.length} Active Weak Spots`;
+        $("daily20GradPill").textContent = `${gradCount} Mastered (${WEAK_GRADUATION_STREAK}× Streak)`;
+
+        const btn = $("startDaily20Btn");
+        const mbBtn = $("mbStartDaily20Btn");
+        btn.disabled = drillCount === 0;
+        if (mbBtn) mbBtn.disabled = drillCount === 0;
+        btn.textContent = drillCount === 0
+          ? "No Weak Spots Yet"
+          : drillCount < 20
+            ? `Start Weak Spots (${drillCount} Qs)`
+            : "Start Daily 20 Drill";
+
+        const meta = $("daily20Meta");
+        meta.innerHTML = "";
+        if (activeWeakQs.length > 0) {
+          const topSubjCounts = {};
+          activeWeakQs.forEach((q) => { topSubjCounts[q.subject] = (topSubjCounts[q.subject] || 0) + 1; });
+          const topSubjs = Object.entries(topSubjCounts).sort((a, b) => b[1] - a[1]).slice(0, 3);
+          const maxWrong = Math.max(...activeWeakQs.map((q) => historyMap.get(q.id).wrongCount));
+          const p1 = document.createElement("span");
+          p1.className = "pill pill-freq";
+          p1.textContent = `Highest Repeat Miss: ${maxWrong}×`;
+          meta.appendChild(p1);
+          topSubjs.forEach(([s, c]) => {
+            const sp = document.createElement("span");
+            sp.className = "pill pill-subject";
+            sp.textContent = `${s}: ${c}`;
+            meta.appendChild(sp);
+          });
+        }
       }
 
       function getPoolFilteredQuestions() {
         return allQuestions.filter((q) => {
           const h = historyMap.get(q.id);
           if (currentPool === "unattempted" && h && h.attempts > 0) return false;
-          if (currentPool === "attempted" && (!h || h.attempts <= 0)) return false;
+          if (currentPool === "freq_wrong" && !isActiveWeakSpot(h)) return false;
           if (currentPool === "wrong" && (!h || h.wrongCount <= 0)) return false;
+          if (currentPool === "image" && !q.image) return false;
           if (currentPool === "tagged" && (!h || !h.mistakeTags || !h.mistakeTags.length)) return false;
           return true;
         });
       }
 
-      function getPoolAndTagFilteredQuestions() {
-        return getPoolFilteredQuestions().filter((q) => {
-          if (builderFilterImage && !q.image) return false;
-          if (builderFilterPyq && !isPyqQuestion(q)) return false;
-          return true;
-        });
-      }
-
       function getMatchingQuestions() {
-        return getPoolAndTagFilteredQuestions().filter((q) => selectedSubjects.has(q.subject) && selectedTopics.has(q.topic));
+        return getPoolFilteredQuestions().filter((q) => selectedSubjects.has(q.subject) && selectedTopics.has(q.topic));
       }
 
       function renderBuilder() {
+        renderDaily20Banner();
+
         const poolQs = getPoolFilteredQuestions();
-
-        // Update Quick Tag counts based on current Pool + Selected Subjects/Topics (or Pool overall if helpful)
-        const imgCountInPool = poolQs.filter((q) => Boolean(q.image) && (!builderFilterPyq || isPyqQuestion(q))).length;
-        const pyqCountInPool = poolQs.filter((q) => isPyqQuestion(q) && (!builderFilterImage || Boolean(q.image))).length;
-        $("tagImageCnt").textContent = `(${imgCountInPool})`;
-        $("tagPyqCnt").textContent = `(${pyqCountInPool})`;
-        $("tagImageBtn").classList.toggle("active", builderFilterImage);
-        $("tagPyqBtn").classList.toggle("active", builderFilterPyq);
-
-        const taggedPoolQs = getPoolAndTagFilteredQuestions();
-
-        // Separate Subjects selector
         const subjCounts = {};
-        taggedPoolQs.forEach((q) => { subjCounts[q.subject] = (subjCounts[q.subject] || 0) + 1; });
+        poolQs.forEach((q) => { subjCounts[q.subject] = (subjCounts[q.subject] || 0) + 1; });
         const sKw = ($("subjSearch").value || "").toLowerCase().trim();
         const sWrap = $("subjChips");
         sWrap.innerHTML = "";
-        const subjKeys = Object.keys(subjCounts).sort();
-        subjKeys.forEach((s) => {
+        Object.keys(subjCounts).sort().forEach((s) => {
           if (sKw && !s.toLowerCase().includes(sKw)) return;
           const chip = document.createElement("button");
           chip.type = "button";
           chip.className = "sel-chip" + (selectedSubjects.has(s) ? " selected" : "");
           chip.innerHTML = `${esc(s)} <span class="cnt">(${subjCounts[s]})</span>`;
           chip.addEventListener("click", () => {
-            if (selectedSubjects.has(s)) {
-              selectedSubjects.delete(s);
-            } else {
-              selectedSubjects.add(s);
-              // Automatically enable topics belonging to newly selected subject if none of its topics were selected
-              const subjTopics = new Set(allQuestions.filter((q) => q.subject === s).map((q) => q.topic));
-              const hasAny = [...subjTopics].some((t) => selectedTopics.has(t));
-              if (!hasAny) subjTopics.forEach((t) => selectedTopics.add(t));
-            }
+            if (selectedSubjects.has(s)) selectedSubjects.delete(s); else selectedSubjects.add(s);
             renderBuilder();
           });
           sWrap.appendChild(chip);
         });
-        if (!subjKeys.length) {
-          sWrap.innerHTML = `<span style="font-size:0.8rem; color:var(--text-subtle);">${allQuestions.length ? "No subjects match the active Pool / Quick Tags." : "Import a ZIP/JSON or load 5 Demo Qs to begin."}</span>`;
+        if (!Object.keys(subjCounts).length) {
+          sWrap.innerHTML = `<span style="font-size:0.8rem; color:var(--text-subtle);">No matching subjects in this pool. Import a ZIP/JSON or switch pool filter.</span>`;
         }
 
-        // Separate Topics selector (scoped strictly to selectedSubjects)
         const topicCounts = {};
-        taggedPoolQs.forEach((q) => {
+        poolQs.forEach((q) => {
           if (selectedSubjects.has(q.subject)) topicCounts[q.topic] = (topicCounts[q.topic] || 0) + 1;
         });
         const tKw = ($("topicSearch").value || "").toLowerCase().trim();
         const tWrap = $("topicChips");
         tWrap.innerHTML = "";
-        const topicKeys = Object.keys(topicCounts).sort();
-        topicKeys.forEach((t) => {
+        Object.keys(topicCounts).sort().forEach((t) => {
           if (tKw && !t.toLowerCase().includes(tKw)) return;
           const chip = document.createElement("button");
           chip.type = "button";
@@ -2472,9 +2898,6 @@
           });
           tWrap.appendChild(chip);
         });
-        if (!topicKeys.length) {
-          tWrap.innerHTML = `<span style="font-size:0.8rem; color:var(--text-subtle);">${selectedSubjects.size ? "No topics match the active filters." : "Select at least one subject above to see its topics."}</span>`;
-        }
 
         const matching = getMatchingQuestions();
         $("matchCountPill").textContent = `${matching.length} matching`;
@@ -2483,11 +2906,12 @@
       }
 
       /* ======================================================================
-         6. NAVIGATION
+         9. NAVIGATION
          ====================================================================== */
       function showScreen(name) {
+        currentScreen = name;
         clearObjectUrls();
-        ["builder", "exam", "review", "history", "mistakes"].forEach((s) => {
+        ["builder", "exam", "review", "mistakes"].forEach((s) => {
           $(`screen${s.charAt(0).toUpperCase() + s.slice(1)}`).classList.toggle("hidden", s !== name);
         });
         document.querySelectorAll(".nav-btn[data-nav]").forEach((b) => {
@@ -2499,12 +2923,14 @@
         if (name === "builder") renderBuilder();
         if (name === "exam" && activeSession) renderExamQuestion();
         if (name === "review" && activeSession) renderReviewScreen();
-        if (name === "history") renderHistoryScreen();
-        if (name === "mistakes") renderMistakeBank();
+        if (name === "mistakes") {
+          populateSyncInputs();
+          renderMistakeBank();
+        }
       }
 
       /* ======================================================================
-         7. CBT EXAM ENGINE (WITH FIXED MARK FOR REVIEW TOGGLE & SAVE CLEAR)
+         10. CBT EXAM ENGINE
          ====================================================================== */
       function getMarkingValues() {
         const v = $("cfgMarking").value;
@@ -2522,10 +2948,25 @@
         return a;
       }
 
+      function startDaily20Drill() {
+        const qs = getRankedDaily20Questions(20);
+        if (!qs.length) {
+          toast("No active weak spots yet — complete a test first!");
+          return;
+        }
+        startCustomTest(qs, `Daily ${qs.length} Frequently Wrong`);
+      }
+
       function startCustomTest(overrideQuestions, customTitle) {
         let pool = overrideQuestions ? overrideQuestions.slice() : getMatchingQuestions();
         if (!pool.length) return;
-        if (!overrideQuestions && $("cfgShuffle").checked) pool = shuffleArray(pool);
+        if (!overrideQuestions) {
+          if (currentPool === "freq_wrong" && !$("cfgShuffle").checked) {
+            pool.sort((a, b) => (historyMap.get(b.id)?.wrongCount || 0) - (historyMap.get(a.id)?.wrongCount || 0));
+          } else if ($("cfgShuffle").checked) {
+            pool = shuffleArray(pool);
+          }
+        }
 
         const activePreset = document.querySelector("#countPresets .preset-pill.active");
         const isAll = !overrideQuestions && activePreset && activePreset.dataset.count === "all";
@@ -2611,6 +3052,7 @@
         clearObjectUrls();
         const q = activeSession.questions[activeSession.currentIdx];
         const r = activeSession.responses[q.id];
+        const h = historyMap.get(q.id);
         r.visited = true;
 
         $("examTitle").textContent = activeSession.title;
@@ -2618,17 +3060,20 @@
         $("examQNum").textContent = `Question ${activeSession.currentIdx + 1} of ${activeSession.questions.length}`;
         $("examQSubj").textContent = q.subject;
         $("examQTopic").textContent = q.topic;
-        $("examQPyq").classList.toggle("hidden", !isPyqQuestion(q));
-        $("examQImgBadge").classList.toggle("hidden", !q.image);
-        $("examMarkedBadge").classList.toggle("hidden", !r.marked);
         $("examQStem").textContent = q.question;
-        $("mfrRuleTxt").textContent = activeSession.mfrZero ? "Answered & Marked (0 marks)" : "Answered & Marked (Evaluated)";
+        $("mfrRuleTxt").textContent = activeSession.mfrZero ? "Answered & Marked (0 marks — INI-CET)" : "Answered & Marked (Evaluated)";
 
-        // Update Mark / Unmark buttons cleanly
-        $("markNextBtn").classList.toggle("hidden", r.marked);
-        $("unmarkBtn").classList.toggle("hidden", !r.marked);
+        const freqPill = $("examQFreq");
+        if (h && h.wrongCount > 0) {
+          freqPill.textContent = `Missed ${h.wrongCount}× · Streak ${h.consecutiveCorrect || 0}/${WEAK_GRADUATION_STREAK}`;
+          freqPill.classList.remove("hidden");
+        } else {
+          freqPill.classList.add("hidden");
+        }
 
-        // Lazy-load question image from IndexedDB
+        const pctProgress = ((activeSession.currentIdx + 1) / Math.max(1, activeSession.questions.length)) * 100;
+        $("examProgressFill").style.width = `${pctProgress}%`;
+
         const imgSlot = $("examQImgSlot");
         imgSlot.innerHTML = "";
         if (q.image) {
@@ -2642,7 +3087,6 @@
           }
         }
 
-        // Options A-D
         const oWrap = $("examOptionsList");
         oWrap.innerHTML = "";
         const reveal = activeSession.mode === "practice" && r.checked;
@@ -2706,7 +3150,7 @@
               pSlot.appendChild(eBox);
             }
           }
-          pSlot.appendChild(buildMistakeTagBar(q));
+          pSlot.appendChild(buildMistakeTagBar(q.id));
         } else {
           pSlot.classList.add("hidden");
         }
@@ -2769,58 +3213,17 @@
         });
         $("smA").textContent = a;
         $("smAM").textContent = am;
-        $("smAMLabel").textContent = activeSession.mfrZero
-          ? "Answered & Marked for Review (0 marks)"
-          : "Answered & Marked for Review (Evaluated)";
         $("smM").textContent = m;
         $("smNA").textContent = na;
         $("smNV").textContent = nv;
         $("submitModal").classList.remove("hidden");
       }
 
-      function evalSessionOutcomeFor(session, q) {
-        const r = session.responses[q.id];
-        if (!r || r.selected === null) return "Unanswered";
-        if (r.marked && session.mfrZero) return "Unanswered";
-        return r.selected === q.answerIndex ? "Correct" : "Incorrect";
-      }
-
       function evalSessionOutcome(q) {
-        return evalSessionOutcomeFor(activeSession, q);
-      }
-
-      function computeSessionStats(session) {
-        let cor = 0, inc = 0, una = 0, tSum = 0;
-        (session.questions || []).forEach((q) => {
-          const r = (session.responses && session.responses[q.id]) || {};
-          const out = evalSessionOutcomeFor(session, q);
-          if (out === "Correct") cor++; else if (out === "Incorrect") inc++; else una++;
-          tSum += r.timeSpent || 0;
-        });
-        const pos = session.posMarks !== undefined ? session.posMarks : 1;
-        const neg = session.negMarks !== undefined ? session.negMarks : -0.3333;
-        const score = cor * pos + inc * neg;
-        const maxScore = (session.questions || []).length * pos;
-        const att = cor + inc;
-        const acc = att > 0 ? Math.round((cor / att) * 100) : 0;
-        return { cor, inc, una, tSum, score, maxScore, acc };
-      }
-
-      function recordPracticeCheck(q, r) {
-        if (r.selected === null) return;
-        const out = r.selected === q.answerIndex ? "Correct" : "Incorrect";
-        const prev = getOrInitHistory(q.id);
-        if (!r._recordedPractice) {
-          prev.attempts++;
-          if (out === "Correct") prev.correctCount++;
-          else prev.wrongCount++;
-          r._recordedPractice = true;
-        }
-        prev.lastResult = out;
-        prev.lastSelected = r.selected;
-        prev.lastAttemptedAt = new Date().toISOString();
-        if (r.marked) prev.bookmarked = true;
-        idbPut("history", prev);
+        const r = activeSession.responses[q.id];
+        if (!r || r.selected === null) return "Unanswered";
+        if (r.marked && activeSession.mfrZero) return "Unanswered";
+        return r.selected === q.answerIndex ? "Correct" : "Incorrect";
       }
 
       async function finalizeExam(auto) {
@@ -2829,84 +3232,66 @@
         stopExamTimer();
         activeSession.status = "completed";
         activeSession.paused = false;
-        activeSession.completedAt = new Date().toISOString();
-        activeSession.summary = computeSessionStats(activeSession);
 
-        const nowIso = activeSession.completedAt;
+        const now = Date.now();
         const histUpdates = [];
         activeSession.questions.forEach((q) => {
           const r = activeSession.responses[q.id];
           const out = evalSessionOutcome(q);
-          const prev = getOrInitHistory(q.id);
-          if (out !== "Unanswered" && !r._recordedPractice) {
-            prev.attempts++;
-            if (out === "Correct") prev.correctCount++;
-            if (out === "Incorrect") prev.wrongCount++;
-          }
+          const prev = normalizeHistoryRecord(historyMap.get(q.id) || { id: q.id });
+
           if (out !== "Unanswered") {
+            prev.attempts++;
+            prev.lastAttemptedAt = now;
             prev.lastResult = out;
-            prev.lastSelected = r.selected;
-            prev.lastAttemptedAt = nowIso;
-          } else if (prev.attempts === 0) {
-            prev.lastResult = "Unanswered";
+            prev.updatedAt = now;
           }
-          if (r.marked) prev.bookmarked = true;
+          if (out === "Correct") {
+            prev.correctCount++;
+            prev.consecutiveCorrect = (prev.consecutiveCorrect || 0) + 1;
+          }
+          if (out === "Incorrect") {
+            prev.wrongCount++;
+            prev.consecutiveCorrect = 0;
+            prev.lastMissedAt = now;
+          }
+          if (r.marked) {
+            prev.bookmarked = true;
+            prev.updatedAt = now;
+          }
           historyMap.set(q.id, prev);
           histUpdates.push(prev);
         });
 
         await idbPutBatch("history", histUpdates, 50);
         await idbPut("sessions", activeSession);
-        savedSessions = await idbGetAll("sessions");
-        savedSessions.sort((a, b) => {
-          const ta = a.completedAt ? Date.parse(a.completedAt) : Number((a.id || "").split("_")[1] || 0);
-          const tb = b.completedAt ? Date.parse(b.completedAt) : Number((b.id || "").split("_")[1] || 0);
-          return tb - ta;
-        });
         await updateStorageStats();
 
         if (auto) toast("Time is up! Test auto-submitted.");
         showScreen("review");
         window.scrollTo({ top: 0, behavior: "smooth" });
+
+        const cfg = loadSyncConfig();
+        if (cfg.url && cfg.pin && cfg.auto !== false) {
+          syncWithGoogleDrive(true);
+        }
       }
 
       /* ======================================================================
-         8. SHARED MISTAKE TAG BAR, PYQ MANUAL TOGGLE & REVIEW CARDS
+         11. SHARED MISTAKE TAG BAR & REVIEW CARDS
          ====================================================================== */
       function getOrInitHistory(qId) {
         if (!historyMap.has(qId)) {
-          historyMap.set(qId, {
-            id: qId, attempts: 0, correctCount: 0, wrongCount: 0,
-            lastResult: "Unanswered", lastSelected: null, lastAttemptedAt: "",
-            mistakeTags: [], note: "", bookmarked: false
-          });
+          historyMap.set(qId, normalizeHistoryRecord({ id: qId }));
         }
         return historyMap.get(qId);
       }
 
-      function buildMistakeTagBar(q) {
-        const h = getOrInitHistory(q.id);
+      function buildMistakeTagBar(qId) {
+        const h = getOrInitHistory(qId);
         const bar = document.createElement("div");
         bar.className = "mistake-tags-bar";
-        bar.innerHTML = `<span style="font-size:0.74rem; font-weight:700; color:var(--text-muted);">Tags:</span>`;
-
-        // Manual PYQ tag toggle right in the card
-        const pyqBtn = document.createElement("button");
-        pyqBtn.type = "button";
-        const curPyq = isPyqQuestion(q);
-        pyqBtn.className = "tag-btn t-pyq" + (curPyq ? " active" : "");
-        pyqBtn.textContent = curPyq ? "PYQ ✓" : "+ PYQ";
-        pyqBtn.title = "Toggle PYQ tag for this question";
-        pyqBtn.addEventListener("click", () => {
-          const next = !isPyqQuestion(q);
-          h.pyqTag = next;
-          pyqBtn.classList.toggle("active", next);
-          pyqBtn.textContent = next ? "PYQ ✓" : "+ PYQ";
-          idbPut("history", h);
-          updateStorageStats();
-        });
-        bar.appendChild(pyqBtn);
-
+        bar.innerHTML = `<span style="font-size:0.74rem; font-weight:700; color:var(--text-muted);">Mistake Tags:</span>`;
         MISTAKE_TAGS.forEach((t) => {
           const btn = document.createElement("button");
           btn.type = "button";
@@ -2915,6 +3300,7 @@
           btn.addEventListener("click", () => {
             const idx = h.mistakeTags.indexOf(t.key);
             if (idx === -1) h.mistakeTags.push(t.key); else h.mistakeTags.splice(idx, 1);
+            h.updatedAt = Date.now();
             btn.classList.toggle("active", idx === -1);
             idbPut("history", h);
           });
@@ -2925,35 +3311,26 @@
 
       async function buildReviewCard(q, idxNum, sessionResp) {
         const h = getOrInitHistory(q.id);
-        const out = sessionResp ? evalSessionOutcome(q) : (h.attempts > 0 ? h.lastResult : "Unanswered");
+        const out = sessionResp ? evalSessionOutcome(q) : h.lastResult;
         const pCls = out === "Correct" ? "pill-correct" : out === "Incorrect" ? "pill-incorrect" : "pill-unanswered";
-        const chosenIdx = sessionResp
-          ? sessionResp.selected
-          : (typeof h.lastSelected === "number" ? h.lastSelected : null);
-        const pyqFlag = isPyqQuestion(q);
-
-        const metaRight = sessionResp
-          ? `Time: ${fmtMMSS(sessionResp.timeSpent)}`
-          : (h.attempts > 0
-              ? `Attempts: ${h.attempts} (✓${h.correctCount} / ✕${h.wrongCount})${h.lastAttemptedAt ? ` · ${fmtDateShort(h.lastAttemptedAt)}` : ""}`
-              : "Not yet attempted");
+        const freqBadge = h.wrongCount > 0
+          ? `<span class="pill ${isGraduatedWeakSpot(h) ? "pill-correct" : "pill-freq"}">${isGraduatedWeakSpot(h) ? `Mastered (was ${h.wrongCount}× wrong)` : `Wrong ${h.wrongCount}× · Streak ${h.consecutiveCorrect || 0}/${WEAK_GRADUATION_STREAK}`}</span>`
+          : "";
 
         const card = document.createElement("article");
         card.className = "card";
         card.innerHTML = `
           <div class="card-header">
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-              <strong style="color:var(--navy);">Q${idxNum}</strong>
-              <span class="pill pill-qid">${esc(q.id)}</span>
+              <strong style="color:var(--heading);">Q${idxNum}</strong>
               <span class="pill pill-subject">${esc(q.subject)}</span>
               <span class="pill pill-topic">${esc(q.topic)}</span>
-              ${pyqFlag ? `<span class="pill pill-pyq">PYQ</span>` : ""}
-              ${q.image ? `<span class="pill pill-img">Image</span>` : ""}
               <span class="pill ${pCls}">${out}</span>
+              ${freqBadge}
               ${sessionResp && sessionResp.confidence ? `<span class="pill pill-conf">${esc(sessionResp.confidence)}</span>` : ""}
-              ${(sessionResp && sessionResp.marked) || (!sessionResp && h.bookmarked) ? `<span class="pill pill-marked">Marked</span>` : ""}
+              ${sessionResp && sessionResp.marked ? `<span class="pill pill-marked">Marked</span>` : ""}
             </div>
-            <span class="tabular" style="font-size:0.76rem; color:var(--text-muted); font-weight:600;">${esc(metaRight)}</span>
+            ${sessionResp ? `<span class="tabular" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Time: ${fmtMMSS(sessionResp.timeSpent)}</span>` : ""}
           </div>`;
 
         const body = document.createElement("div");
@@ -2975,16 +3352,15 @@
         oDiv.className = "review-opts";
         q.options.forEach((oTxt, i) => {
           const isC = i === q.answerIndex;
-          const isW = chosenIdx === i && !isC;
+          const isW = sessionResp && sessionResp.selected === i && !isC;
           const d = document.createElement("div");
           d.className = "review-opt" + (isC ? " is-correct" : "") + (isW ? " is-wrong" : "");
-          const pickNote = chosenIdx === i ? (isC ? " (Your Pick)" : " (Your Pick)") : "";
-          d.innerHTML = `<span class="review-opt-mark">${isC ? "✓" : isW ? "✕" : LETTERS[i]}</span><span>${LETTERS[i]}) ${esc(oTxt)}${pickNote ? `<small style="opacity:0.8; font-weight:700;">${pickNote}</small>` : ""}</span>`;
+          d.innerHTML = `<span class="review-opt-mark">${isC ? "✓" : isW ? "✕" : LETTERS[i]}</span><span>${LETTERS[i]}) ${esc(oTxt)}</span>`;
           oDiv.appendChild(d);
         });
         body.appendChild(oDiv);
 
-        body.appendChild(buildMistakeTagBar(q));
+        body.appendChild(buildMistakeTagBar(q.id));
 
         const exp = document.createElement("div");
         exp.className = "exp-box";
@@ -3006,13 +3382,14 @@
 
         const noteWrap = document.createElement("div");
         noteWrap.style.marginTop = "10px";
-        noteWrap.innerHTML = `<label style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-muted); margin-bottom:4px;">Personal Doubt Note (auto-saved):</label>`;
+        noteWrap.innerHTML = `<label style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-muted); margin-bottom:4px;">Personal Doubt Note (auto-saved &amp; synced):</label>`;
         const ta = document.createElement("textarea");
         ta.className = "textarea";
-        ta.placeholder = "Jot down your doubt or high-yield takeaway...";
+        ta.placeholder = "Why did I pick the wrong option? Jot down the conceptual pivot...";
         ta.value = h.note || "";
         ta.addEventListener("input", () => {
           h.note = ta.value;
+          h.updatedAt = Date.now();
           idbPut("history", h);
         });
         noteWrap.appendChild(ta);
@@ -3023,13 +3400,13 @@
       }
 
       /* ======================================================================
-         9. TAB 3: POST-SUBMISSION REVIEW SCREEN
+         12. TAB 3: POST-SUBMISSION REVIEW SCREEN
          ====================================================================== */
       async function renderReviewScreen() {
         let cor = 0, inc = 0, una = 0, tSum = 0;
         const subjMap = {};
         activeSession.questions.forEach((q) => {
-          const r = activeSession.responses[q.id] || {};
+          const r = activeSession.responses[q.id];
           const out = evalSessionOutcome(q);
           if (out === "Correct") cor++; else if (out === "Incorrect") inc++; else una++;
           tSum += r.timeSpent || 0;
@@ -3044,7 +3421,7 @@
         const acc = att > 0 ? Math.round((cor / att) * 100) : 0;
         const avgSec = activeSession.questions.length > 0 ? Math.round(tSum / activeSession.questions.length) : 0;
 
-        $("reviewSubline").textContent = `${activeSession.title} · ${activeSession.markLabel}${activeSession.completedAt ? ` · ${fmtDateShort(activeSession.completedAt)}` : ""}`;
+        $("reviewSubline").textContent = `${activeSession.title} · ${activeSession.markLabel}`;
         $("rScore").textContent = score.toFixed(2);
         $("rMaxScore").textContent = `Score (/${maxScore})`;
         $("rAcc").textContent = `${acc}%`;
@@ -3074,12 +3451,11 @@
         const stF = $("rfStatus").value;
         const tF = $("rfTag").value;
         const items = activeSession.questions.filter((q) => {
-          const r = activeSession.responses[q.id] || {};
+          const r = activeSession.responses[q.id];
           const h = getOrInitHistory(q.id);
           const out = evalSessionOutcome(q);
           if (stF === "Marked" && !r.marked) return false;
           else if (stF === "Image" && !q.image) return false;
-          else if (stF === "PYQ" && !isPyqQuestion(q)) return false;
           else if (["Correct", "Incorrect", "Unanswered"].includes(stF) && out !== stF) return false;
           if (tF !== "all" && !h.mistakeTags.includes(tF)) return false;
           return true;
@@ -3099,187 +3475,7 @@
       }
 
       /* ======================================================================
-         10. TAB 4: ATTEMPTED HISTORY & QUESTION SEARCH
-         ====================================================================== */
-      function populateHistoryDropdowns() {
-        const sSel = $("hsSubjSel");
-        const prevS = sSel.value;
-        sSel.innerHTML = `<option value="all">Subject: All</option>`;
-        [...new Set(allQuestions.map((q) => q.subject))].sort().forEach((s) => {
-          const o = document.createElement("option"); o.value = s; o.textContent = s; sSel.appendChild(o);
-        });
-        if ([...sSel.options].some((o) => o.value === prevS)) sSel.value = prevS;
-
-        const tSel = $("hsTopicSel");
-        const prevT = tSel.value;
-        tSel.innerHTML = `<option value="all">Topic: All</option>`;
-        [...new Set(allQuestions.filter((q) => sSel.value === "all" || q.subject === sSel.value).map((q) => q.topic))].sort().forEach((t) => {
-          const o = document.createElement("option"); o.value = t; o.textContent = t; tSel.appendChild(o);
-        });
-        if ([...tSel.options].some((o) => o.value === prevT)) tSel.value = prevT;
-      }
-
-      function getHistorySearchFiltered() {
-        const kw = ($("hsSearchInput").value || "").toLowerCase().trim();
-        const scope = $("hsScopeSel").value;
-        const subj = $("hsSubjSel").value;
-        const topic = $("hsTopicSel").value;
-        const sortBy = $("hsSortSel").value;
-
-        let list = allQuestions.filter((q) => {
-          const h = historyMap.get(q.id);
-          if (scope === "attempted" && (!h || h.attempts <= 0)) return false;
-          if (scope === "wrong" && (!h || h.wrongCount <= 0)) return false;
-          if (scope === "correct" && (!h || h.correctCount <= 0)) return false;
-          if (scope === "unattempted" && h && h.attempts > 0) return false;
-          if (scope === "marked" && (!h || !h.bookmarked)) return false;
-          if (scope === "notes" && (!h || !h.note || !h.note.trim())) return false;
-
-          if (subj !== "all" && q.subject !== subj) return false;
-          if (topic !== "all" && q.topic !== topic) return false;
-          if (hsFilterImage && !q.image) return false;
-          if (hsFilterPyq && !isPyqQuestion(q)) return false;
-
-          if (kw) {
-            const hay = (
-              q.id + " " + q.subject + " " + q.topic + " " + q.question + " " +
-              (q.options || []).join(" ") + " " + (q.explanation || "") + " " +
-              (h && h.note ? h.note : "")
-            ).toLowerCase();
-            if (!hay.includes(kw)) return false;
-          }
-          return true;
-        });
-
-        if (sortBy === "recent") {
-          list.sort((a, b) => {
-            const ha = historyMap.get(a.id);
-            const hb = historyMap.get(b.id);
-            const ta = ha && ha.lastAttemptedAt ? Date.parse(ha.lastAttemptedAt) : 0;
-            const tb = hb && hb.lastAttemptedAt ? Date.parse(hb.lastAttemptedAt) : 0;
-            if (tb !== ta) return tb - ta;
-            return (hb ? hb.attempts : 0) - (ha ? ha.attempts : 0);
-          });
-        } else if (sortBy === "wrong") {
-          list.sort((a, b) => {
-            const wa = (historyMap.get(a.id) || {}).wrongCount || 0;
-            const wb = (historyMap.get(b.id) || {}).wrongCount || 0;
-            return wb - wa;
-          });
-        }
-        return list;
-      }
-
-      async function renderHistoryScreen() {
-        $("hsTabSearchBtn").classList.toggle("active", hsSubTab === "search");
-        $("hsTabSessionsBtn").classList.toggle("active", hsSubTab === "sessions");
-        $("hsSearchPane").classList.toggle("hidden", hsSubTab !== "search");
-        $("hsSessionsPane").classList.toggle("hidden", hsSubTab !== "sessions");
-        $("hsSessionCount").textContent = savedSessions.length;
-
-        if (hsSubTab === "search") {
-          populateHistoryDropdowns();
-          $("hsTagImageBtn").classList.toggle("active", hsFilterImage);
-          $("hsTagPyqBtn").classList.toggle("active", hsFilterPyq);
-          await renderHistorySearchResults();
-        } else {
-          renderPastSessions();
-        }
-      }
-
-      async function renderHistorySearchResults() {
-        clearObjectUrls();
-        hsLastFiltered = getHistorySearchFiltered();
-        $("hsMatchPill").textContent = `${hsLastFiltered.length} matching`;
-        $("hsStartTestBtn").disabled = hsLastFiltered.length === 0;
-
-        const wrap = $("hsResultsList");
-        wrap.innerHTML = "";
-        if (!hsLastFiltered.length) {
-          $("hsLoadMoreWrap").classList.add("hidden");
-          const scope = $("hsScopeSel").value;
-          const hint = scope === "attempted"
-            ? "No attempted questions match yet. Finish a test (or switch Scope to 'Full Imported Bank' to search all questions)."
-            : "No questions match your current search & filters.";
-          wrap.innerHTML = `<div class="card" style="padding:24px; text-align:center; color:var(--text-subtle);">${hint}</div>`;
-          return;
-        }
-
-        const slice = hsLastFiltered.slice(0, hsVisibleLimit);
-        for (let i = 0; i < slice.length; i++) {
-          wrap.appendChild(await buildReviewCard(slice[i], i + 1, null));
-        }
-
-        const remaining = hsLastFiltered.length - slice.length;
-        $("hsLoadMoreWrap").classList.toggle("hidden", remaining <= 0);
-        if (remaining > 0) {
-          $("hsLoadMoreBtn").textContent = `Load More (${remaining} remaining)`;
-        }
-      }
-
-      function renderPastSessions() {
-        const wrap = $("hsSessionsList");
-        wrap.innerHTML = "";
-        if (!savedSessions.length) {
-          wrap.innerHTML = `<div class="card" style="padding:24px; text-align:center; color:var(--text-subtle);">No completed test sessions saved yet. Finish a test and it will appear here automatically.</div>`;
-          return;
-        }
-        savedSessions.forEach((sess) => {
-          const stats = sess.summary || computeSessionStats(sess);
-          const dt = sess.completedAt ? fmtDateShort(sess.completedAt) : "Completed Test";
-          const div = document.createElement("div");
-          div.className = "session-card";
-          div.innerHTML = `
-            <div>
-              <strong style="color:var(--navy); font-size:0.96rem;">${esc(sess.title || "Custom Test")}</strong>
-              <span class="pill pill-subject" style="margin-left:6px;">${esc(sess.mode === "practice" ? "Practice" : "Exam")}</span>
-              <div class="session-meta tabular">
-                <span>${esc(dt)}</span>
-                <span><strong>Score:</strong> ${stats.score.toFixed(2)} / ${stats.maxScore}</span>
-                <span><strong>Accuracy:</strong> ${stats.acc}%</span>
-                <span style="color:var(--green-dark);">✓ ${stats.cor}</span>
-                <span style="color:var(--red-dark);">✕ ${stats.inc}</span>
-                <span style="color:var(--amber);">— ${stats.una}</span>
-                <span>Time: ${fmtMMSS(stats.tSum)}</span>
-              </div>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary btn-sm" data-act="open">Open Review</button>
-              <button type="button" class="btn btn-secondary btn-sm" data-act="wrong">Re-attempt Wrong</button>
-              <button type="button" class="btn btn-danger-outline btn-sm" data-act="del">Delete</button>
-            </div>`;
-
-          div.querySelector('[data-act="open"]').addEventListener("click", () => {
-            stopExamTimer();
-            activeSession = sess;
-            activeSession.status = "completed";
-            showScreen("review");
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          });
-
-          div.querySelector('[data-act="wrong"]').addEventListener("click", () => {
-            const wrongQs = (sess.questions || []).filter((q) => evalSessionOutcomeFor(sess, q) === "Incorrect");
-            if (!wrongQs.length) { toast("No incorrect questions in this session!"); return; }
-            startCustomTest(wrongQs, `Re-attempt Wrong (${wrongQs.length} Qs)`);
-          });
-
-          div.querySelector('[data-act="del"]').addEventListener("click", () => {
-            openConfirm("Delete Past Session", `Remove "${sess.title}" from your session log? Your individual question history & notes stay intact.`, async () => {
-              await idbDelete("sessions", sess.id);
-              savedSessions = savedSessions.filter((x) => x.id !== sess.id);
-              if (activeSession && activeSession.id === sess.id) activeSession = null;
-              await updateStorageStats();
-              renderPastSessions();
-              toast("Session deleted.");
-            });
-          });
-
-          wrap.appendChild(div);
-        });
-      }
-
-      /* ======================================================================
-         11. TAB 5: CUMULATIVE MISTAKE BANK & DATA MANAGER
+         13. TAB 4: CUMULATIVE MISTAKE BANK & DATA MANAGER
          ====================================================================== */
       function getCumulativeMistakes() {
         return allQuestions.filter((q) => {
@@ -3292,6 +3488,7 @@
       async function renderMistakeBank() {
         clearObjectUrls();
         await updateStorageStats();
+        renderDaily20Banner();
         const allM = getCumulativeMistakes();
 
         const sSel = $("mbSubject");
@@ -3310,25 +3507,30 @@
         });
         if ([...tSel.options].some((o) => o.value === prevT)) tSel.value = prevT;
 
-        $("mbImageBtn").classList.toggle("active", mbFilterImage);
-        $("mbPyqBtn").classList.toggle("active", mbFilterPyq);
-
         const tagF = $("mbTag").value;
+        const sortBy = $("mbSort").value;
         const filtered = allM.filter((q) => {
           const h = getOrInitHistory(q.id);
           if (sSel.value !== "all" && q.subject !== sSel.value) return false;
           if (tSel.value !== "all" && q.topic !== tSel.value) return false;
           if (tagF !== "all" && !h.mistakeTags.includes(tagF)) return false;
-          if (mbFilterImage && !q.image) return false;
-          if (mbFilterPyq && !isPyqQuestion(q)) return false;
           return true;
+        });
+
+        filtered.sort((a, b) => {
+          const ha = getOrInitHistory(a.id);
+          const hb = getOrInitHistory(b.id);
+          if (sortBy === "recent") return (hb.lastMissedAt || hb.updatedAt || 0) - (ha.lastMissedAt || ha.updatedAt || 0);
+          if (sortBy === "subject") return a.subject.localeCompare(b.subject) || a.topic.localeCompare(b.topic);
+          if (hb.wrongCount !== ha.wrongCount) return hb.wrongCount - ha.wrongCount;
+          return (hb.lastMissedAt || 0) - (ha.lastMissedAt || 0);
         });
 
         $("mbCountLbl").textContent = `${filtered.length} mistakes`;
         const wrap = $("mistakeBankList");
         wrap.innerHTML = "";
         if (!filtered.length) {
-          wrap.innerHTML = `<div style="padding:24px; text-align:center; color:var(--text-subtle);">No recorded mistakes match this filter. Complete a test or tag mistakes to build your bank.</div>`;
+          wrap.innerHTML = `<div style="padding:24px; text-align:center; color:var(--text-subtle);">No recorded mistakes yet. Complete a test or tag mistakes to build your bank.</div>`;
           return;
         }
         const slice = filtered.slice(0, 80);
@@ -3338,7 +3540,7 @@
       }
 
       /* ======================================================================
-         12. EXPORT MISTAKES FOR AI MODAL
+         14. EXPORT MISTAKES FOR AI MODAL
          ====================================================================== */
       function openExportModal(scope) {
         exportScope = scope;
@@ -3398,11 +3600,12 @@
             const h = getOrInitHistory(q.id);
             const r = exportScope === "session" ? activeSession.responses[q.id] : null;
             return {
-              id: q.id, subject: q.subject, topic: q.topic, pyq: isPyqQuestion(q),
+              subject: q.subject, topic: q.topic,
               outcome: r ? evalSessionOutcome(q) : h.lastResult,
+              wrongCount: h.wrongCount,
               mistakeTags: h.mistakeTags,
               question: q.question, options: q.options,
-              yourPick: r && r.selected !== null ? LETTERS[r.selected] : (typeof h.lastSelected === "number" ? LETTERS[h.lastSelected] : null),
+              yourPick: r && r.selected !== null ? LETTERS[r.selected] : null,
               correctAnswer: LETTERS[q.answerIndex],
               explanation: q.explanation,
               personalNote: h.note || ""
@@ -3412,17 +3615,15 @@
 
         if (exportFmt === "csv") {
           const escCsv = (v) => `"${String(v === null || v === undefined ? "" : v).replace(/"/g, '""')}"`;
-          const head = ["ID", "Subject", "Topic", "PYQ", "Outcome", "Mistake Tags", "Question", "Your Pick", "Correct Answer", "Explanation", "Personal Note"];
+          const head = ["Subject", "Topic", "Outcome", "Wrong Count", "Mistake Tags", "Question", "Your Pick", "Correct Answer", "Explanation", "Personal Note"];
           const rows = [head.map(escCsv).join(",")];
           items.forEach((q) => {
             const h = getOrInitHistory(q.id);
             const r = exportScope === "session" ? activeSession.responses[q.id] : null;
-            const pickIdx = r ? r.selected : (typeof h.lastSelected === "number" ? h.lastSelected : null);
             rows.push([
-              q.id, q.subject, q.topic, isPyqQuestion(q) ? "Yes" : "No",
-              r ? evalSessionOutcome(q) : h.lastResult, h.mistakeTags.join("; "),
+              q.subject, q.topic, r ? evalSessionOutcome(q) : h.lastResult, h.wrongCount, h.mistakeTags.join("; "),
               q.question,
-              pickIdx !== null ? `${LETTERS[pickIdx]}) ${q.options[pickIdx]}` : "Unattempted",
+              r && r.selected !== null ? `${LETTERS[r.selected]}) ${q.options[r.selected]}` : "Unattempted",
               `${LETTERS[q.answerIndex]}) ${q.options[q.answerIndex]}`,
               q.explanation, h.note || ""
             ].map(escCsv).join(","));
@@ -3438,11 +3639,11 @@
           const h = getOrInitHistory(q.id);
           const r = exportScope === "session" ? activeSession.responses[q.id] : null;
           const out = r ? evalSessionOutcome(q) : h.lastResult;
-          const pickIdx = r ? r.selected : (typeof h.lastSelected === "number" ? h.lastSelected : null);
-          lines.push(`### ${i + 1}. [${q.subject} — ${q.topic}${isPyqQuestion(q) ? " · PYQ" : ""}] ${out}${h.mistakeTags.length ? ` | Tags: ${h.mistakeTags.join(", ")}` : ""}`);
+          const freq = h.wrongCount > 0 ? ` | Wrong Count: ${h.wrongCount}x` : "";
+          lines.push(`### ${i + 1}. [${q.subject} — ${q.topic}] ${out}${freq}${h.mistakeTags.length ? ` | Tags: ${h.mistakeTags.join(", ")}` : ""}`);
           lines.push(`Question: ${q.question}`);
           q.options.forEach((o, idx) => lines.push(`  ${LETTERS[idx]}) ${o}`));
-          if (pickIdx !== null) lines.push(`Your Pick: ${LETTERS[pickIdx]}) ${q.options[pickIdx]}`);
+          if (r) lines.push(`Your Pick: ${r.selected !== null ? `${LETTERS[r.selected]}) ${q.options[r.selected]}` : "Unattempted"}`);
           lines.push(`Correct Answer: ${LETTERS[q.answerIndex]}) ${q.options[q.answerIndex]}`);
           lines.push(`Explanation: ${q.explanation}`);
           if (h.note && h.note.trim()) lines.push(`My Doubt Note: ${h.note.trim()}`);
@@ -3461,22 +3662,94 @@
       }
 
       /* ======================================================================
-         13. EVENT LISTENERS & INITIALIZATION
+         15. KEYBOARD SHORTCUTS (EXAM MODE) & EVENT LISTENERS
          ====================================================================== */
+      function handleExamKeydown(e) {
+        if (currentScreen !== "exam" || !activeSession || activeSession.status !== "active") return;
+        const tag = (e.target && e.target.tagName || "").toUpperCase();
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (!$("submitModal").classList.contains("hidden") || !$("lightboxModal").classList.contains("hidden")) {
+          if (e.key === "Escape") {
+            $("submitModal").classList.add("hidden");
+            $("lightboxModal").classList.add("hidden");
+          }
+          return;
+        }
+
+        const k = e.key.toLowerCase();
+        const q = activeSession.questions[activeSession.currentIdx];
+        if (!q) return;
+
+        if (["1", "2", "3", "4"].includes(k)) {
+          activeSession.responses[q.id].selected = Number(k) - 1;
+          renderExamQuestion();
+        } else if (["a", "b", "c", "d"].includes(k) && !e.ctrlKey && !e.metaKey) {
+          activeSession.responses[q.id].selected = k.charCodeAt(0) - 97;
+          renderExamQuestion();
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          $("saveNextBtn").click();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          $("prevQBtn").click();
+        } else if (k === "m" && !e.ctrlKey && !e.metaKey) {
+          $("markNextBtn").click();
+        } else if (k === "c" && !e.ctrlKey && !e.metaKey) {
+          $("clearRespBtn").click();
+        }
+      }
+
       function bindEvents() {
         document.querySelectorAll(".nav-btn[data-nav]").forEach((b) => {
           b.addEventListener("click", () => { if (!b.disabled) showScreen(b.dataset.nav); });
         });
 
-        // Multi-file Imports
+        // Theme & Top Sync
+        $("themeToggleBtn").addEventListener("click", toggleTheme);
+        $("topSyncBtn").addEventListener("click", () => {
+          const cfg = loadSyncConfig();
+          if (cfg.url && cfg.pin) syncWithGoogleDrive(false);
+          else {
+            showScreen("mistakes");
+            $("syncUrlInput").focus();
+            toast("Set up your Apps Script URL & PIN to sync Phone ↔ Tablet.");
+          }
+        });
+
+        // Drive Sync card controls
+        $("saveAndSyncBtn").addEventListener("click", async () => {
+          const url = $("syncUrlInput").value.trim();
+          const pin = $("syncPinInput").value.trim();
+          const auto = $("syncAutoCheck").checked;
+          if (!url || !pin) {
+            toast("Enter both the Apps Script Web App URL and your PIN.");
+            return;
+          }
+          const cfg = loadSyncConfig();
+          saveSyncConfig({ ...cfg, url, pin, auto });
+          await syncWithGoogleDrive(false);
+        });
+
+        $("viewAppsScriptBtn").addEventListener("click", () => {
+          $("appsScriptCodeArea").value = APPS_SCRIPT_TEMPLATE;
+          $("appsScriptModal").classList.remove("hidden");
+        });
+        $("closeAppsScriptBtn").addEventListener("click", () => $("appsScriptModal").classList.add("hidden"));
+        $("copyAppsScriptBtn").addEventListener("click", () => copyText(APPS_SCRIPT_TEMPLATE));
+
+        // Daily 20 launch buttons
+        $("startDaily20Btn").addEventListener("click", startDaily20Drill);
+        $("mbStartDaily20Btn").addEventListener("click", startDaily20Drill);
+
+        // Imports
         $("importZipBtn").addEventListener("click", () => $("importZipInput").click());
         $("importZipInput").addEventListener("change", (e) => {
-          if (e.target.files && e.target.files.length) handleZipFiles(e.target.files);
+          if (e.target.files[0]) handleZipImport(e.target.files[0]);
           e.target.value = "";
         });
         $("importJsonBtn").addEventListener("click", () => $("importJsonInput").click());
         $("importJsonInput").addEventListener("change", (e) => {
-          if (e.target.files && e.target.files.length) handleJsonFiles(e.target.files);
+          if (e.target.files[0]) handleJsonImport(e.target.files[0]);
           e.target.value = "";
         });
         $("loadDemoBtn").addEventListener("click", loadSyntheticDemo);
@@ -3497,7 +3770,7 @@
           });
         });
 
-        // Attempt Pool pills
+        // Pool pills
         document.querySelectorAll("#poolPills .pool-pill").forEach((btn) => {
           btn.addEventListener("click", () => {
             document.querySelectorAll("#poolPills .pool-pill").forEach((x) => x.classList.remove("active"));
@@ -3507,23 +3780,10 @@
           });
         });
 
-        // Quick Tags (Image-Based & PYQ)
-        $("tagImageBtn").addEventListener("click", () => {
-          builderFilterImage = !builderFilterImage;
-          renderBuilder();
-        });
-        $("tagPyqBtn").addEventListener("click", () => {
-          builderFilterPyq = !builderFilterPyq;
-          renderBuilder();
-        });
-
         $("subjSearch").addEventListener("input", renderBuilder);
         $("topicSearch").addEventListener("input", renderBuilder);
         $("subjAllBtn").addEventListener("click", () => {
-          allQuestions.forEach((q) => {
-            selectedSubjects.add(q.subject);
-            selectedTopics.add(q.topic);
-          });
+          allQuestions.forEach((q) => selectedSubjects.add(q.subject));
           renderBuilder();
         });
         $("subjClearBtn").addEventListener("click", () => {
@@ -3552,52 +3812,32 @@
         $("cancelSubmitBtn").addEventListener("click", () => $("submitModal").classList.add("hidden"));
         $("confirmSubmitBtn").addEventListener("click", () => finalizeExam(false));
 
-        // FIXED Mark for Review & Unmark behavior
         $("markNextBtn").addEventListener("click", () => {
           const q = activeSession.questions[activeSession.currentIdx];
           activeSession.responses[q.id].marked = true;
           if (activeSession.currentIdx < activeSession.questions.length - 1) activeSession.currentIdx++;
           renderExamQuestion();
         });
-        const unmarkCurrentQuestion = () => {
-          const q = activeSession.questions[activeSession.currentIdx];
-          activeSession.responses[q.id].marked = false;
-          renderExamQuestion();
-          toast("Removed Mark for Review.");
-        };
-        $("unmarkBtn").addEventListener("click", unmarkCurrentQuestion);
-        $("examMarkedBadge").addEventListener("click", unmarkCurrentQuestion);
-
         $("clearRespBtn").addEventListener("click", () => {
           const q = activeSession.questions[activeSession.currentIdx];
-          const r = activeSession.responses[q.id];
-          r.selected = null;
-          r.checked = false;
-          r.marked = false;
+          activeSession.responses[q.id].selected = null;
+          activeSession.responses[q.id].checked = false;
           renderExamQuestion();
         });
         $("prevQBtn").addEventListener("click", () => {
           if (activeSession.currentIdx > 0) { activeSession.currentIdx--; renderExamQuestion(); }
         });
-        // Save & Next clears the Marked for Review state cleanly (matching real CBT)
         $("saveNextBtn").addEventListener("click", () => {
-          const q = activeSession.questions[activeSession.currentIdx];
-          const r = activeSession.responses[q.id];
-          const wasMarked = r.marked;
-          r.marked = false;
           if (activeSession.currentIdx < activeSession.questions.length - 1) {
             activeSession.currentIdx++;
             renderExamQuestion();
           } else {
-            renderExamQuestion();
-            toast(wasMarked ? "Review mark cleared & saved!" : "Saved (last question).");
+            toast("Saved (last question).");
           }
         });
         $("practiceCheckBtn").addEventListener("click", () => {
           const q = activeSession.questions[activeSession.currentIdx];
-          const r = activeSession.responses[q.id];
-          r.checked = true;
-          recordPracticeCheck(q, r);
+          activeSession.responses[q.id].checked = true;
           renderExamQuestion();
         });
         document.querySelectorAll(".conf-chip").forEach((c) => {
@@ -3619,70 +3859,15 @@
           startCustomTest(wrongQs, `Re-attempt Wrong (${wrongQs.length} Qs)`);
         });
 
-        // History & Search screen
-        $("hsTabSearchBtn").addEventListener("click", () => { hsSubTab = "search"; renderHistoryScreen(); });
-        $("hsTabSessionsBtn").addEventListener("click", () => { hsSubTab = "sessions"; renderHistoryScreen(); });
-
-        $("hsSearchInput").addEventListener("input", () => {
-          clearTimeout(hsSearchTimer);
-          hsVisibleLimit = 30;
-          hsSearchTimer = setTimeout(() => renderHistorySearchResults(), 160);
-        });
-        $("hsScopeSel").addEventListener("change", () => { hsVisibleLimit = 30; renderHistorySearchResults(); });
-        $("hsSubjSel").addEventListener("change", () => {
-          hsVisibleLimit = 30;
-          populateHistoryDropdowns();
-          renderHistorySearchResults();
-        });
-        $("hsTopicSel").addEventListener("change", () => { hsVisibleLimit = 30; renderHistorySearchResults(); });
-        $("hsSortSel").addEventListener("change", () => { hsVisibleLimit = 30; renderHistorySearchResults(); });
-        $("hsTagImageBtn").addEventListener("click", () => {
-          hsFilterImage = !hsFilterImage;
-          hsVisibleLimit = 30;
-          $("hsTagImageBtn").classList.toggle("active", hsFilterImage);
-          renderHistorySearchResults();
-        });
-        $("hsTagPyqBtn").addEventListener("click", () => {
-          hsFilterPyq = !hsFilterPyq;
-          hsVisibleLimit = 30;
-          $("hsTagPyqBtn").classList.toggle("active", hsFilterPyq);
-          renderHistorySearchResults();
-        });
-        $("hsResetBtn").addEventListener("click", () => {
-          $("hsSearchInput").value = "";
-          $("hsScopeSel").value = "attempted";
-          $("hsSubjSel").value = "all";
-          $("hsTopicSel").value = "all";
-          $("hsSortSel").value = "recent";
-          hsFilterImage = false;
-          hsFilterPyq = false;
-          hsVisibleLimit = 30;
-          renderHistoryScreen();
-        });
-        $("hsLoadMoreBtn").addEventListener("click", () => {
-          hsVisibleLimit += 30;
-          renderHistorySearchResults();
-        });
-        $("hsStartTestBtn").addEventListener("click", () => {
-          if (!hsLastFiltered.length) return;
-          const pool = $("cfgShuffle").checked ? shuffleArray(hsLastFiltered) : hsLastFiltered.slice();
-          startCustomTest(pool, `Filtered Revision (${pool.length} Qs)`);
-        });
-
         // Mistake Bank & Data Manager
         $("mbSubject").addEventListener("change", renderMistakeBank);
         $("mbTopic").addEventListener("change", renderMistakeBank);
         $("mbTag").addEventListener("change", renderMistakeBank);
-        $("mbImageBtn").addEventListener("click", () => { mbFilterImage = !mbFilterImage; renderMistakeBank(); });
-        $("mbPyqBtn").addEventListener("click", () => { mbFilterPyq = !mbFilterPyq; renderMistakeBank(); });
+        $("mbSort").addEventListener("change", renderMistakeBank);
         $("mistakeBankExportBtn").addEventListener("click", () => openExportModal("bank"));
 
         $("backupProgressBtn").addEventListener("click", () => {
-          const payload = {
-            exportedAt: new Date().toISOString(),
-            history: Array.from(historyMap.values()),
-            sessions: savedSessions
-          };
+          const payload = { exportedAt: new Date().toISOString(), history: Array.from(historyMap.values()) };
           downloadFile(JSON.stringify(payload, null, 2), "inicet-progress-backup.json", "application/json");
         });
         $("restoreProgressBtn").addEventListener("click", () => $("restoreProgressInput").click());
@@ -3692,13 +3877,14 @@
           try {
             const parsed = JSON.parse(await f.text());
             if (!parsed || !Array.isArray(parsed.history)) throw new Error("Invalid backup format.");
-            await idbPutBatch("history", parsed.history, 50);
-            if (Array.isArray(parsed.sessions) && parsed.sessions.length) {
-              await idbPutBatch("sessions", parsed.sessions, 20);
-            }
+            const merged = parsed.history.map((item) => {
+              const existing = historyMap.get(item.id);
+              return existing ? mergeHistoryRecord(existing, item) : normalizeHistoryRecord(item);
+            });
+            await idbPutBatch("history", merged, 50);
             await loadBankFromDB();
             renderMistakeBank();
-            toast(`Restored ${parsed.history.length} progress records!`);
+            toast(`Merged ${merged.length} progress records!`);
           } catch (err) {
             toast(`Restore failed: ${err.message}`);
           }
@@ -3750,14 +3936,24 @@
           if (confirmCallback) confirmCallback();
           confirmCallback = null;
         });
+
+        document.addEventListener("keydown", handleExamKeydown);
       }
 
       window.addEventListener("DOMContentLoaded", async () => {
+        applyTheme(getCurrentTheme(), false);
+        requestAnimationFrame(() => document.body.classList.add("theme-ready"));
         try {
           db = await openDB();
           bindEvents();
+          populateSyncInputs();
           await loadBankFromDB();
           showScreen("builder");
+
+          const cfg = loadSyncConfig();
+          if (cfg.url && cfg.pin && cfg.auto !== false) {
+            syncWithGoogleDrive(true);
+          }
         } catch (err) {
           toast(`IndexedDB initialization failed: ${err.message}`);
         }
