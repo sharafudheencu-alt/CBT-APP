@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>INICET-CBT Q-BANK</title>
+  <title>INICET-CBT Studio — Q-Bank, Modules & Search</title>
   <!-- Early theme hydration: prevents white flash on reload -->
   <script>
     (function () {
@@ -1299,6 +1299,543 @@
       .form-row-2 { grid-template-columns: 1fr; }
       .fmt-tabs { grid-template-columns: repeat(2, 1fr); }
     }
+
+    /* ==========================================================================
+       APP SHELL V2: LAYERED INTERFACE, COMMAND DECK, BOTTOM NAV, MODULES & SEARCH
+       ========================================================================== */
+    :root {
+      --glass-topbar: rgba(15, 41, 66, 0.92);
+      --glass-bottom: rgba(255, 255, 255, 0.92);
+      --card-elev: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --accent-cyan: #0ea5e9;
+      --accent-indigo: #6366f1;
+      --hl-bg: #fef08a;
+      --hl-fg: #0f172a;
+    }
+    html[data-theme="dark"] {
+      --glass-topbar: rgba(11, 19, 34, 0.88);
+      --glass-bottom: rgba(19, 27, 43, 0.92);
+      --card-elev: 0 10px 28px rgba(0, 0, 0, 0.42);
+      --hl-bg: rgba(250, 204, 21, 0.34);
+      --hl-fg: #fef9c3;
+    }
+
+    .topbar {
+      background: var(--glass-topbar);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 2px solid rgba(56, 189, 248, 0.55);
+    }
+
+    .brand-seal {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(99, 102, 241, 0.28));
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .seg-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 3px;
+      border-radius: 10px;
+    }
+    .seg-nav .nav-btn {
+      min-height: 34px;
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: #dbeafe;
+      font-size: 0.79rem;
+    }
+    .seg-nav .nav-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+    .seg-nav .nav-btn.active {
+      background: #fff;
+      color: #0f2942;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      background: #ef4444;
+      color: #fff;
+      line-height: 1;
+    }
+    .nav-badge.zero { display: none; }
+
+    .quick-search-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .quick-search-pill:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+    .quick-search-pill kbd {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 0.68rem;
+      font-family: ui-monospace, monospace;
+      color: #fff;
+    }
+
+    /* Screen Layer Transition */
+    @keyframes layerFadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .screen-layer {
+      animation: layerFadeUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Command Deck Hero */
+    .command-deck {
+      background: var(--hero-grad);
+      color: #fff;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--card-elev);
+      position: relative;
+      overflow: hidden;
+    }
+    .command-deck::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 88% 15%, rgba(56, 189, 248, 0.22), transparent 46%),
+                  radial-gradient(circle at 12% 95%, rgba(99, 102, 241, 0.2), transparent 42%);
+      pointer-events: none;
+    }
+    .command-deck > * { position: relative; z-index: 1; }
+
+    .deck-top {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .ring-wrap {
+      width: 92px;
+      height: 92px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ring-wrap svg {
+      width: 92px;
+      height: 92px;
+      transform: rotate(-90deg);
+    }
+    .ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.16);
+      stroke-width: 8;
+    }
+    .ring-fg {
+      fill: none;
+      stroke: #38bdf8;
+      stroke-width: 8;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ring-center {
+      position: absolute;
+      text-align: center;
+      line-height: 1.1;
+    }
+    .ring-pct { font-size: 1.12rem; font-weight: 800; color: #fff; }
+    .ring-lbl { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.05em; color: #bae6fd; margin-top: 2px; }
+
+    .deck-copy h2 { margin: 0 0 4px; font-size: 1.18rem; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
+    .deck-copy p { margin: 0; font-size: 0.82rem; color: #cbd5e1; max-width: 62ch; }
+
+    .deck-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .quick-tile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    .quick-tile:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(125, 211, 252, 0.55);
+      transform: translateY(-1px);
+    }
+    .quick-tile:disabled { opacity: 0.5; cursor: not-allowed; }
+    .quick-tile-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .quick-tile-title { font-size: 0.82rem; font-weight: 700; line-height: 1.2; color: #fff; }
+    .quick-tile-sub { font-size: 0.7rem; color: #cbd5e1; margin-top: 2px; }
+
+    /* Collapsible Library Drawer inside Home */
+    .lib-drawer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .lib-drawer-bar {
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      cursor: pointer;
+      background: var(--surface-alt);
+      user-select: none;
+    }
+    .lib-drawer-bar:hover { background: var(--surface-hover); }
+    .lib-drawer-body {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border-light);
+    }
+    .lib-drawer-body.collapsed { display: none; }
+
+    /* Exam Review Clear Controls */
+    .pill-marked-clear {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      border: 1px solid var(--purple-border);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .pill-marked-clear:hover {
+      background: var(--purple);
+      color: #fff;
+      border-color: var(--purple);
+    }
+    .btn-purple-outline {
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      border: 1.5px solid var(--purple-border);
+    }
+    .btn-purple-outline:hover:not(:disabled) {
+      background: var(--purple);
+      color: #fff;
+      border-color: var(--purple);
+    }
+
+    /* Custom Modules Screen */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr);
+      gap: 16px;
+      margin-bottom: 16px;
+      align-items: start;
+    }
+    .code-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      padding: 11px 12px;
+      border-radius: 9px;
+      border: 1.5px dashed var(--blue-border);
+      background: var(--code-bg);
+      color: var(--code-fg);
+      word-break: break-all;
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+    }
+    .mod-preview-card {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--blue-border);
+    }
+    .mod-preview-card.error {
+      border-color: var(--red-border);
+      background: var(--red-soft);
+      color: var(--red-text);
+    }
+    .saved-modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .mod-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.14s ease, transform 0.14s ease;
+    }
+    .mod-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .mod-card-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--heading);
+      margin: 0;
+    }
+    .mod-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .mod-card-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    /* Search Screen */
+    .search-hero-bar {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-input-lg {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 42px 10px 40px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .search-input-lg:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-ring);
+      background: var(--surface);
+    }
+    .search-ico-left {
+      position: absolute;
+      left: 13px;
+      color: var(--text-subtle);
+      pointer-events: none;
+      font-size: 1rem;
+    }
+    .search-clear-btn {
+      position: absolute;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: var(--gray-tile);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-controls-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .search-filter-chip {
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+    .search-filter-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .search-results-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .search-card-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .search-opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-light);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.86rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .search-opt-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .search-opt-btn.s-correct { background: var(--green-soft); border-color: var(--green-border); color: var(--green-text); font-weight: 600; }
+    .search-opt-btn.s-wrong { background: var(--red-soft); border-color: var(--red-border); color: var(--red-text); }
+    mark.hl {
+      background: var(--hl-bg);
+      color: var(--hl-fg);
+      border-radius: 3px;
+      padding: 0 2px;
+      font-weight: 700;
+    }
+
+    /* Mobile / Tablet Native Bottom App Navigation */
+    .bottom-nav {
+      display: none;
+    }
+    @media (max-width: 899px) {
+      .seg-nav { display: none; }
+      .quick-search-pill .qs-label, .quick-search-pill kbd { display: none; }
+      .deck-top { grid-template-columns: auto minmax(0, 1fr); }
+      .deck-top-right { grid-column: 1 / -1; }
+      .deck-quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .modules-grid { grid-template-columns: 1fr; }
+      .search-card-opts { grid-template-columns: 1fr; }
+      body:not(.in-exam) { padding-bottom: 72px; }
+      body.in-exam .bottom-nav { display: none !important; }
+      .bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 48;
+        background: var(--glass-bottom);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-top: 1px solid var(--border);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.14);
+      }
+      .bnav-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        min-height: 48px;
+        border: none;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--text-subtle);
+        font-size: 0.68rem;
+        font-weight: 700;
+        cursor: pointer;
+        position: relative;
+        transition: all 0.14s ease;
+      }
+      .bnav-btn svg { width: 20px; height: 20px; stroke-width: 2; }
+      .bnav-btn.active {
+        color: var(--primary);
+        background: var(--primary-soft);
+      }
+      .bnav-btn .nav-badge {
+        position: absolute;
+        top: 4px;
+        right: 16%;
+      }
+      .toast { bottom: 78px; }
+      body.in-exam .toast { bottom: 68px; }
+    }
+    @media (max-width: 520px) {
+      .deck-quick-grid { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body>
@@ -1307,75 +1844,142 @@
        ======================================================================== -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
+      <div class="brand" style="cursor:pointer;" id="brandHomeClick">
         <div class="brand-seal">INI</div>
         <div>
-          <h1 class="brand-title">INI-CET CBT Q-Bank Shell</h1>
-          <div class="brand-sub">Offline ZIP Player &middot; Daily 20 Weak Spots &middot; Drive Sync</div>
+          <h1 class="brand-title">INI-CET CBT Studio</h1>
+          <div class="brand-sub">Offline Q-Bank &middot; Custom Modules &middot; Drive Sync</div>
         </div>
       </div>
-      <nav class="nav-tabs" aria-label="Main Navigation">
-        <button type="button" class="nav-btn active" data-nav="builder">Test Builder</button>
-        <button type="button" class="nav-btn" data-nav="exam" id="navExamBtn" disabled>CBT Exam</button>
-        <button type="button" class="nav-btn" data-nav="review" id="navReviewBtn" disabled>Review</button>
-        <button type="button" class="nav-btn" data-nav="mistakes">Mistake Bank &amp; Data</button>
+
+      <nav class="seg-nav" aria-label="Primary Navigation">
+        <button type="button" class="nav-btn active" data-nav="builder">Home</button>
+        <button type="button" class="nav-btn" data-nav="modules">Modules</button>
+        <button type="button" class="nav-btn" data-nav="search">Search Qs</button>
+        <button type="button" class="nav-btn" data-nav="mistakes">Mistakes <span class="nav-badge zero" id="topWeakBadge">0</span></button>
+        <button type="button" class="nav-btn hidden" data-nav="exam" id="navExamBtn" disabled>Live Exam</button>
+        <button type="button" class="nav-btn hidden" data-nav="review" id="navReviewBtn" disabled>Review</button>
+      </nav>
+
+      <div class="topbar-right">
+        <button type="button" class="quick-search-pill" id="topQuickSearchBtn" title="Search Q-Bank (Press /)">
+          <span>🔍</span>
+          <span class="qs-label">Search Qs</span>
+          <kbd>/</kbd>
+        </button>
         <button type="button" class="nav-btn" id="topSyncBtn" title="Sync test memory with Google Drive">
           <span class="sync-dot" id="topSyncDot"></span>
-          <span id="topSyncLabel">Drive Sync</span>
+          <span id="topSyncLabel">Sync</span>
         </button>
         <button type="button" class="nav-btn" id="themeToggleBtn" aria-label="Toggle dark or light mode" title="Switch Light / Dark Mode">
           <span id="themeToggleIcon">🌙</span>
           <span id="themeToggleText">Dark</span>
         </button>
-      </nav>
+      </div>
     </div>
   </header>
 
   <!-- ========================================================================
        TAB 1: CUSTOM TEST BUILDER (HOME)
        ======================================================================== -->
-  <main class="container" id="screenBuilder">
-    <section class="status-hero">
-      <div class="status-top">
-        <div>
-          <h2>Offline Q-Bank Library</h2>
-          <p>Import your local <code>qbank.zip</code> (questions + compressed images) or standalone <code>.json</code> file. Everything stays local in IndexedDB, with optional Drive sync for your phone &amp; tablet progress.</p>
+  <main class="container screen-layer" id="screenBuilder">
+    <!-- COMMAND DECK HERO -->
+    <section class="command-deck" aria-label="Study Command Deck">
+      <div class="deck-top">
+        <div class="ring-wrap" title="Overall Q-Bank Accuracy">
+          <svg viewBox="0 0 100 100">
+            <circle class="ring-bg" cx="50" cy="50" r="40"></circle>
+            <circle class="ring-fg" id="heroAccRing" cx="50" cy="50" r="40" stroke-dasharray="251.33" stroke-dashoffset="251.33"></circle>
+          </svg>
+          <div class="ring-center">
+            <div class="ring-pct tabular" id="heroAccPct">0%</div>
+            <div class="ring-lbl">Accuracy</div>
+          </div>
         </div>
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <label class="check-row" style="color:#e2e8f0; font-size:0.8rem;">
-            <input type="radio" name="importStrategy" value="merge" checked /> Merge / Add
-          </label>
-          <label class="check-row" style="color:#e2e8f0; font-size:0.8rem;">
-            <input type="radio" name="importStrategy" value="replace" /> Replace Bank
-          </label>
+
+        <div class="deck-copy">
+          <h2 id="heroGreeting">INI-CET Command Deck</h2>
+          <p id="heroSubtext">Your offline Q-Bank, Daily 20 weak-spot engine, Marrow-style custom module codes, and instant question search — all in one fast app shell.</p>
+          <div class="stats-strip" style="margin-top:10px;">
+            <div class="mini-stat"><div class="mini-stat-val tabular" id="stTotalQ">0</div><div class="mini-stat-lbl">Total Qs</div></div>
+            <div class="mini-stat"><div class="mini-stat-val tabular" id="stImgQ">0</div><div class="mini-stat-lbl">Image Qs</div></div>
+            <div class="mini-stat"><div class="mini-stat-val tabular" id="stSubj">0</div><div class="mini-stat-lbl">Subjects</div></div>
+            <div class="mini-stat"><div class="mini-stat-val tabular" id="stTopic">0</div><div class="mini-stat-lbl">Topics</div></div>
+            <div class="mini-stat"><div class="mini-stat-val tabular" id="stWeakActive">0</div><div class="mini-stat-lbl">Weak Spots</div></div>
+            <div class="mini-stat"><div class="mini-stat-val tabular" id="stStorage">0 MB</div><div class="mini-stat-lbl">Storage</div></div>
+          </div>
         </div>
       </div>
 
-      <div class="import-actions">
-        <button type="button" class="btn btn-green" id="importZipBtn">Import Q-Bank (.zip)</button>
-        <input type="file" id="importZipInput" accept=".zip,application/zip" class="hidden" />
-        <button type="button" class="btn btn-ghost-light" id="importJsonBtn">Import Topic (.json)</button>
-        <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" />
-        <button type="button" class="btn btn-ghost-light btn-sm" id="loadDemoBtn">Load 5 Synthetic Smoke-Test Questions</button>
+      <div class="deck-quick-grid">
+        <button type="button" class="quick-tile" id="qaDaily20Btn">
+          <span class="quick-tile-ico">🔥</span>
+          <span>
+            <div class="quick-tile-title">Daily 20 Weak Spots</div>
+            <div class="quick-tile-sub" id="qaDaily20Sub">0 active to master</div>
+          </span>
+        </button>
+        <button type="button" class="quick-tile" id="qaQuick20Btn">
+          <span class="quick-tile-ico">⚡</span>
+          <span>
+            <div class="quick-tile-title">Quick 20 Sprint</div>
+            <div class="quick-tile-sub">18 min · INI-CET pace</div>
+          </span>
+        </button>
+        <button type="button" class="quick-tile" id="qaModuleCodeBtn">
+          <span class="quick-tile-ico">🧩</span>
+          <span>
+            <div class="quick-tile-title">Custom Module Code</div>
+            <div class="quick-tile-sub" id="qaModulesSub">Run or share CM1 code</div>
+          </span>
+        </button>
+        <button type="button" class="quick-tile" id="qaSearchBtn">
+          <span class="quick-tile-ico">🔍</span>
+          <span>
+            <div class="quick-tile-title">Search Q-Bank</div>
+            <div class="quick-tile-sub">Stems, options &amp; notes</div>
+          </span>
+        </button>
       </div>
+    </section>
 
-      <div class="progress-wrap hidden" id="importProgressWrap">
-        <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:600;">
-          <span id="importProgressText">Reading ZIP...</span>
-          <span id="importProgressPct" class="tabular">0%</span>
+    <!-- COLLAPSIBLE LIBRARY & IMPORT DRAWER -->
+    <section class="lib-drawer" id="libDrawer">
+      <div class="lib-drawer-bar" id="libDrawerToggle" role="button" tabindex="0">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong style="font-size:0.88rem; color:var(--heading);">📦 Q-Bank Library &amp; Import</strong>
+          <span class="pill pill-topic" id="libDrawerStatusPill">0 questions stored locally</span>
         </div>
-        <div class="progress-bar-track">
-          <div class="progress-bar-fill" id="importProgressFill"></div>
-        </div>
+        <span style="font-size:0.78rem; font-weight:700; color:var(--primary);" id="libDrawerToggleTxt">Expand ▾</span>
       </div>
-
-      <div class="stats-strip">
-        <div class="mini-stat"><div class="mini-stat-val tabular" id="stTotalQ">0</div><div class="mini-stat-lbl">Total Qs</div></div>
-        <div class="mini-stat"><div class="mini-stat-val tabular" id="stImgQ">0</div><div class="mini-stat-lbl">Image Qs</div></div>
-        <div class="mini-stat"><div class="mini-stat-val tabular" id="stSubj">0</div><div class="mini-stat-lbl">Subjects</div></div>
-        <div class="mini-stat"><div class="mini-stat-val tabular" id="stTopic">0</div><div class="mini-stat-lbl">Topics</div></div>
-        <div class="mini-stat"><div class="mini-stat-val tabular" id="stWeakActive">0</div><div class="mini-stat-lbl">Active Weak Spots</div></div>
-        <div class="mini-stat"><div class="mini-stat-val tabular" id="stStorage">0 MB</div><div class="mini-stat-lbl">Storage Used</div></div>
+      <div class="lib-drawer-body" id="libDrawerBody">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+          <p style="margin:0; font-size:0.82rem; color:var(--text-muted);">Import your local <code>qbank.zip</code> (questions + compressed images) or standalone <code>.json</code>. Stored offline in IndexedDB (<code>inicet_qbank_db</code>).</p>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <label class="check-row" style="font-size:0.8rem;">
+              <input type="radio" name="importStrategy" value="merge" checked /> Merge / Add
+            </label>
+            <label class="check-row" style="font-size:0.8rem;">
+              <input type="radio" name="importStrategy" value="replace" /> Replace Bank
+            </label>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="btn btn-green btn-sm" id="importZipBtn">Import Q-Bank (.zip)</button>
+          <input type="file" id="importZipInput" accept=".zip,application/zip" class="hidden" />
+          <button type="button" class="btn btn-primary btn-sm" id="importJsonBtn">Import Topic (.json)</button>
+          <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" />
+          <button type="button" class="btn btn-secondary btn-sm" id="loadDemoBtn">Load 5 Synthetic Smoke-Test Qs</button>
+        </div>
+        <div class="progress-wrap hidden" id="importProgressWrap" style="background:var(--navy-dark); color:#fff;">
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:600;">
+            <span id="importProgressText">Reading ZIP...</span>
+            <span id="importProgressPct" class="tabular">0%</span>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="importProgressFill"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1491,10 +2095,129 @@
 
           <div class="start-footer">
             <div style="font-size:0.88rem; font-weight:700; color:var(--heading);" id="matchSummaryText">0 matching questions available</div>
-            <button type="button" class="btn btn-primary btn-lg" id="startTestBtn" disabled>Start Test</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn btn-secondary" id="builderMakeCodeBtn" disabled title="Encode these filters into a shareable CM1 module code">🧩 Generate Code</button>
+              <button type="button" class="btn btn-primary btn-lg" id="startTestBtn" disabled>Start Test</button>
+            </div>
           </div>
         </div>
       </section>
+    </div>
+  </main>
+
+
+  <!-- ========================================================================
+       TAB: CUSTOM MODULES & SHAREABLE CODES (CM1)
+       ======================================================================== -->
+  <main class="container screen-layer hidden" id="screenModules">
+    <div class="modules-grid">
+      <!-- Left: Join / Run a Module Code -->
+      <section class="card">
+        <div class="card-header">
+          <h2>🧩 Run a Custom Module Code</h2>
+          <span class="pill pill-subject">Offline CM1</span>
+        </div>
+        <div class="card-body">
+          <p style="margin:0 0 10px; font-size:0.83rem; color:var(--text-muted);">Paste any <code>CM1:...</code> module code from your phone, tablet, or study partner to instantly preview and launch the exact same custom test.</p>
+          <textarea id="modJoinInput" class="code-box" placeholder="Paste CM1:... custom module code here"></textarea>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button type="button" class="btn btn-primary btn-sm" id="modDecodeBtn">Preview Code</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="modPasteBtn">Paste from Clipboard</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="modClearJoinBtn">Clear</button>
+          </div>
+
+          <div id="modJoinPreview" class="mod-preview-card hidden"></div>
+        </div>
+      </section>
+
+      <!-- Right: Create / Share a Module Code -->
+      <section class="card">
+        <div class="card-header">
+          <h2>✨ Create &amp; Share Module Code</h2>
+          <span class="pill pill-topic" id="modBuilderMatchPill">0 matching</span>
+        </div>
+        <div class="card-body">
+          <p style="margin:0 0 10px; font-size:0.83rem; color:var(--text-muted);">Encodes your current Test Builder filters (or Search results) into a compact shareable code.</p>
+          <div class="field" style="margin-bottom:10px;">
+            <label for="modCreateTitle">Module Name</label>
+            <input type="text" id="modCreateTitle" class="input" placeholder="e.g., Neuro + Pharma Rapid 36" />
+          </div>
+          <label class="check-row" style="margin-bottom:10px;">
+            <input type="checkbox" id="modLockIdsCheck" checked />
+            <span><strong>Lock exact question set &amp; order</strong> (best for solving identical Qs across phone/tablet or with a partner)</span>
+          </label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <button type="button" class="btn btn-primary btn-sm" id="modGenerateBtn">Generate from Current Builder</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="modGoBuilderBtn">Adjust Filters in Home</button>
+          </div>
+
+          <div id="modGeneratedWrap" class="hidden">
+            <label style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:4px;">Generated Module Code</label>
+            <textarea id="modGeneratedCode" class="code-box" readonly></textarea>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+              <button type="button" class="btn btn-green btn-sm" id="modCopyGenBtn">Copy Code</button>
+              <button type="button" class="btn btn-navy btn-sm" id="modSaveGenBtn">Save to My Modules</button>
+              <button type="button" class="btn btn-primary btn-sm" id="modRunGenBtn">Launch Now</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Saved Modules Deck -->
+    <section class="card">
+      <div class="card-header">
+        <h2>📚 My Saved Custom Modules</h2>
+        <span class="pill pill-topic tabular" id="savedModulesCountPill">0 saved</span>
+      </div>
+      <div class="card-body">
+        <div id="savedModulesList" class="saved-modules-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       TAB: INSTANT OFFLINE Q-BANK SEARCH
+       ======================================================================== -->
+  <main class="container screen-layer hidden" id="screenSearch">
+    <section class="search-hero-bar">
+      <div class="search-input-wrap">
+        <span class="search-ico-left">🔍</span>
+        <input type="search" id="qSearchInput" class="search-input-lg" placeholder="Search stems, options A–D, explanations, topics, doubt notes, or Q-ID..." autocomplete="off" />
+        <button type="button" class="search-clear-btn hidden" id="qSearchClearBtn" title="Clear search">&times;</button>
+      </div>
+
+      <div class="search-controls-row">
+        <select id="qSearchScope" class="select" style="width:auto; min-width:155px; min-height:36px; font-size:0.82rem;">
+          <option value="all">Scope: All Fields</option>
+          <option value="stem">Stems &amp; Options</option>
+          <option value="exp">Explanations Only</option>
+          <option value="notes">Doubt Notes Only</option>
+          <option value="id">Question ID</option>
+        </select>
+        <select id="qSearchSubj" class="select" style="width:auto; min-width:155px; min-height:36px; font-size:0.82rem;">
+          <option value="all">Subject: All</option>
+        </select>
+        <button type="button" class="search-filter-chip" data-sfilter="image">🖼 Image Qs</button>
+        <button type="button" class="search-filter-chip" data-sfilter="wrong">✕ Ever Wrong</button>
+        <button type="button" class="search-filter-chip" data-sfilter="weak">🔥 Active Weak</button>
+        <button type="button" class="search-filter-chip" data-sfilter="unattempted">○ Unattempted</button>
+        <button type="button" class="search-filter-chip" data-sfilter="tagged">🏷 Tagged</button>
+        <button type="button" class="search-filter-chip" data-sfilter="noted">📝 Has Note</button>
+      </div>
+    </section>
+
+    <div class="search-results-bar">
+      <div style="font-size:0.86rem; font-weight:700; color:var(--heading);" id="qSearchSummary">Type a keyword or pick a filter to search your Q-Bank.</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-sm hidden" id="qSearchMakeCodeBtn">🧩 Module Code from Results</button>
+        <button type="button" class="btn btn-primary btn-sm hidden" id="qSearchStartTestBtn">⚡ Practice / Test Results</button>
+      </div>
+    </div>
+
+    <div class="review-list" id="qSearchResults"></div>
+    <div style="text-align:center; margin-top:14px;">
+      <button type="button" class="btn btn-secondary hidden" id="qSearchLoadMoreBtn">Load More Results</button>
     </div>
   </main>
 
@@ -1533,6 +2256,7 @@
             <span class="pill pill-subject" id="examQSubj">Subject</span>
             <span class="pill pill-topic" id="examQTopic">Topic</span>
             <span class="pill pill-freq hidden" id="examQFreq"></span>
+            <button type="button" class="pill-marked-clear hidden" id="examQMarkedPill" title="Click to clear Marked for Review (keeps your answer)">Marked for Review &times;</button>
           </div>
           <span class="tabular" style="font-size:0.8rem; font-weight:700; color:var(--text-muted);" id="examQTimer">00:00</span>
         </div>
@@ -1556,8 +2280,8 @@
             <span>Shortcuts: <strong>1–4 / A–D</strong> Pick</span>
             <span><strong>&rarr;</strong> Save &amp; Next</span>
             <span><strong>&larr;</strong> Prev</span>
-            <span><strong>M</strong> Mark &amp; Next</span>
-            <span><strong>C</strong> Clear</span>
+            <span><strong>M</strong> Mark / Unmark</span>
+            <span><strong>X / Backspace</strong> Clear All</span>
           </div>
         </div>
 
@@ -1596,7 +2320,7 @@
   <!-- ========================================================================
        TAB 3: CHECKING & MISTAKE TAGGING SCREEN (POST-SUBMISSION)
        ======================================================================== -->
-  <main class="container hidden" id="screenReview">
+  <main class="container screen-layer hidden" id="screenReview">
     <section class="card" style="margin-bottom:16px;">
       <div class="card-header" style="background:var(--hero-grad); color:#fff; border-bottom:none;">
         <div>
@@ -1652,7 +2376,7 @@
   <!-- ========================================================================
        TAB 4: MISTAKE BANK, DRIVE SYNC & DATA MANAGER
        ======================================================================== -->
-  <main class="container hidden" id="screenMistakes">
+  <main class="container screen-layer hidden" id="screenMistakes">
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(310px, 1fr)); gap:16px; margin-bottom:16px;">
       <!-- Google Drive Cloud Sync (Phone <-> Tablet) -->
       <section class="card" id="driveSyncCard">
@@ -1882,6 +2606,30 @@
     </div>
   </div>
 
+
+  <!-- ========================================================================
+       MOBILE & TABLET BOTTOM APP NAVIGATION
+       ======================================================================== -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Mobile Navigation">
+    <button type="button" class="bnav-btn active" data-nav="builder">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="bnav-btn" data-nav="modules">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Modules</span>
+    </button>
+    <button type="button" class="bnav-btn" data-nav="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>Search</span>
+    </button>
+    <button type="button" class="bnav-btn" data-nav="mistakes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      <span>Mistakes</span>
+      <span class="nav-badge zero" id="bottomWeakBadge">0</span>
+    </button>
+  </nav>
+
   <div class="toast hidden" id="toast"></div>
 
   <script>
@@ -1897,6 +2645,7 @@
       const WEAK_GRADUATION_STREAK = 2; // Answer right 2x in a row to graduate out of Daily 20
       const LS_THEME = "inicet_theme";
       const LS_SYNC = "inicet_drive_sync_cfg";
+      const LS_MODULES = "inicet_custom_modules_v1";
 
       const MISTAKE_TAGS = [
         { key: "Silly Mistake", cls: "t-silly" },
@@ -2034,6 +2783,14 @@ function doPost(e) {
       let toastTimer = null;
       let syncInFlight = false;
       let currentScreen = "builder";
+      let savedModules = [];
+      let pendingDecodedModule = null;
+      let lastGeneratedModule = null;
+      let searchFilters = new Set();
+      let searchMatches = [];
+      let searchDisplayLimit = 30;
+      let searchDebounceTimer = null;
+      let libDrawerUserToggled = false;
 
       const $ = (id) => document.getElementById(id);
 
@@ -2798,6 +3555,50 @@ function doPost(e) {
         $("storageDetailsText").innerHTML =
           `<strong>Storage Used:</strong> ${storageText} &middot; <strong>Persistent:</strong> ${persisted ? "Yes" : "Browser Default"}<br>` +
           `<strong>Stored:</strong> ${allQuestions.length} Questions &middot; ${imagePathSet.size} Image Keys &middot; ${historyMap.size} Attempted Records`;
+
+        // Update Command Deck circular accuracy ring & app badges
+        let totalCor = 0, totalWr = 0;
+        historyMap.forEach((h) => {
+          totalCor += Number(h.correctCount || 0);
+          totalWr += Number(h.wrongCount || 0);
+        });
+        const totalEvaluated = totalCor + totalWr;
+        const overallAcc = totalEvaluated > 0 ? Math.round((totalCor / totalEvaluated) * 100) : 0;
+        const ringCirc = 251.33;
+        const ringEl = $("heroAccRing");
+        if (ringEl) ringEl.style.strokeDashoffset = String(ringCirc - (ringCirc * overallAcc) / 100);
+        if ($("heroAccPct")) $("heroAccPct").textContent = `${overallAcc}%`;
+
+        const qaD = $("qaDaily20Sub");
+        if (qaD) qaD.textContent = activeWeak > 0 ? `${activeWeak} active weak spots` : "All caught up!";
+        if ($("qaDaily20Btn")) $("qaDaily20Btn").disabled = activeWeak === 0;
+        if ($("qaQuick20Btn")) $("qaQuick20Btn").disabled = allQuestions.length === 0;
+
+        ["topWeakBadge", "bottomWeakBadge"].forEach((id) => {
+          const b = $(id);
+          if (!b) return;
+          b.textContent = activeWeak > 99 ? "99+" : String(activeWeak);
+          b.classList.toggle("zero", activeWeak === 0);
+        });
+
+        const drawerPill = $("libDrawerStatusPill");
+        if (drawerPill) {
+          drawerPill.textContent = allQuestions.length
+            ? `${allQuestions.length} Qs · ${imagePathSet.size} images · ${storageText}`
+            : "Empty — import qbank.zip or .json to begin";
+        }
+        if (!libDrawerUserToggled) {
+          setLibDrawerOpen(allQuestions.length === 0);
+        }
+        populateSearchSubjects();
+      }
+
+      function setLibDrawerOpen(open) {
+        const body = $("libDrawerBody");
+        const txt = $("libDrawerToggleTxt");
+        if (!body || !txt) return;
+        body.classList.toggle("collapsed", !open);
+        txt.textContent = open ? "Collapse ▴" : "Import / Manage ▾";
       }
 
       function renderDaily20Banner() {
@@ -2903,6 +3704,8 @@ function doPost(e) {
         $("matchCountPill").textContent = `${matching.length} matching`;
         $("matchSummaryText").textContent = `${matching.length} matching questions available`;
         $("startTestBtn").disabled = matching.length === 0;
+        if ($("builderMakeCodeBtn")) $("builderMakeCodeBtn").disabled = matching.length === 0;
+        if ($("modBuilderMatchPill")) $("modBuilderMatchPill").textContent = `${matching.length} matching`;
       }
 
       /* ======================================================================
@@ -2911,22 +3714,36 @@ function doPost(e) {
       function showScreen(name) {
         currentScreen = name;
         clearObjectUrls();
-        ["builder", "exam", "review", "mistakes"].forEach((s) => {
-          $(`screen${s.charAt(0).toUpperCase() + s.slice(1)}`).classList.toggle("hidden", s !== name);
+        ["builder", "modules", "search", "exam", "review", "mistakes"].forEach((s) => {
+          const el = $(`screen${s.charAt(0).toUpperCase() + s.slice(1)}`);
+          if (el) el.classList.toggle("hidden", s !== name);
         });
-        document.querySelectorAll(".nav-btn[data-nav]").forEach((b) => {
+        document.body.classList.toggle("in-exam", name === "exam");
+
+        document.querySelectorAll("[data-nav]").forEach((b) => {
           b.classList.toggle("active", b.dataset.nav === name);
         });
-        $("navExamBtn").disabled = !(activeSession && activeSession.status === "active");
-        $("navReviewBtn").disabled = !(activeSession && activeSession.status === "completed");
+
+        const hasActiveExam = Boolean(activeSession && activeSession.status === "active");
+        const hasReview = Boolean(activeSession && activeSession.status === "completed");
+        $("navExamBtn").disabled = !hasActiveExam;
+        $("navExamBtn").classList.toggle("hidden", !hasActiveExam);
+        $("navReviewBtn").disabled = !hasReview;
+        $("navReviewBtn").classList.toggle("hidden", !hasReview);
 
         if (name === "builder") renderBuilder();
+        if (name === "modules") renderModulesScreen();
+        if (name === "search") {
+          populateSearchSubjects();
+          runQuestionSearch(false);
+        }
         if (name === "exam" && activeSession) renderExamQuestion();
         if (name === "review" && activeSession) renderReviewScreen();
         if (name === "mistakes") {
           populateSyncInputs();
           renderMistakeBank();
         }
+        window.scrollTo({ top: 0, behavior: "instant" });
       }
 
       /* ======================================================================
@@ -2957,7 +3774,15 @@ function doPost(e) {
         startCustomTest(qs, `Daily ${qs.length} Frequently Wrong`);
       }
 
-      function startCustomTest(overrideQuestions, customTitle) {
+      function getMarkingValuesFor(code) {
+        const v = code || $("cfgMarking").value;
+        if (v === "neetpg") return { pos: 4, neg: -1, label: "NEET-PG (+4 / −1)" };
+        if (v === "noneg") return { pos: 1, neg: 0, label: "No Negative (+1 / 0)" };
+        return { pos: 1, neg: -0.3333, label: "INI-CET (+1 / −0.333)" };
+      }
+
+      function startCustomTest(overrideQuestions, customTitle, opts) {
+        const cfg = opts || {};
         let pool = overrideQuestions ? overrideQuestions.slice() : getMatchingQuestions();
         if (!pool.length) return;
         if (!overrideQuestions) {
@@ -2973,8 +3798,10 @@ function doPost(e) {
         const desiredCount = overrideQuestions ? pool.length : (isAll ? pool.length : Math.max(1, Number($("cfgCustomCount").value) || 50));
         const qs = pool.slice(0, desiredCount);
 
-        const durMin = overrideQuestions ? Math.max(1, Math.round(qs.length * 0.9)) : Math.max(1, Number($("cfgDuration").value) || Math.round(qs.length * 0.9));
-        const mark = getMarkingValues();
+        const durMin = Number(cfg.durationMin) > 0
+          ? Number(cfg.durationMin)
+          : (overrideQuestions ? Math.max(1, Math.round(qs.length * 0.9)) : Math.max(1, Number($("cfgDuration").value) || Math.round(qs.length * 0.9)));
+        const mark = getMarkingValuesFor(cfg.marking);
 
         const responses = {};
         qs.forEach((q) => {
@@ -2987,11 +3814,11 @@ function doPost(e) {
         activeSession = {
           id: `sess_${Date.now()}`,
           title: customTitle || `Custom Test (${qs.length} Qs)`,
-          mode: $("cfgMode").value,
+          mode: cfg.mode || $("cfgMode").value,
           posMarks: mark.pos,
           negMarks: mark.neg,
           markLabel: mark.label,
-          mfrZero: $("cfgMfrZero").checked,
+          mfrZero: typeof cfg.mfrZero === "boolean" ? cfg.mfrZero : $("cfgMfrZero").checked,
           status: "active",
           remainingSec: durMin * 60,
           elapsedSec: 0,
@@ -3153,6 +3980,24 @@ function doPost(e) {
           pSlot.appendChild(buildMistakeTagBar(q.id));
         } else {
           pSlot.classList.add("hidden");
+        }
+
+        // Marked-for-Review clearable badge & toggle button state
+        const mPill = $("examQMarkedPill");
+        if (mPill) mPill.classList.toggle("hidden", !r.marked);
+        const mBtn = $("markNextBtn");
+        if (mBtn) {
+          if (r.marked) {
+            mBtn.textContent = "Unmark Review";
+            mBtn.classList.remove("btn-purple");
+            mBtn.classList.add("btn-purple-outline");
+            mBtn.title = "Remove Marked for Review flag (keeps your selected option)";
+          } else {
+            mBtn.textContent = activeSession.currentIdx === activeSession.questions.length - 1 ? "Mark for Review" : "Mark & Next";
+            mBtn.classList.add("btn-purple");
+            mBtn.classList.remove("btn-purple-outline");
+            mBtn.title = "Flag this question for review and advance";
+          }
         }
 
         $("prevQBtn").disabled = activeSession.currentIdx === 0;
@@ -3664,10 +4509,571 @@ function doPost(e) {
       /* ======================================================================
          15. KEYBOARD SHORTCUTS (EXAM MODE) & EVENT LISTENERS
          ====================================================================== */
+      /* ======================================================================
+         14B. CUSTOM MODULE CODE ENGINE (CM1) & SAVED MODULES
+         ====================================================================== */
+      function utf8ToB64Url(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = "";
+        bytes.forEach((b) => { bin += String.fromCharCode(b); });
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      function b64UrlToUtf8(b64) {
+        const pad = "=".repeat((4 - (b64.length % 4)) % 4);
+        const std = b64.replace(/-/g, "+").replace(/_/g, "/") + pad;
+        const bin = atob(std);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      function loadSavedModules() {
+        try {
+          const raw = localStorage.getItem(LS_MODULES);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) savedModules = arr;
+          }
+        } catch (_) { savedModules = []; }
+      }
+
+      function persistSavedModules() {
+        try { localStorage.setItem(LS_MODULES, JSON.stringify(savedModules)); } catch (_) {}
+        if ($("qaModulesSub")) {
+          $("qaModulesSub").textContent = savedModules.length
+            ? `${savedModules.length} saved · Run or share`
+            : "Run or share CM1 code";
+        }
+      }
+
+      function encodeModuleSpec(spec) {
+        const clean = {
+          v: 1,
+          t: String(spec.t || "Custom Module").slice(0, 80),
+          n: spec.n === "all" ? "all" : Math.max(1, Number(spec.n) || 20),
+          d: Math.max(1, Number(spec.d) || 18),
+          m: spec.m === "practice" ? "practice" : "exam",
+          k: ["inicet", "neetpg", "noneg"].includes(spec.k) ? spec.k : "inicet",
+          z: spec.z ? 1 : 0,
+          sh: spec.sh ? 1 : 0,
+          p: spec.p || "all"
+        };
+        if (Array.isArray(spec.s) && spec.s.length) clean.s = spec.s;
+        if (Array.isArray(spec.tp) && spec.tp.length) clean.tp = spec.tp;
+        if (Array.isArray(spec.ids) && spec.ids.length) clean.ids = spec.ids;
+        return "CM1:" + utf8ToB64Url(JSON.stringify(clean));
+      }
+
+      function decodeModuleCode(rawStr) {
+        const trimmed = String(rawStr || "").trim().replace(/\s+/g, "");
+        if (!trimmed) throw new Error("Paste a CM1:... module code first.");
+        const payload = trimmed.startsWith("CM1:") ? trimmed.slice(4) : trimmed;
+        let obj;
+        try {
+          obj = JSON.parse(b64UrlToUtf8(payload));
+        } catch (_) {
+          throw new Error("Invalid module code. Make sure the full CM1:... string was copied.");
+        }
+        if (!obj || typeof obj !== "object" || obj.v !== 1) {
+          throw new Error("Unsupported module code version.");
+        }
+        return obj;
+      }
+
+      function resolveModuleQuestions(spec) {
+        if (Array.isArray(spec.ids) && spec.ids.length) {
+          const byId = new Map(allQuestions.map((q) => [String(q.id), q]));
+          const found = [];
+          let missing = 0;
+          spec.ids.forEach((id) => {
+            const q = byId.get(String(id));
+            if (q) found.push(q); else missing++;
+          });
+          return { questions: found, missing, exact: true, totalRequested: spec.ids.length };
+        }
+
+        const poolKey = spec.p || "all";
+        let pool = allQuestions.filter((q) => {
+          const h = historyMap.get(q.id);
+          if (poolKey === "unattempted" && h && h.attempts > 0) return false;
+          if (poolKey === "freq_wrong" && !isActiveWeakSpot(h)) return false;
+          if (poolKey === "wrong" && (!h || h.wrongCount <= 0)) return false;
+          if (poolKey === "image" && !q.image) return false;
+          if (poolKey === "tagged" && (!h || !h.mistakeTags || !h.mistakeTags.length)) return false;
+          if (Array.isArray(spec.s) && spec.s.length && !spec.s.includes(q.subject)) return false;
+          if (Array.isArray(spec.tp) && spec.tp.length && !spec.tp.includes(q.topic)) return false;
+          return true;
+        });
+
+        if (poolKey === "freq_wrong" && !spec.sh) {
+          pool.sort((a, b) => (historyMap.get(b.id)?.wrongCount || 0) - (historyMap.get(a.id)?.wrongCount || 0));
+        } else if (spec.sh) {
+          pool = shuffleArray(pool);
+        }
+        const limit = spec.n === "all" ? pool.length : Math.max(1, Number(spec.n) || 20);
+        const sliced = pool.slice(0, limit);
+        return { questions: sliced, missing: 0, exact: false, totalRequested: spec.n === "all" ? pool.length : limit, availableInPool: pool.length };
+      }
+
+      function buildSpecFromBuilder(customTitle, lockExactIds, overrideQs) {
+        const allSubjs = [...new Set(allQuestions.map((q) => q.subject))];
+        const allTopics = [...new Set(allQuestions.map((q) => q.topic))];
+        const activePreset = document.querySelector("#countPresets .preset-pill.active");
+        const isAll = !overrideQs && activePreset && activePreset.dataset.count === "all";
+
+        let chosenQs = overrideQs ? overrideQs.slice() : getMatchingQuestions();
+        if (!overrideQs && $("cfgShuffle").checked) {
+          chosenQs = shuffleArray(chosenQs);
+        }
+        const countVal = overrideQs ? chosenQs.length : (isAll ? "all" : Math.max(1, Number($("cfgCustomCount").value) || 50));
+        const finalQs = countVal === "all" ? chosenQs : chosenQs.slice(0, countVal);
+        const durMin = overrideQs
+          ? Math.max(1, Math.round(finalQs.length * 0.9))
+          : Math.max(1, Number($("cfgDuration").value) || Math.round(finalQs.length * 0.9));
+
+        const spec = {
+          v: 1,
+          t: (customTitle || "").trim() || `Custom Module (${finalQs.length} Qs)`,
+          n: countVal,
+          d: durMin,
+          m: $("cfgMode").value,
+          k: $("cfgMarking").value,
+          z: $("cfgMfrZero").checked ? 1 : 0,
+          sh: $("cfgShuffle").checked ? 1 : 0,
+          p: overrideQs ? "all" : currentPool
+        };
+
+        if (!overrideQs && selectedSubjects.size > 0 && selectedSubjects.size < allSubjs.length) {
+          spec.s = Array.from(selectedSubjects).sort();
+        }
+        if (!overrideQs && selectedTopics.size > 0 && selectedTopics.size < allTopics.length) {
+          spec.tp = Array.from(selectedTopics).sort();
+        }
+        if (lockExactIds && finalQs.length) {
+          spec.ids = finalQs.map((q) => q.id);
+          spec.n = finalQs.length;
+        }
+        return spec;
+      }
+
+      function applyModuleSpecToBuilder(spec) {
+        currentPool = spec.p || "all";
+        document.querySelectorAll("#poolPills .pool-pill").forEach((b) => {
+          b.classList.toggle("active", b.dataset.pool === currentPool);
+        });
+        $("cfgMode").value = spec.m === "practice" ? "practice" : "exam";
+        $("cfgMarking").value = ["inicet", "neetpg", "noneg"].includes(spec.k) ? spec.k : "inicet";
+        $("cfgMfrZero").checked = Boolean(spec.z);
+        $("cfgShuffle").checked = Boolean(spec.sh);
+        $("cfgDuration").value = Math.max(1, Number(spec.d) || 18);
+
+        document.querySelectorAll("#countPresets .preset-pill").forEach((b) => b.classList.remove("active"));
+        if (spec.n === "all") {
+          const allBtn = document.querySelector('#countPresets .preset-pill[data-count="all"]');
+          if (allBtn) allBtn.classList.add("active");
+        } else {
+          $("cfgCustomCount").value = Math.max(1, Number(spec.n) || 20);
+          const matchBtn = document.querySelector(`#countPresets .preset-pill[data-count="${spec.n}"]`);
+          if (matchBtn) matchBtn.classList.add("active");
+        }
+
+        const allSubjs = new Set(allQuestions.map((q) => q.subject));
+        const allTopics = new Set(allQuestions.map((q) => q.topic));
+        selectedSubjects = Array.isArray(spec.s) && spec.s.length
+          ? new Set(spec.s.filter((s) => allSubjs.has(s)))
+          : allSubjs;
+        selectedTopics = Array.isArray(spec.tp) && spec.tp.length
+          ? new Set(spec.tp.filter((t) => allTopics.has(t)))
+          : allTopics;
+
+        showScreen("builder");
+        toast(`Applied "${spec.t || "Module"}" to Test Builder`);
+      }
+
+      function launchModuleSpec(spec) {
+        const res = resolveModuleQuestions(spec);
+        if (!res.questions.length) {
+          toast("0 matching questions found in your local Q-Bank for this module.");
+          return;
+        }
+        startCustomTest(res.questions, spec.t || `Module (${res.questions.length} Qs)`, {
+          durationMin: spec.d,
+          mode: spec.m,
+          marking: spec.k,
+          mfrZero: Boolean(spec.z)
+        });
+      }
+
+      function renderDecodedPreview(codeStr) {
+        const box = $("modJoinPreview");
+        box.classList.remove("hidden", "error");
+        try {
+          const spec = decodeModuleCode(codeStr);
+          const res = resolveModuleQuestions(spec);
+          pendingDecodedModule = { spec, code: codeStr.trim().replace(/\s+/g, "") };
+          const mark = getMarkingValuesFor(spec.k);
+          const subjLabel = Array.isArray(spec.s) && spec.s.length ? spec.s.slice(0, 4).join(", ") + (spec.s.length > 4 ? ` +${spec.s.length - 4}` : "") : "All Subjects";
+          box.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+              <div>
+                <strong style="font-size:0.96rem; color:var(--heading);">${esc(spec.t || "Custom Module")}</strong>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">${esc(subjLabel)}</div>
+              </div>
+              <span class="pill ${res.questions.length ? "pill-correct" : "pill-incorrect"} tabular">${res.questions.length} Qs Ready</span>
+            </div>
+            <div class="mod-card-meta" style="margin-bottom:10px;">
+              <span class="pill pill-subject">${spec.d} min</span>
+              <span class="pill pill-topic">${spec.m === "practice" ? "Practice" : "Exam"}</span>
+              <span class="pill pill-topic">${esc(mark.label)}</span>
+              ${res.exact ? `<span class="pill pill-conf">Exact Q-Set Locked</span>` : `<span class="pill pill-topic">Pool: ${esc(spec.p || "all")}</span>`}
+              ${res.missing > 0 ? `<span class="pill pill-incorrect">${res.missing} IDs missing in local bank</span>` : ""}
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="modPreviewRunBtn" ${res.questions.length ? "" : "disabled"}>▶ Start Module Now</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="modPreviewApplyBtn">Load into Builder</button>
+              <button type="button" class="btn btn-navy btn-sm" id="modPreviewSaveBtn">Save Module</button>
+            </div>`;
+          $("modPreviewRunBtn").addEventListener("click", () => launchModuleSpec(spec));
+          $("modPreviewApplyBtn").addEventListener("click", () => applyModuleSpecToBuilder(spec));
+          $("modPreviewSaveBtn").addEventListener("click", () => {
+            saveModuleEntry(spec, pendingDecodedModule.code);
+            renderSavedModules();
+          });
+        } catch (err) {
+          pendingDecodedModule = null;
+          box.classList.add("error");
+          box.innerHTML = `<strong>Could not decode:</strong> ${esc(err.message)}`;
+        }
+      }
+
+      function saveModuleEntry(spec, code) {
+        const entry = {
+          id: `mod_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          title: spec.t || "Custom Module",
+          code,
+          spec,
+          createdAt: Date.now()
+        };
+        savedModules = [entry, ...savedModules.filter((m) => m.code !== code)].slice(0, 40);
+        persistSavedModules();
+        toast(`Saved "${entry.title}" to My Modules`);
+      }
+
+      function renderSavedModules() {
+        const wrap = $("savedModulesList");
+        const cntPill = $("savedModulesCountPill");
+        if (cntPill) cntPill.textContent = `${savedModules.length} saved`;
+        if (!wrap) return;
+        wrap.innerHTML = "";
+        if (!savedModules.length) {
+          wrap.innerHTML = `<div style="grid-column:1/-1; padding:18px; text-align:center; color:var(--text-subtle); font-size:0.86rem;">No saved custom modules yet. Generate a code from your Test Builder or paste a <code>CM1:...</code> code above to save it here.</div>`;
+          return;
+        }
+        savedModules.forEach((entry) => {
+          const res = resolveModuleQuestions(entry.spec);
+          const mark = getMarkingValuesFor(entry.spec.k);
+          const card = document.createElement("article");
+          card.className = "mod-card";
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; gap:8px; align-items:flex-start;">
+              <h3 class="mod-card-title">${esc(entry.title)}</h3>
+              <span class="pill ${res.questions.length ? "pill-correct" : "pill-unanswered"} tabular">${res.questions.length} Qs</span>
+            </div>
+            <div class="mod-card-meta">
+              <span class="pill pill-subject">${entry.spec.d} min</span>
+              <span class="pill pill-topic">${entry.spec.m === "practice" ? "Practice" : "Exam"}</span>
+              <span class="pill pill-topic">${esc(mark.label)}</span>
+              ${res.exact ? `<span class="pill pill-conf">Exact Qs</span>` : ""}
+            </div>
+            <div class="mod-card-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-act="run">▶ Launch</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-act="copy">Copy Code</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-act="load">Builder</button>
+              <button type="button" class="btn btn-danger-outline btn-sm" data-act="del" style="margin-left:auto;">&times;</button>
+            </div>`;
+          card.querySelector('[data-act="run"]').addEventListener("click", () => launchModuleSpec(entry.spec));
+          card.querySelector('[data-act="copy"]').addEventListener("click", () => copyText(entry.code));
+          card.querySelector('[data-act="load"]').addEventListener("click", () => applyModuleSpecToBuilder(entry.spec));
+          card.querySelector('[data-act="del"]').addEventListener("click", () => {
+            savedModules = savedModules.filter((m) => m.id !== entry.id);
+            persistSavedModules();
+            renderSavedModules();
+            toast("Module deleted.");
+          });
+          wrap.appendChild(card);
+        });
+      }
+
+      function renderModulesScreen() {
+        const matching = getMatchingQuestions();
+        if ($("modBuilderMatchPill")) $("modBuilderMatchPill").textContent = `${matching.length} matching in Builder`;
+        renderSavedModules();
+      }
+
+      function generateAndShowModuleCode(overrideQs, defaultTitle) {
+        const lockExact = $("modLockIdsCheck") ? $("modLockIdsCheck").checked : true;
+        const nameInput = $("modCreateTitle");
+        const title = (nameInput && nameInput.value.trim()) || defaultTitle || "";
+        const spec = buildSpecFromBuilder(title, lockExact, overrideQs);
+        if (spec.ids && !spec.ids.length) {
+          toast("No matching questions to encode.");
+          return;
+        }
+        const code = encodeModuleSpec(spec);
+        lastGeneratedModule = { spec, code };
+        if (nameInput && !nameInput.value.trim()) nameInput.value = spec.t;
+        $("modGeneratedCode").value = code;
+        $("modGeneratedWrap").classList.remove("hidden");
+        toast(`Module code generated (${code.length} chars)`);
+      }
+
+      /* ======================================================================
+         14C. INSTANT OFFLINE Q-BANK SEARCH ENGINE
+         ====================================================================== */
+      function populateSearchSubjects() {
+        const sel = $("qSearchSubj");
+        if (!sel) return;
+        const prev = sel.value || "all";
+        const subjs = [...new Set(allQuestions.map((q) => q.subject))].sort();
+        sel.innerHTML = `<option value="all">Subject: All (${subjs.length})</option>` +
+          subjs.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+        sel.value = subjs.includes(prev) ? prev : "all";
+      }
+
+      function highlightEsc(text, terms) {
+        const safe = esc(text || "");
+        if (!terms.length) return safe;
+        const pattern = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+        if (!pattern) return safe;
+        return safe.replace(new RegExp(`(${pattern})`, "gi"), '<mark class="hl">$1</mark>');
+      }
+
+      async function buildSearchCard(q, terms) {
+        const h = getOrInitHistory(q.id);
+        const card = document.createElement("article");
+        card.className = "card";
+        const freqBadge = h.wrongCount > 0
+          ? `<span class="pill ${isGraduatedWeakSpot(h) ? "pill-correct" : "pill-freq"}">${isGraduatedWeakSpot(h) ? `Mastered` : `Wrong ${h.wrongCount}×`}</span>`
+          : "";
+        const imgBadge = q.image ? `<span class="pill pill-img">Image</span>` : "";
+
+        card.innerHTML = `
+          <div class="card-header">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <span class="pill pill-subject">${highlightEsc(q.subject, terms)}</span>
+              <span class="pill pill-topic">${highlightEsc(q.topic, terms)}</span>
+              ${imgBadge}
+              ${freqBadge}
+            </div>
+            <span style="font-size:0.72rem; font-family:ui-monospace,monospace; color:var(--text-subtle);">${highlightEsc(q.id, terms)}</span>
+          </div>`;
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+        body.innerHTML = `<p class="q-stem">${highlightEsc(q.question, terms)}</p>`;
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "search-card-opts";
+        const revealWrap = document.createElement("div");
+        revealWrap.className = "hidden";
+        let revealed = false;
+        let pickedIdx = null;
+        let imagesLoaded = false;
+
+        async function ensureRevealLoaded() {
+          if (imagesLoaded) return;
+          imagesLoaded = true;
+          if (q.image) {
+            const url = await resolveImageUrl(q.image);
+            if (url) {
+              const box = document.createElement("div");
+              box.className = "q-img-box";
+              box.innerHTML = `<img src="${url}" alt="Question Figure" /><div class="q-img-cap">${esc(q.imageCaption || "Tap image to zoom")}</div>`;
+              box.querySelector("img").addEventListener("click", () => openLightbox(url, q.imageCaption));
+              revealWrap.prepend(box);
+            }
+          }
+          if (q.explanationImage) {
+            const eUrl = await resolveImageUrl(q.explanationImage);
+            if (eUrl) {
+              const eBox = document.createElement("div");
+              eBox.className = "q-img-box";
+              eBox.style.marginTop = "8px";
+              eBox.innerHTML = `<img src="${eUrl}" alt="Explanation Figure" /><div class="q-img-cap">Explanation Figure (Tap to Zoom)</div>`;
+              eBox.querySelector("img").addEventListener("click", () => openLightbox(eUrl, "Explanation Figure"));
+              revealWrap.appendChild(eBox);
+            }
+          }
+        }
+
+        function paintOpts() {
+          optsWrap.innerHTML = "";
+          q.options.forEach((oTxt, i) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            let cls = "search-opt-btn";
+            if (revealed) {
+              if (i === q.answerIndex) cls += " s-correct";
+              else if (pickedIdx === i) cls += " s-wrong";
+            }
+            btn.className = cls;
+            btn.innerHTML = `<strong>${LETTERS[i]})</strong> <span>${highlightEsc(oTxt, terms)}</span>`;
+            btn.addEventListener("click", async () => {
+              pickedIdx = i;
+              revealed = true;
+              paintOpts();
+              revealWrap.classList.remove("hidden");
+              toggleBtn.textContent = "Hide Explanation";
+              await ensureRevealLoaded();
+            });
+            optsWrap.appendChild(btn);
+          });
+        }
+        paintOpts();
+        body.appendChild(optsWrap);
+
+        const actionsRow = document.createElement("div");
+        actionsRow.style.cssText = "display:flex; gap:8px; flex-wrap:wrap; align-items:center;";
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "btn btn-secondary btn-sm";
+        toggleBtn.textContent = "Reveal Answer & Explanation";
+        toggleBtn.addEventListener("click", async () => {
+          revealed = !revealed;
+          paintOpts();
+          revealWrap.classList.toggle("hidden", !revealed);
+          toggleBtn.textContent = revealed ? "Hide Explanation" : "Reveal Answer & Explanation";
+          if (revealed) await ensureRevealLoaded();
+        });
+        actionsRow.appendChild(toggleBtn);
+        body.appendChild(actionsRow);
+
+        const expDiv = document.createElement("div");
+        expDiv.className = "exp-box";
+        expDiv.innerHTML = `<strong>Answer: ${LETTERS[q.answerIndex]}) ${highlightEsc(q.options[q.answerIndex], terms)}</strong>
+
+${highlightEsc(q.explanation || "No explanation provided.", terms)}`;
+        revealWrap.appendChild(expDiv);
+        revealWrap.appendChild(buildMistakeTagBar(q.id));
+
+        const noteWrap = document.createElement("div");
+        noteWrap.style.marginTop = "8px";
+        noteWrap.innerHTML = `<label style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-muted); margin-bottom:4px;">Personal Doubt Note (auto-saved):</label>`;
+        const ta = document.createElement("textarea");
+        ta.className = "textarea";
+        ta.placeholder = "Add a quick conceptual note...";
+        ta.value = h.note || "";
+        ta.addEventListener("input", () => {
+          h.note = ta.value;
+          h.updatedAt = Date.now();
+          idbPut("history", h);
+        });
+        noteWrap.appendChild(ta);
+        revealWrap.appendChild(noteWrap);
+
+        body.appendChild(revealWrap);
+        card.appendChild(body);
+        return card;
+      }
+
+      async function runQuestionSearch(resetLimit) {
+        if (resetLimit !== false) searchDisplayLimit = 30;
+        const rawQ = ($("qSearchInput").value || "").trim();
+        $("qSearchClearBtn").classList.toggle("hidden", !rawQ);
+        const scope = $("qSearchScope").value;
+        const subj = $("qSearchSubj").value;
+        const terms = rawQ.toLowerCase().split(/\s+/).filter(Boolean);
+
+        const hasCriteria = terms.length > 0 || subj !== "all" || searchFilters.size > 0;
+        const listEl = $("qSearchResults");
+        const sumEl = $("qSearchSummary");
+        const moreBtn = $("qSearchLoadMoreBtn");
+        const startBtn = $("qSearchStartTestBtn");
+        const codeBtn = $("qSearchMakeCodeBtn");
+
+        if (!allQuestions.length) {
+          sumEl.textContent = "Your Q-Bank is empty. Import qbank.zip from Home to start searching.";
+          listEl.innerHTML = "";
+          moreBtn.classList.add("hidden");
+          startBtn.classList.add("hidden");
+          codeBtn.classList.add("hidden");
+          return;
+        }
+
+        if (!hasCriteria) {
+          searchMatches = [];
+          sumEl.textContent = `Ready to search ${allQuestions.length.toLocaleString()} offline questions — type any keyword or tap a filter chip.`;
+          listEl.innerHTML = "";
+          moreBtn.classList.add("hidden");
+          startBtn.classList.add("hidden");
+          codeBtn.classList.add("hidden");
+          return;
+        }
+
+        searchMatches = allQuestions.filter((q) => {
+          const h = historyMap.get(q.id);
+          if (subj !== "all" && q.subject !== subj) return false;
+          if (searchFilters.has("image") && !q.image) return false;
+          if (searchFilters.has("wrong") && (!h || h.wrongCount <= 0)) return false;
+          if (searchFilters.has("weak") && !isActiveWeakSpot(h)) return false;
+          if (searchFilters.has("unattempted") && h && h.attempts > 0) return false;
+          if (searchFilters.has("tagged") && (!h || !h.mistakeTags || !h.mistakeTags.length)) return false;
+          if (searchFilters.has("noted") && (!h || !h.note || !h.note.trim())) return false;
+
+          if (!terms.length) return true;
+          let hay = "";
+          if (scope === "stem") {
+            hay = `${q.question} ${(q.options || []).join(" ")} ${q.subject} ${q.topic}`;
+          } else if (scope === "exp") {
+            hay = q.explanation || "";
+          } else if (scope === "notes") {
+            hay = (h && h.note) ? h.note : "";
+          } else if (scope === "id") {
+            hay = String(q.id || "");
+          } else {
+            hay = `${q.id} ${q.subject} ${q.topic} ${q.question} ${(q.options || []).join(" ")} ${q.explanation || ""} ${(h && h.note) || ""}`;
+          }
+          const lower = hay.toLowerCase();
+          return terms.every((t) => lower.includes(t));
+        });
+
+        const shown = searchMatches.slice(0, searchDisplayLimit);
+        sumEl.textContent = searchMatches.length
+          ? `Showing ${shown.length} of ${searchMatches.length.toLocaleString()} matching questions`
+          : "No questions matched your search.";
+        startBtn.classList.toggle("hidden", searchMatches.length === 0);
+        codeBtn.classList.toggle("hidden", searchMatches.length === 0);
+        moreBtn.classList.toggle("hidden", searchMatches.length <= searchDisplayLimit);
+        if (searchMatches.length > searchDisplayLimit) {
+          moreBtn.textContent = `Load More (${searchMatches.length - searchDisplayLimit} remaining)`;
+        }
+
+        listEl.innerHTML = "";
+        for (const q of shown) {
+          listEl.appendChild(await buildSearchCard(q, terms));
+        }
+      }
+
+      /* ======================================================================
+         15. KEYBOARD SHORTCUTS (GLOBAL '/' SEARCH + EXAM SHORTCUTS)
+         ====================================================================== */
       function handleExamKeydown(e) {
-        if (currentScreen !== "exam" || !activeSession || activeSession.status !== "active") return;
         const tag = (e.target && e.target.tagName || "").toUpperCase();
-        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+          if (e.key === "Escape") e.target.blur();
+          return;
+        }
+
+        // Global '/' shortcut to jump into Search Qs outside active exam
+        if (e.key === "/" && currentScreen !== "exam" && !e.ctrlKey && !e.metaKey) {
+          e.preventDefault();
+          showScreen("search");
+          setTimeout(() => { if ($("qSearchInput")) $("qSearchInput").focus(); }, 40);
+          return;
+        }
+
+        if (currentScreen !== "exam" || !activeSession || activeSession.status !== "active") return;
         if (!$("submitModal").classList.contains("hidden") || !$("lightboxModal").classList.contains("hidden")) {
           if (e.key === "Escape") {
             $("submitModal").classList.add("hidden");
@@ -3694,14 +5100,120 @@ function doPost(e) {
           $("prevQBtn").click();
         } else if (k === "m" && !e.ctrlKey && !e.metaKey) {
           $("markNextBtn").click();
-        } else if (k === "c" && !e.ctrlKey && !e.metaKey) {
+        } else if ((k === "x" || e.key === "Backspace" || e.key === "Delete") && !e.ctrlKey && !e.metaKey) {
+          e.preventDefault();
           $("clearRespBtn").click();
         }
       }
 
       function bindEvents() {
-        document.querySelectorAll(".nav-btn[data-nav]").forEach((b) => {
+        document.querySelectorAll("[data-nav]").forEach((b) => {
           b.addEventListener("click", () => { if (!b.disabled) showScreen(b.dataset.nav); });
+        });
+        $("brandHomeClick").addEventListener("click", () => showScreen("builder"));
+        $("topQuickSearchBtn").addEventListener("click", () => {
+          showScreen("search");
+          setTimeout(() => { if ($("qSearchInput")) $("qSearchInput").focus(); }, 40);
+        });
+
+        // Home Command Deck Quick Actions & Library Drawer
+        $("qaDaily20Btn").addEventListener("click", startDaily20Drill);
+        $("qaQuick20Btn").addEventListener("click", () => {
+          if (!allQuestions.length) { toast("Import a Q-Bank first!"); return; }
+          const unatt = allQuestions.filter((q) => !historyMap.has(q.id) || historyMap.get(q.id).attempts === 0);
+          const pool = unatt.length >= 20 ? shuffleArray(unatt) : shuffleArray(allQuestions);
+          startCustomTest(pool.slice(0, 20), "Quick 20 Sprint", { durationMin: 18 });
+        });
+        $("qaModuleCodeBtn").addEventListener("click", () => {
+          showScreen("modules");
+          setTimeout(() => { if ($("modJoinInput")) $("modJoinInput").focus(); }, 50);
+        });
+        $("qaSearchBtn").addEventListener("click", () => {
+          showScreen("search");
+          setTimeout(() => { if ($("qSearchInput")) $("qSearchInput").focus(); }, 50);
+        });
+        $("libDrawerToggle").addEventListener("click", () => {
+          libDrawerUserToggled = true;
+          const isCollapsed = $("libDrawerBody").classList.contains("collapsed");
+          setLibDrawerOpen(isCollapsed);
+        });
+        $("builderMakeCodeBtn").addEventListener("click", () => {
+          showScreen("modules");
+          generateAndShowModuleCode();
+        });
+
+        // Custom Modules Screen Events
+        $("modDecodeBtn").addEventListener("click", () => renderDecodedPreview($("modJoinInput").value));
+        $("modJoinInput").addEventListener("paste", () => {
+          setTimeout(() => renderDecodedPreview($("modJoinInput").value), 30);
+        });
+        $("modPasteBtn").addEventListener("click", async () => {
+          try {
+            const txt = await navigator.clipboard.readText();
+            $("modJoinInput").value = txt;
+            renderDecodedPreview(txt);
+          } catch (_) {
+            toast("Tap inside the box and paste manually.");
+          }
+        });
+        $("modClearJoinBtn").addEventListener("click", () => {
+          $("modJoinInput").value = "";
+          $("modJoinPreview").classList.add("hidden");
+          pendingDecodedModule = null;
+        });
+        $("modGenerateBtn").addEventListener("click", () => generateAndShowModuleCode());
+        $("modGoBuilderBtn").addEventListener("click", () => showScreen("builder"));
+        $("modCopyGenBtn").addEventListener("click", () => {
+          if (lastGeneratedModule) copyText(lastGeneratedModule.code);
+        });
+        $("modSaveGenBtn").addEventListener("click", () => {
+          if (lastGeneratedModule) {
+            saveModuleEntry(lastGeneratedModule.spec, lastGeneratedModule.code);
+            renderSavedModules();
+          }
+        });
+        $("modRunGenBtn").addEventListener("click", () => {
+          if (lastGeneratedModule) launchModuleSpec(lastGeneratedModule.spec);
+        });
+
+        // Instant Search Screen Events
+        $("qSearchInput").addEventListener("input", () => {
+          clearTimeout(searchDebounceTimer);
+          searchDebounceTimer = setTimeout(() => runQuestionSearch(true), 120);
+        });
+        $("qSearchClearBtn").addEventListener("click", () => {
+          $("qSearchInput").value = "";
+          runQuestionSearch(true);
+          $("qSearchInput").focus();
+        });
+        $("qSearchScope").addEventListener("change", () => runQuestionSearch(true));
+        $("qSearchSubj").addEventListener("change", () => runQuestionSearch(true));
+        document.querySelectorAll(".search-filter-chip").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            const k = chip.dataset.sfilter;
+            if (searchFilters.has(k)) searchFilters.delete(k); else searchFilters.add(k);
+            chip.classList.toggle("active", searchFilters.has(k));
+            runQuestionSearch(true);
+          });
+        });
+        $("qSearchLoadMoreBtn").addEventListener("click", () => {
+          searchDisplayLimit += 30;
+          runQuestionSearch(false);
+        });
+        $("qSearchStartTestBtn").addEventListener("click", () => {
+          if (!searchMatches.length) return;
+          const kw = ($("qSearchInput").value || "").trim();
+          const title = kw ? `Search: "${kw}" (${searchMatches.length} Qs)` : `Filtered Search (${searchMatches.length} Qs)`;
+          startCustomTest(searchMatches, title);
+        });
+        $("qSearchMakeCodeBtn").addEventListener("click", () => {
+          if (!searchMatches.length) return;
+          const kw = ($("qSearchInput").value || "").trim();
+          const title = kw ? `Search: ${kw} (${searchMatches.length} Qs)` : `Search Set (${searchMatches.length} Qs)`;
+          if ($("modCreateTitle")) $("modCreateTitle").value = title;
+          if ($("modLockIdsCheck")) $("modLockIdsCheck").checked = true;
+          showScreen("modules");
+          generateAndShowModuleCode(searchMatches, title);
         });
 
         // Theme & Top Sync
@@ -3812,17 +5324,34 @@ function doPost(e) {
         $("cancelSubmitBtn").addEventListener("click", () => $("submitModal").classList.add("hidden"));
         $("confirmSubmitBtn").addEventListener("click", () => finalizeExam(false));
 
+        $("examQMarkedPill").addEventListener("click", () => {
+          const q = activeSession.questions[activeSession.currentIdx];
+          activeSession.responses[q.id].marked = false;
+          renderExamQuestion();
+          toast("Removed Marked for Review (answer kept).");
+        });
         $("markNextBtn").addEventListener("click", () => {
           const q = activeSession.questions[activeSession.currentIdx];
-          activeSession.responses[q.id].marked = true;
-          if (activeSession.currentIdx < activeSession.questions.length - 1) activeSession.currentIdx++;
-          renderExamQuestion();
+          const r = activeSession.responses[q.id];
+          if (r.marked) {
+            r.marked = false;
+            renderExamQuestion();
+            toast("Unmarked for Review (answer kept).");
+          } else {
+            r.marked = true;
+            if (activeSession.currentIdx < activeSession.questions.length - 1) activeSession.currentIdx++;
+            renderExamQuestion();
+          }
         });
         $("clearRespBtn").addEventListener("click", () => {
           const q = activeSession.questions[activeSession.currentIdx];
-          activeSession.responses[q.id].selected = null;
-          activeSession.responses[q.id].checked = false;
+          const r = activeSession.responses[q.id];
+          r.selected = null;
+          r.checked = false;
+          r.marked = false;
+          r.confidence = null;
           renderExamQuestion();
+          toast("Cleared response & review flag.");
         });
         $("prevQBtn").addEventListener("click", () => {
           if (activeSession.currentIdx > 0) { activeSession.currentIdx--; renderExamQuestion(); }
@@ -3944,6 +5473,8 @@ function doPost(e) {
         applyTheme(getCurrentTheme(), false);
         requestAnimationFrame(() => document.body.classList.add("theme-ready"));
         try {
+          loadSavedModules();
+          persistSavedModules();
           db = await openDB();
           bindEvents();
           populateSyncInputs();
