@@ -425,6 +425,9 @@
     .pill-conf { background: var(--pill-conf-bg); color: var(--pill-conf-fg); border-color: var(--pill-conf-bd); }
     .pill-img { background: var(--pill-img-bg); color: var(--pill-img-fg); border-color: var(--pill-img-bd); }
     .pill-freq { background: var(--red-soft); color: var(--red-dark); border-color: var(--red-border); }
+    .pill-redflag { background: var(--red-soft); color: var(--red-dark); border-color: var(--red-border); }
+    .pill-volatile { background: var(--amber-soft); color: var(--amber-text); border-color: var(--amber-border); }
+    .pill-voltopic { background: var(--purple-soft); color: var(--purple-dark); border-color: var(--purple-border); }
 
     .check-row {
       display: inline-flex;
@@ -867,9 +870,85 @@
       border-radius: 8px;
       padding: 12px 14px;
       font-size: 0.88rem;
-      line-height: 1.55;
-      white-space: pre-line;
+      line-height: 1.6;
       color: var(--text);
+      overflow-wrap: break-word;
+    }
+    .exp-title {
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .exp-md > *:first-child { margin-top: 0; }
+    .exp-md > *:last-child { margin-bottom: 0; }
+    .exp-md p { margin: 0 0 8px 0; }
+    .exp-md strong { font-weight: 700; color: var(--heading); }
+    .exp-md em { font-style: italic; }
+    .exp-md h1, .exp-md h2, .exp-md h3, .exp-md h4 {
+      margin: 12px 0 6px 0;
+      color: var(--heading);
+      line-height: 1.35;
+      font-weight: 700;
+    }
+    .exp-md h1 { font-size: 1.02rem; }
+    .exp-md h2 { font-size: 0.97rem; }
+    .exp-md h3, .exp-md h4 { font-size: 0.91rem; }
+    .exp-md ul, .exp-md ol {
+      margin: 6px 0 10px 0;
+      padding-left: 22px;
+    }
+    .exp-md li { margin: 3px 0; }
+    .exp-md blockquote {
+      margin: 8px 0;
+      padding: 6px 12px;
+      border-left: 3px solid var(--border);
+      background: var(--surface);
+      border-radius: 0 6px 6px 0;
+      color: var(--text-muted);
+    }
+    .exp-md hr {
+      border: 0;
+      border-top: 1px solid var(--border-light);
+      margin: 10px 0;
+    }
+    .exp-md code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      color: var(--heading);
+    }
+    .exp-table-wrap {
+      margin: 10px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .exp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      line-height: 1.45;
+      min-width: 320px;
+    }
+    .exp-table th, .exp-table td {
+      padding: 8px 10px;
+      border: 1px solid var(--border-light);
+      text-align: left;
+      vertical-align: top;
+    }
+    .exp-table thead th {
+      background: var(--primary-soft);
+      color: var(--heading);
+      font-weight: 700;
+    }
+    .exp-table tbody tr:nth-child(even) td {
+      background: var(--surface-alt);
     }
 
     .q-footer {
@@ -1062,14 +1141,29 @@
 
     .mistake-tags-bar {
       display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-      padding: 9px 12px;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px;
       background: var(--surface-alt);
       border: 1px solid var(--border-light);
       border-radius: 8px;
       margin: 10px 0;
+    }
+    .tag-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .tag-row + .tag-row {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-light);
+    }
+    .tag-row-lbl {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      min-width: 82px;
     }
     .tag-btn {
       min-height: 34px;
@@ -1081,11 +1175,21 @@
       background: var(--surface);
       color: var(--text-muted);
       cursor: pointer;
+      transition: all 0.13s ease;
     }
     .tag-btn.active.t-silly { background: #d97706; border-color: #d97706; color: #fff; }
     .tag-btn.active.t-concept { background: #dc2626; border-color: #dc2626; color: #fff; }
     .tag-btn.active.t-memory { background: #7c3aed; border-color: #7c3aed; color: #fff; }
     .tag-btn.active.t-time { background: #2563eb; border-color: #2563eb; color: #fff; }
+    .tag-btn.f-redflag { border-color: var(--red-border); color: var(--red-dark); }
+    .tag-btn.f-redflag.active { background: #dc2626; border-color: #dc2626; color: #fff; }
+    .tag-btn.f-volatile { border-color: var(--amber-border); color: var(--amber-text); }
+    .tag-btn.f-volatile.active { background: #ea580c; border-color: #ea580c; color: #fff; }
+    .tag-btn.f-voltopic { border-color: var(--purple-border); color: var(--purple-dark); }
+    .tag-btn.f-voltopic.active { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+    .flag-pills-slot { display: inline-flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+    .sel-chip.is-vol-topic { border-color: var(--amber-border); }
+    .sel-chip.is-vol-topic:not(.selected) { background: var(--amber-soft); color: var(--amber-text); }
 
     /* Drive Sync status banner */
     .sync-status-line {
@@ -1734,6 +1838,16 @@
       color: #fff;
       border-color: var(--primary);
     }
+    .search-filter-chip.s-redflag.active {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #fff;
+    }
+    .search-filter-chip.s-volatile.active {
+      background: #ea580c;
+      border-color: #ea580c;
+      color: #fff;
+    }
     .search-results-bar {
       display: flex;
       align-items: center;
@@ -2067,6 +2181,8 @@
             <button type="button" class="pool-pill" data-pool="wrong">Ever Wrong</button>
             <button type="button" class="pool-pill" data-pool="image">Image-Based Only</button>
             <button type="button" class="pool-pill" data-pool="tagged">Tagged Mistakes</button>
+            <button type="button" class="pool-pill" data-pool="red_flag">🚩 Red Flagged</button>
+            <button type="button" class="pool-pill" data-pool="high_volatile">⚡ High Volatile</button>
           </div>
 
           <div class="selector-box">
@@ -2204,6 +2320,8 @@
         <button type="button" class="search-filter-chip" data-sfilter="unattempted">○ Unattempted</button>
         <button type="button" class="search-filter-chip" data-sfilter="tagged">🏷 Tagged</button>
         <button type="button" class="search-filter-chip" data-sfilter="noted">📝 Has Note</button>
+        <button type="button" class="search-filter-chip s-redflag" data-sfilter="red_flag">🚩 Red Flag</button>
+        <button type="button" class="search-filter-chip s-volatile" data-sfilter="high_volatile">⚡ High Volatile</button>
       </div>
     </section>
 
@@ -2357,6 +2475,8 @@
         <option value="Incorrect">Incorrect Only</option>
         <option value="Unanswered">Unattempted</option>
         <option value="Marked">Marked for Review</option>
+        <option value="RedFlag">🚩 Red Flagged</option>
+        <option value="HighVolatile">⚡ High Volatile (Q / Topic)</option>
         <option value="Image">Image Qs Only</option>
         <option value="Correct">Correct Only</option>
       </select>
@@ -2447,6 +2567,12 @@
         <div class="filter-bar" style="margin-top:0;">
           <select id="mbSubject" class="select"><option value="all">Subject: All</option></select>
           <select id="mbTopic" class="select"><option value="all">Topic: All</option></select>
+          <select id="mbFlag" class="select">
+            <option value="all">Flags: All</option>
+            <option value="red_flag">🚩 Red Flagged Only</option>
+            <option value="high_volatile">⚡ High Volatile (Q / Topic)</option>
+            <option value="vol_topic">⚡ Volatile Topics Only</option>
+          </select>
           <select id="mbTag" class="select">
             <option value="all">Mistake Tag: All</option>
             <option value="Silly Mistake">Silly Mistake</option>
@@ -2542,6 +2668,8 @@
               <label class="check-row"><input type="checkbox" value="Incorrect" checked /> Incorrect</label>
               <label class="check-row"><input type="checkbox" value="Unanswered" checked /> Unattempted</label>
               <label class="check-row"><input type="checkbox" value="Marked" /> Marked / Bookmarked</label>
+              <label class="check-row"><input type="checkbox" value="RedFlag" checked /> 🚩 Red Flagged</label>
+              <label class="check-row"><input type="checkbox" value="HighVolatile" checked /> ⚡ High Volatile</label>
             </div>
           </div>
 
@@ -2646,6 +2774,7 @@
       const LS_THEME = "inicet_theme";
       const LS_SYNC = "inicet_drive_sync_cfg";
       const LS_MODULES = "inicet_custom_modules_v1";
+      const LS_VOLATILE_TOPICS = "inicet_volatile_topics_v1";
 
       const MISTAKE_TAGS = [
         { key: "Silly Mistake", cls: "t-silly" },
@@ -2670,8 +2799,31 @@ function getOrCreateFile() {
   const folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(FOLDER_NAME);
   const files = folder.getFilesByName(FILE_NAME);
   if (files.hasNext()) return files.next();
-  const initial = JSON.stringify({ updatedAt: 0, theme: null, history: [] }, null, 2);
+  const initial = JSON.stringify({ updatedAt: 0, theme: null, history: [], volatileTopics: {} }, null, 2);
   return folder.createFile(FILE_NAME, initial, MimeType.PLAIN_TEXT);
+}
+
+function mergeVolatileTopicMaps(remoteMap, localMap) {
+  const out = {};
+  function ingest(src) {
+    if (!src) return;
+    if (Array.isArray(src)) {
+      src.forEach(function (k) {
+        if (k && !out[k]) out[k] = { active: true, updatedAt: 1 };
+      });
+      return;
+    }
+    Object.keys(src).forEach(function (k) {
+      const v = src[k];
+      const rec = (typeof v === "boolean")
+        ? { active: v, updatedAt: 1 }
+        : { active: Boolean(v && v.active), updatedAt: Number((v && v.updatedAt) || 0) };
+      if (!out[k] || rec.updatedAt >= out[k].updatedAt) out[k] = rec;
+    });
+  }
+  ingest(remoteMap);
+  ingest(localMap);
+  return out;
 }
 
 function mergeHistoryLists(remoteList, localList) {
@@ -2717,6 +2869,8 @@ function mergeHistoryLists(remoteList, localList) {
       mistakeTags: tags,
       note: note,
       bookmarked: locTs === 0 && remTs === 0 ? Boolean(rem.bookmarked || loc.bookmarked) : Boolean(newer.bookmarked),
+      redFlag: locTs === 0 && remTs === 0 ? Boolean(rem.redFlag || loc.redFlag) : Boolean(newer.redFlag),
+      highVolatile: locTs === 0 && remTs === 0 ? Boolean(rem.highVolatile || loc.highVolatile) : Boolean(newer.highVolatile),
       updatedAt: Math.max(locTs, remTs)
     };
   });
@@ -2742,6 +2896,7 @@ function doPost(e) {
     } catch (_) {}
 
     const mergedHistory = mergeHistoryLists(remote.history, body.history);
+    const mergedVolatileTopics = mergeVolatileTopicMaps(remote.volatileTopics, body.volatileTopics);
     const localUpdatedAt = Number(body.updatedAt || 0);
     const remoteUpdatedAt = Number(remote.updatedAt || 0);
     const mergedTheme = localUpdatedAt >= remoteUpdatedAt ? (body.theme || remote.theme) : (remote.theme || body.theme);
@@ -2749,7 +2904,8 @@ function doPost(e) {
     const payload = {
       updatedAt: Math.max(Date.now(), localUpdatedAt, remoteUpdatedAt),
       theme: mergedTheme,
-      history: mergedHistory
+      history: mergedHistory,
+      volatileTopics: mergedVolatileTopics
     };
 
     file.setContent(JSON.stringify(payload, null, 2));
@@ -2757,7 +2913,8 @@ function doPost(e) {
       ok: true,
       updatedAt: payload.updatedAt,
       theme: payload.theme,
-      history: payload.history
+      history: payload.history,
+      volatileTopics: payload.volatileTopics
     })).setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
@@ -2791,6 +2948,7 @@ function doPost(e) {
       let searchDisplayLimit = 30;
       let searchDebounceTimer = null;
       let libDrawerUserToggled = false;
+      let volatileTopicsMap = {};
 
       const $ = (id) => document.getElementById(id);
 
@@ -2798,6 +2956,200 @@ function doPost(e) {
         return String(s === null || s === undefined ? "" : s)
           .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      /* ── Zero-Dependency Safe Markdown & Table Explanation Renderer ──────── */
+      function highlightHtmlTextNodes(htmlStr, terms) {
+        if (!terms || !terms.length) return htmlStr;
+        const pattern = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).filter(Boolean).join("|");
+        if (!pattern) return htmlStr;
+        const rx = new RegExp(`(${pattern})`, "gi");
+        return htmlStr
+          .split(/(<[^>]+>|&[a-zA-Z0-9#]+;)/g)
+          .map((part, idx) => (idx % 2 === 1 ? part : part.replace(rx, '<mark class="hl">$1</mark>')))
+          .join("");
+      }
+
+      function formatInlineMd(rawText) {
+        let s = esc(rawText || "");
+        // Allow intentional <br> line breaks inside markdown table cells or explanations
+        s = s.replace(/&lt;br\s*\/?&gt;/gi, "<br>");
+        // Protect inline code spans so asterisks/underscores inside them aren't formatted
+        const codeTokens = [];
+        s = s.replace(/`([^`\n]+)`/g, (_, code) => {
+          const idx = codeTokens.length;
+          codeTokens.push(`<code>${code}</code>`);
+          return `\u0000CODE${idx}\u0000`;
+        });
+        // Bold + Italic (***text***)
+        s = s.replace(/\*\*\*(.+?)\*\*\*/g, "<strong><em>$1</em></strong>");
+        // Bold (**text** or __text__)
+        s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+        s = s.replace(/(^|[^\w])__([^_\n]+?)__(?!\w)/g, "$1<strong>$2</strong>");
+        // Strikethrough (~~text~~)
+        s = s.replace(/~~(.+?)~~/g, "<del>$1</del>");
+        // Italic (*text* or _text_)
+        s = s.replace(/(?<!\*)\*([^\*\n]+?)\*(?!\*)/g, "<em>$1</em>");
+        s = s.replace(/(^|[^\w])_([^_\n]+?)_(?!\w)/g, "$1<em>$2</em>");
+        // Restore inline code tokens
+        s = s.replace(/\u0000CODE(\d+)\u0000/g, (_, idx) => codeTokens[Number(idx)] || "");
+        return s;
+      }
+
+      function splitTableRow(line) {
+        let trimmed = line.trim();
+        if (trimmed.startsWith("|")) trimmed = trimmed.slice(1);
+        if (trimmed.endsWith("|")) trimmed = trimmed.slice(0, -1);
+        const cells = [];
+        let cur = "";
+        for (let i = 0; i < trimmed.length; i++) {
+          if (trimmed[i] === "\\" && trimmed[i + 1] === "|") {
+            cur += "|";
+            i++;
+          } else if (trimmed[i] === "|") {
+            cells.push(cur.trim());
+            cur = "";
+          } else {
+            cur += trimmed[i];
+          }
+        }
+        cells.push(cur.trim());
+        return cells;
+      }
+
+      function isTableSeparatorLine(line) {
+        if (!line || !line.includes("|")) return false;
+        const cells = splitTableRow(line);
+        if (cells.length < 2) return false;
+        return cells.every((c) => /^:?-{2,}:?$/.test(c));
+      }
+
+      function parseTableAlignments(sepLine) {
+        return splitTableRow(sepLine).map((c) => {
+          if (c.startsWith(":") && c.endsWith(":")) return "center";
+          if (c.endsWith(":")) return "right";
+          return "left";
+        });
+      }
+
+      function renderFormattedExplanation(rawText, highlightTerms) {
+        const text = String(rawText || "").replace(/\r\n?/g, "\n").trim();
+        if (!text) return "<p>No explanation provided.</p>";
+
+        const lines = text.split("\n");
+        const out = [];
+        let i = 0;
+
+        while (i < lines.length) {
+          const line = lines[i];
+          const trimmed = line.trim();
+
+          if (!trimmed) {
+            i++;
+            continue;
+          }
+
+          // Horizontal rule
+          if (/^(?:---+|_{3,}|\*{3,})$/.test(trimmed)) {
+            out.push("<hr>");
+            i++;
+            continue;
+          }
+
+          // Headings (# to ####)
+          const hMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+          if (hMatch) {
+            const lvl = hMatch[1].length;
+            out.push(`<h${lvl}>${formatInlineMd(hMatch[2].trim())}</h${lvl}>`);
+            i++;
+            continue;
+          }
+
+          // Markdown Pipe Table
+          if (line.includes("|") && i + 1 < lines.length && isTableSeparatorLine(lines[i + 1])) {
+            const headers = splitTableRow(line);
+            const aligns = parseTableAlignments(lines[i + 1]);
+            const rows = [];
+            i += 2;
+            while (i < lines.length && lines[i].trim() && lines[i].includes("|")) {
+              rows.push(splitTableRow(lines[i]));
+              i++;
+            }
+            const colCount = Math.max(headers.length, ...rows.map((r) => r.length));
+            const thHtml = Array.from({ length: colCount }, (_, ci) => {
+              const al = aligns[ci] || "left";
+              return `<th style="text-align:${al};">${formatInlineMd(headers[ci] || "")}</th>`;
+            }).join("");
+            const bodyHtml = rows.map((r) => {
+              const tds = Array.from({ length: colCount }, (_, ci) => {
+                const al = aligns[ci] || "left";
+                return `<td style="text-align:${al};">${formatInlineMd(r[ci] || "")}</td>`;
+              }).join("");
+              return `<tr>${tds}</tr>`;
+            }).join("");
+            out.push(`<div class="exp-table-wrap"><table class="exp-table"><thead><tr>${thHtml}</tr></thead><tbody>${bodyHtml}</tbody></table></div>`);
+            continue;
+          }
+
+          // Blockquote
+          if (/^>\s?/.test(trimmed)) {
+            const bqLines = [];
+            while (i < lines.length && /^>\s?/.test(lines[i].trim())) {
+              bqLines.push(formatInlineMd(lines[i].trim().replace(/^>\s?/, "")));
+              i++;
+            }
+            out.push(`<blockquote>${bqLines.join("<br>")}</blockquote>`);
+            continue;
+          }
+
+          // Unordered List (- , * , + , • )
+          if (/^[-*+•]\s+/.test(trimmed)) {
+            const items = [];
+            while (i < lines.length && /^[-*+•]\s+/.test(lines[i].trim())) {
+              items.push(`<li>${formatInlineMd(lines[i].trim().replace(/^[-*+•]\s+/, ""))}</li>`);
+              i++;
+            }
+            out.push(`<ul>${items.join("")}</ul>`);
+            continue;
+          }
+
+          // Ordered List (1. or 1))
+          if (/^\d+[.)]\s+/.test(trimmed)) {
+            const items = [];
+            while (i < lines.length && /^\d+[.)]\s+/.test(lines[i].trim())) {
+              items.push(`<li>${formatInlineMd(lines[i].trim().replace(/^\d+[.)]\s+/, ""))}</li>`);
+              i++;
+            }
+            out.push(`<ol>${items.join("")}</ol>`);
+            continue;
+          }
+
+          // Paragraph (group consecutive plain lines until next block or blank line)
+          const pLines = [];
+          while (i < lines.length) {
+            const cur = lines[i];
+            const ct = cur.trim();
+            if (!ct) break;
+            if (pLines.length > 0) {
+              if (/^(?:---+|_{3,}|\*{3,})$/.test(ct)) break;
+              if (/^#{1,4}\s+/.test(ct)) break;
+              if (/^>\s?/.test(ct)) break;
+              if (/^[-*+•]\s+/.test(ct)) break;
+              if (/^\d+[.)]\s+/.test(ct)) break;
+              if (cur.includes("|") && i + 1 < lines.length && isTableSeparatorLine(lines[i + 1])) break;
+            }
+            pLines.push(formatInlineMd(cur));
+            i++;
+          }
+          if (pLines.length) {
+            out.push(`<p>${pLines.join("<br>")}</p>`);
+          }
+        }
+
+        const rendered = out.join("");
+        return highlightTerms && highlightTerms.length
+          ? highlightHtmlTextNodes(rendered, highlightTerms)
+          : rendered;
       }
 
       function fmtMMSS(sec) {
@@ -2935,6 +3287,8 @@ function doPost(e) {
           mistakeTags: Array.isArray(rec.mistakeTags) ? rec.mistakeTags.slice() : [],
           note: String(rec.note || ""),
           bookmarked: Boolean(rec.bookmarked),
+          redFlag: Boolean(rec.redFlag),
+          highVolatile: Boolean(rec.highVolatile),
           updatedAt: Number(rec.updatedAt || 0)
         };
       }
@@ -2952,6 +3306,8 @@ function doPost(e) {
 
         const note = legacyBoth ? (newer.note || older.note || "") : newer.note;
         const bookmarked = legacyBoth ? (a.bookmarked || b.bookmarked) : newer.bookmarked;
+        const redFlag = legacyBoth ? (a.redFlag || b.redFlag) : newer.redFlag;
+        const highVolatile = legacyBoth ? (a.highVolatile || b.highVolatile) : newer.highVolatile;
 
         return {
           id: a.id,
@@ -2965,8 +3321,118 @@ function doPost(e) {
           mistakeTags: tags,
           note,
           bookmarked,
+          redFlag,
+          highVolatile,
           updatedAt: Math.max(a.updatedAt, b.updatedAt)
         };
+      }
+
+      /* ── Volatile Topics Store (Topic-level High Volatility + Drive Sync) ── */
+      function topicVolKey(subject, topic) {
+        return `${String(subject || "").trim()}::${String(topic || "").trim()}`;
+      }
+
+      function loadVolatileTopics() {
+        try {
+          const raw = localStorage.getItem(LS_VOLATILE_TOPICS);
+          if (!raw) { volatileTopicsMap = {}; return; }
+          const parsed = JSON.parse(raw);
+          volatileTopicsMap = mergeVolatileTopics({}, parsed);
+        } catch (_) {
+          volatileTopicsMap = {};
+        }
+      }
+
+      function persistVolatileTopics() {
+        try {
+          localStorage.setItem(LS_VOLATILE_TOPICS, JSON.stringify(volatileTopicsMap));
+        } catch (_) {}
+      }
+
+      function mergeVolatileTopics(aMap, bMap) {
+        const out = {};
+        function ingest(src) {
+          if (!src) return;
+          if (Array.isArray(src)) {
+            src.forEach((k) => {
+              if (k && !out[k]) out[k] = { active: true, updatedAt: 1 };
+            });
+            return;
+          }
+          Object.keys(src).forEach((k) => {
+            const v = src[k];
+            const rec = typeof v === "boolean"
+              ? { active: v, updatedAt: 1 }
+              : { active: Boolean(v && v.active), updatedAt: Number((v && v.updatedAt) || 0) };
+            if (!out[k] || rec.updatedAt >= out[k].updatedAt) out[k] = rec;
+          });
+        }
+        ingest(aMap);
+        ingest(bMap);
+        return out;
+      }
+
+      function isTopicVolatile(subject, topic) {
+        const rec = volatileTopicsMap[topicVolKey(subject, topic)];
+        return Boolean(rec && rec.active);
+      }
+
+      function isQuestionVolatile(q, h) {
+        return Boolean((h && h.highVolatile) || isTopicVolatile(q.subject, q.topic));
+      }
+
+      function isAnySelectedSubjectTopicVolatile(topic) {
+        for (const s of selectedSubjects) {
+          if (isTopicVolatile(s, topic)) return true;
+        }
+        return false;
+      }
+
+      function toggleVolatileTopic(subject, topic) {
+        const key = topicVolKey(subject, topic);
+        const next = !isTopicVolatile(subject, topic);
+        volatileTopicsMap[key] = { active: next, updatedAt: Date.now() };
+        persistVolatileTopics();
+        syncVisibleFlagUI(null, key);
+        toast(next ? `Marked topic "${topic}" as High Volatile` : `Removed High Volatile from topic "${topic}"`);
+        return next;
+      }
+
+      function buildFlagPillsHtml(q, h) {
+        const parts = [];
+        if (h && h.redFlag) parts.push(`<span class="pill pill-redflag">🚩 Red Flag</span>`);
+        if (h && h.highVolatile) parts.push(`<span class="pill pill-volatile">⚡ High Volatile</span>`);
+        if (isTopicVolatile(q.subject, q.topic)) parts.push(`<span class="pill pill-voltopic">⚡ Volatile Topic</span>`);
+        return parts.join("");
+      }
+
+      function syncVisibleFlagUI(qId, topicKey) {
+        if (qId) {
+          const q = allQuestions.find((x) => x.id === qId);
+          const h = historyMap.get(qId);
+          if (q) {
+            document.querySelectorAll(`.flag-pills-slot[data-qid="${CSS.escape(qId)}"]`).forEach((el) => {
+              el.innerHTML = buildFlagPillsHtml(q, h);
+            });
+            document.querySelectorAll(`.f-redflag[data-qid="${CSS.escape(qId)}"]`).forEach((b) => {
+              b.classList.toggle("active", Boolean(h && h.redFlag));
+            });
+            document.querySelectorAll(`.f-volatile[data-qid="${CSS.escape(qId)}"]`).forEach((b) => {
+              b.classList.toggle("active", Boolean(h && h.highVolatile));
+            });
+          }
+        }
+        if (topicKey) {
+          const active = Boolean(volatileTopicsMap[topicKey] && volatileTopicsMap[topicKey].active);
+          document.querySelectorAll(`.f-voltopic[data-topic-key="${CSS.escape(topicKey)}"]`).forEach((b) => {
+            b.classList.toggle("active", active);
+          });
+          document.querySelectorAll(`.flag-pills-slot[data-topic-key="${CSS.escape(topicKey)}"]`).forEach((el) => {
+            const id = el.dataset.qid;
+            const q = allQuestions.find((x) => x.id === id);
+            if (q) el.innerHTML = buildFlagPillsHtml(q, historyMap.get(id));
+          });
+        }
       }
 
       function isActiveWeakSpot(h) {
@@ -3073,7 +3539,8 @@ function doPost(e) {
 
         try {
           const localHistory = Array.from(historyMap.values()).map(normalizeHistoryRecord);
-          const localMaxTs = localHistory.reduce((mx, r) => Math.max(mx, r.updatedAt || 0), 0);
+          const volMaxTs = Object.values(volatileTopicsMap).reduce((mx, r) => Math.max(mx, Number(r.updatedAt || 0)), 0);
+          const localMaxTs = Math.max(volMaxTs, localHistory.reduce((mx, r) => Math.max(mx, r.updatedAt || 0), 0));
 
           const res = await fetch(cfg.url, {
             method: "POST",
@@ -3082,7 +3549,8 @@ function doPost(e) {
               pin: cfg.pin,
               updatedAt: localMaxTs || Date.now(),
               theme: getCurrentTheme(),
-              history: localHistory
+              history: localHistory,
+              volatileTopics: volatileTopicsMap
             })
           });
 
@@ -3101,6 +3569,10 @@ function doPost(e) {
 
           if (mergedToStore.length) {
             await idbPutBatch("history", mergedToStore, 50);
+          }
+          if (data.volatileTopics) {
+            volatileTopicsMap = mergeVolatileTopics(volatileTopicsMap, data.volatileTopics);
+            persistVolatileTopics();
           }
 
           cfg.lastSyncedAt = Date.now();
@@ -3476,7 +3948,7 @@ function doPost(e) {
             question: "Smoke Test 2: Which marking scheme is the official INI-CET default in this CBT shell?",
             options: ["+4 correct / −1 incorrect", "+1 correct / −0.333 incorrect", "+2 correct / −0.5 incorrect", "+1 correct / 0 incorrect"],
             answerIndex: 1,
-            explanation: "INI-CET uses +1 for each correct answer, −1/3 (−0.333) for each incorrect answer, and 0 for unattempted or Marked for Review.",
+            explanation: "**INI-CET Official Marking Scheme** rewards accuracy and penalizes blind guessing:\n\n| Response Status | Score Impact | Notes |\n| :--- | :---: | :--- |\n| **Correct** | **+1** | Standard credit |\n| **Incorrect** | **−0.333** | −1/3 negative marking |\n| **Unattempted / Marked** | **0** | No penalty when MFR = 0 |\n\n- Use **🚩 Red Flag** to mark tricky questions to revisit later.\n- Use **⚡ High Volatile** (or **⚡ Volatile Topic**) to filter high-volatility topics in Search Qs.", 
             image: "", imageCaption: "", explanationImage: ""
           },
           {
@@ -3552,9 +4024,11 @@ function doPost(e) {
           }
         } catch (_) {}
         $("stStorage").textContent = storageText;
+        const redFlagCnt = allQuestions.filter((q) => Boolean(historyMap.get(q.id)?.redFlag)).length;
+        const volCnt = allQuestions.filter((q) => isQuestionVolatile(q, historyMap.get(q.id))).length;
         $("storageDetailsText").innerHTML =
           `<strong>Storage Used:</strong> ${storageText} &middot; <strong>Persistent:</strong> ${persisted ? "Yes" : "Browser Default"}<br>` +
-          `<strong>Stored:</strong> ${allQuestions.length} Questions &middot; ${imagePathSet.size} Image Keys &middot; ${historyMap.size} Attempted Records`;
+          `<strong>Stored:</strong> ${allQuestions.length} Questions &middot; ${imagePathSet.size} Image Keys &middot; ${historyMap.size} History Records &middot; 🚩 ${redFlagCnt} Red Flagged &middot; ⚡ ${volCnt} High Volatile`;
 
         // Update Command Deck circular accuracy ring & app badges
         let totalCor = 0, totalWr = 0;
@@ -3647,6 +4121,8 @@ function doPost(e) {
           if (currentPool === "wrong" && (!h || h.wrongCount <= 0)) return false;
           if (currentPool === "image" && !q.image) return false;
           if (currentPool === "tagged" && (!h || !h.mistakeTags || !h.mistakeTags.length)) return false;
+          if (currentPool === "red_flag" && (!h || !h.redFlag)) return false;
+          if (currentPool === "high_volatile" && !isQuestionVolatile(q, h)) return false;
           return true;
         });
       }
@@ -3689,10 +4165,11 @@ function doPost(e) {
         tWrap.innerHTML = "";
         Object.keys(topicCounts).sort().forEach((t) => {
           if (tKw && !t.toLowerCase().includes(tKw)) return;
+          const isVolT = isAnySelectedSubjectTopicVolatile(t);
           const chip = document.createElement("button");
           chip.type = "button";
-          chip.className = "sel-chip" + (selectedTopics.has(t) ? " selected" : "");
-          chip.innerHTML = `${esc(t)} <span class="cnt">(${topicCounts[t]})</span>`;
+          chip.className = "sel-chip" + (selectedTopics.has(t) ? " selected" : "") + (isVolT ? " is-vol-topic" : "");
+          chip.innerHTML = `${isVolT ? "⚡ " : ""}${esc(t)} <span class="cnt">(${topicCounts[t]})</span>`;
           chip.addEventListener("click", () => {
             if (selectedTopics.has(t)) selectedTopics.delete(t); else selectedTopics.add(t);
             renderBuilder();
@@ -3963,7 +4440,7 @@ function doPost(e) {
           pSlot.classList.remove("hidden");
           const expDiv = document.createElement("div");
           expDiv.className = "exp-box";
-          expDiv.innerHTML = `<strong>Correct Answer: ${LETTERS[q.answerIndex]}) ${esc(q.options[q.answerIndex])}</strong>\n\n${esc(q.explanation || "No explanation provided.")}`;
+          expDiv.innerHTML = `<div class="exp-title">Correct Answer: ${LETTERS[q.answerIndex]}) ${esc(q.options[q.answerIndex])}</div><div class="exp-md">${renderFormattedExplanation(q.explanation || "No explanation provided.")}</div>`;
           pSlot.appendChild(expDiv);
 
           if (q.explanationImage) {
@@ -3977,7 +4454,7 @@ function doPost(e) {
               pSlot.appendChild(eBox);
             }
           }
-          pSlot.appendChild(buildMistakeTagBar(q.id));
+          pSlot.appendChild(buildMistakeTagBar(q));
         } else {
           pSlot.classList.add("hidden");
         }
@@ -4132,11 +4609,65 @@ function doPost(e) {
         return historyMap.get(qId);
       }
 
-      function buildMistakeTagBar(qId) {
+      function buildMistakeTagBar(qOrId) {
+        const q = typeof qOrId === "object" && qOrId ? qOrId : allQuestions.find((x) => x.id === qOrId);
+        const qId = q ? q.id : String(qOrId);
         const h = getOrInitHistory(qId);
         const bar = document.createElement("div");
         bar.className = "mistake-tags-bar";
-        bar.innerHTML = `<span style="font-size:0.74rem; font-weight:700; color:var(--text-muted);">Mistake Tags:</span>`;
+
+        // Row 1: Review Flags (Red Flag, High Volatile Question, Volatile Topic)
+        const flagRow = document.createElement("div");
+        flagRow.className = "tag-row";
+        flagRow.innerHTML = `<span class="tag-row-lbl">Review Flags:</span>`;
+
+        const rfBtn = document.createElement("button");
+        rfBtn.type = "button";
+        rfBtn.className = "tag-btn f-redflag" + (h.redFlag ? " active" : "");
+        rfBtn.dataset.qid = qId;
+        rfBtn.textContent = "🚩 Red Flag";
+        rfBtn.title = "Flag this question to double-check later";
+        rfBtn.addEventListener("click", () => {
+          h.redFlag = !h.redFlag;
+          h.updatedAt = Date.now();
+          idbPut("history", h);
+          syncVisibleFlagUI(qId, null);
+        });
+        flagRow.appendChild(rfBtn);
+
+        const hvBtn = document.createElement("button");
+        hvBtn.type = "button";
+        hvBtn.className = "tag-btn f-volatile" + (h.highVolatile ? " active" : "");
+        hvBtn.dataset.qid = qId;
+        hvBtn.textContent = "⚡ High Volatile";
+        hvBtn.title = "Mark this question as high-volatility for targeted later revision";
+        hvBtn.addEventListener("click", () => {
+          h.highVolatile = !h.highVolatile;
+          h.updatedAt = Date.now();
+          idbPut("history", h);
+          syncVisibleFlagUI(qId, null);
+        });
+        flagRow.appendChild(hvBtn);
+
+        if (q) {
+          const tKey = topicVolKey(q.subject, q.topic);
+          const vtBtn = document.createElement("button");
+          vtBtn.type = "button";
+          vtBtn.className = "tag-btn f-voltopic" + (isTopicVolatile(q.subject, q.topic) ? " active" : "");
+          vtBtn.dataset.topicKey = tKey;
+          vtBtn.textContent = "⚡ Volatile Topic";
+          vtBtn.title = `Mark entire topic "${q.topic}" (${q.subject}) as High Volatile`;
+          vtBtn.addEventListener("click", () => {
+            toggleVolatileTopic(q.subject, q.topic);
+          });
+          flagRow.appendChild(vtBtn);
+        }
+        bar.appendChild(flagRow);
+
+        // Row 2: Mistake Tags
+        const tagRow = document.createElement("div");
+        tagRow.className = "tag-row";
+        tagRow.innerHTML = `<span class="tag-row-lbl">Mistake Tags:</span>`;
         MISTAKE_TAGS.forEach((t) => {
           const btn = document.createElement("button");
           btn.type = "button";
@@ -4149,8 +4680,9 @@ function doPost(e) {
             btn.classList.toggle("active", idx === -1);
             idbPut("history", h);
           });
-          bar.appendChild(btn);
+          tagRow.appendChild(btn);
         });
+        bar.appendChild(tagRow);
         return bar;
       }
 
@@ -4174,6 +4706,7 @@ function doPost(e) {
               ${freqBadge}
               ${sessionResp && sessionResp.confidence ? `<span class="pill pill-conf">${esc(sessionResp.confidence)}</span>` : ""}
               ${sessionResp && sessionResp.marked ? `<span class="pill pill-marked">Marked</span>` : ""}
+              <span class="flag-pills-slot" data-qid="${esc(q.id)}" data-topic-key="${esc(topicVolKey(q.subject, q.topic))}">${buildFlagPillsHtml(q, h)}</span>
             </div>
             ${sessionResp ? `<span class="tabular" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Time: ${fmtMMSS(sessionResp.timeSpent)}</span>` : ""}
           </div>`;
@@ -4205,12 +4738,12 @@ function doPost(e) {
         });
         body.appendChild(oDiv);
 
-        body.appendChild(buildMistakeTagBar(q.id));
+        body.appendChild(buildMistakeTagBar(q));
 
         const exp = document.createElement("div");
         exp.className = "exp-box";
         exp.style.marginTop = "0";
-        exp.innerHTML = `<strong>Explanation (${LETTERS[q.answerIndex]}):</strong>\n${esc(q.explanation || "No explanation provided.")}`;
+        exp.innerHTML = `<div class="exp-title">Explanation (${LETTERS[q.answerIndex]}):</div><div class="exp-md">${renderFormattedExplanation(q.explanation || "No explanation provided.")}</div>`;
         body.appendChild(exp);
 
         if (q.explanationImage) {
@@ -4300,6 +4833,8 @@ function doPost(e) {
           const h = getOrInitHistory(q.id);
           const out = evalSessionOutcome(q);
           if (stF === "Marked" && !r.marked) return false;
+          else if (stF === "RedFlag" && !h.redFlag) return false;
+          else if (stF === "HighVolatile" && !isQuestionVolatile(q, h)) return false;
           else if (stF === "Image" && !q.image) return false;
           else if (["Correct", "Incorrect", "Unanswered"].includes(stF) && out !== stF) return false;
           if (tF !== "all" && !h.mistakeTags.includes(tF)) return false;
@@ -4326,7 +4861,11 @@ function doPost(e) {
         return allQuestions.filter((q) => {
           const h = historyMap.get(q.id);
           if (!h) return false;
-          return h.wrongCount > 0 || (h.mistakeTags && h.mistakeTags.length > 0) || (h.note && h.note.trim().length > 0);
+          return h.wrongCount > 0
+            || (h.mistakeTags && h.mistakeTags.length > 0)
+            || (h.note && h.note.trim().length > 0)
+            || Boolean(h.redFlag)
+            || Boolean(h.highVolatile);
         });
       }
 
@@ -4334,12 +4873,17 @@ function doPost(e) {
         clearObjectUrls();
         await updateStorageStats();
         renderDaily20Banner();
-        const allM = getCumulativeMistakes();
+        const flagF = $("mbFlag") ? $("mbFlag").value : "all";
+        const baseList = flagF === "high_volatile"
+          ? allQuestions.filter((q) => isQuestionVolatile(q, historyMap.get(q.id)))
+          : flagF === "vol_topic"
+            ? allQuestions.filter((q) => isTopicVolatile(q.subject, q.topic))
+            : getCumulativeMistakes();
 
         const sSel = $("mbSubject");
         const prevS = sSel.value;
         sSel.innerHTML = `<option value="all">Subject: All</option>`;
-        [...new Set(allM.map((q) => q.subject))].sort().forEach((s) => {
+        [...new Set(baseList.map((q) => q.subject))].sort().forEach((s) => {
           const o = document.createElement("option"); o.value = s; o.textContent = s; sSel.appendChild(o);
         });
         if ([...sSel.options].some((o) => o.value === prevS)) sSel.value = prevS;
@@ -4347,17 +4891,18 @@ function doPost(e) {
         const tSel = $("mbTopic");
         const prevT = tSel.value;
         tSel.innerHTML = `<option value="all">Topic: All</option>`;
-        [...new Set(allM.filter((q) => sSel.value === "all" || q.subject === sSel.value).map((q) => q.topic))].sort().forEach((t) => {
+        [...new Set(baseList.filter((q) => sSel.value === "all" || q.subject === sSel.value).map((q) => q.topic))].sort().forEach((t) => {
           const o = document.createElement("option"); o.value = t; o.textContent = t; tSel.appendChild(o);
         });
         if ([...tSel.options].some((o) => o.value === prevT)) tSel.value = prevT;
 
         const tagF = $("mbTag").value;
         const sortBy = $("mbSort").value;
-        const filtered = allM.filter((q) => {
+        const filtered = baseList.filter((q) => {
           const h = getOrInitHistory(q.id);
           if (sSel.value !== "all" && q.subject !== sSel.value) return false;
           if (tSel.value !== "all" && q.topic !== tSel.value) return false;
+          if (flagF === "red_flag" && !h.redFlag) return false;
           if (tagF !== "all" && !h.mistakeTags.includes(tagF)) return false;
           return true;
         });
@@ -4425,7 +4970,10 @@ function doPost(e) {
           const out = r ? evalSessionOutcome(q) : h.lastResult;
           const isMarked = r ? r.marked : h.bookmarked;
 
-          const outMatch = outs.includes(out) || (outs.includes("Marked") && isMarked);
+          const outMatch = outs.includes(out)
+            || (outs.includes("Marked") && isMarked)
+            || (outs.includes("RedFlag") && Boolean(h.redFlag))
+            || (outs.includes("HighVolatile") && isQuestionVolatile(q, h));
           if (!outMatch) return false;
 
           const tagMatch = h.mistakeTags.length === 0
@@ -4448,6 +4996,9 @@ function doPost(e) {
               subject: q.subject, topic: q.topic,
               outcome: r ? evalSessionOutcome(q) : h.lastResult,
               wrongCount: h.wrongCount,
+              redFlag: Boolean(h.redFlag),
+              highVolatile: Boolean(h.highVolatile),
+              volatileTopic: isTopicVolatile(q.subject, q.topic),
               mistakeTags: h.mistakeTags,
               question: q.question, options: q.options,
               yourPick: r && r.selected !== null ? LETTERS[r.selected] : null,
@@ -4460,13 +5011,17 @@ function doPost(e) {
 
         if (exportFmt === "csv") {
           const escCsv = (v) => `"${String(v === null || v === undefined ? "" : v).replace(/"/g, '""')}"`;
-          const head = ["Subject", "Topic", "Outcome", "Wrong Count", "Mistake Tags", "Question", "Your Pick", "Correct Answer", "Explanation", "Personal Note"];
+          const head = ["Subject", "Topic", "Outcome", "Wrong Count", "Flags", "Mistake Tags", "Question", "Your Pick", "Correct Answer", "Explanation", "Personal Note"];
           const rows = [head.map(escCsv).join(",")];
           items.forEach((q) => {
             const h = getOrInitHistory(q.id);
             const r = exportScope === "session" ? activeSession.responses[q.id] : null;
+            const flags = [];
+            if (h.redFlag) flags.push("Red Flag");
+            if (h.highVolatile) flags.push("High Volatile");
+            if (isTopicVolatile(q.subject, q.topic)) flags.push("Volatile Topic");
             rows.push([
-              q.subject, q.topic, r ? evalSessionOutcome(q) : h.lastResult, h.wrongCount, h.mistakeTags.join("; "),
+              q.subject, q.topic, r ? evalSessionOutcome(q) : h.lastResult, h.wrongCount, flags.join("; "), h.mistakeTags.join("; "),
               q.question,
               r && r.selected !== null ? `${LETTERS[r.selected]}) ${q.options[r.selected]}` : "Unattempted",
               `${LETTERS[q.answerIndex]}) ${q.options[q.answerIndex]}`,
@@ -4485,7 +5040,12 @@ function doPost(e) {
           const r = exportScope === "session" ? activeSession.responses[q.id] : null;
           const out = r ? evalSessionOutcome(q) : h.lastResult;
           const freq = h.wrongCount > 0 ? ` | Wrong Count: ${h.wrongCount}x` : "";
-          lines.push(`### ${i + 1}. [${q.subject} — ${q.topic}] ${out}${freq}${h.mistakeTags.length ? ` | Tags: ${h.mistakeTags.join(", ")}` : ""}`);
+          const flg = [];
+          if (h.redFlag) flg.push("🚩 Red Flag");
+          if (h.highVolatile) flg.push("⚡ High Volatile");
+          if (isTopicVolatile(q.subject, q.topic)) flg.push("⚡ Volatile Topic");
+          const flgStr = flg.length ? ` | Flags: ${flg.join(", ")}` : "";
+          lines.push(`### ${i + 1}. [${q.subject} — ${q.topic}] ${out}${freq}${flgStr}${h.mistakeTags.length ? ` | Tags: ${h.mistakeTags.join(", ")}` : ""}`);
           lines.push(`Question: ${q.question}`);
           q.options.forEach((o, idx) => lines.push(`  ${LETTERS[idx]}) ${o}`));
           if (r) lines.push(`Your Pick: ${r.selected !== null ? `${LETTERS[r.selected]}) ${q.options[r.selected]}` : "Unattempted"}`);
@@ -4601,6 +5161,8 @@ function doPost(e) {
           if (poolKey === "wrong" && (!h || h.wrongCount <= 0)) return false;
           if (poolKey === "image" && !q.image) return false;
           if (poolKey === "tagged" && (!h || !h.mistakeTags || !h.mistakeTags.length)) return false;
+          if (poolKey === "red_flag" && (!h || !h.redFlag)) return false;
+          if (poolKey === "high_volatile" && !isQuestionVolatile(q, h)) return false;
           if (Array.isArray(spec.s) && spec.s.length && !spec.s.includes(q.subject)) return false;
           if (Array.isArray(spec.tp) && spec.tp.length && !spec.tp.includes(q.topic)) return false;
           return true;
@@ -4726,7 +5288,7 @@ function doPost(e) {
               <span class="pill pill-subject">${spec.d} min</span>
               <span class="pill pill-topic">${spec.m === "practice" ? "Practice" : "Exam"}</span>
               <span class="pill pill-topic">${esc(mark.label)}</span>
-              ${res.exact ? `<span class="pill pill-conf">Exact Q-Set Locked</span>` : `<span class="pill pill-topic">Pool: ${esc(spec.p || "all")}</span>`}
+              ${res.exact ? `<span class="pill pill-conf">Exact Q-Set Locked</span>` : `<span class="pill pill-topic">Pool: ${esc(({ all: "All", unattempted: "Unattempted", freq_wrong: "Frequently Wrong", wrong: "Ever Wrong", image: "Image Qs", tagged: "Tagged", red_flag: "🚩 Red Flagged", high_volatile: "⚡ High Volatile" })[spec.p || "all"] || spec.p || "all")}</span>`}
               ${res.missing > 0 ? `<span class="pill pill-incorrect">${res.missing} IDs missing in local bank</span>` : ""}
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -4865,6 +5427,7 @@ function doPost(e) {
               <span class="pill pill-topic">${highlightEsc(q.topic, terms)}</span>
               ${imgBadge}
               ${freqBadge}
+              <span class="flag-pills-slot" data-qid="${esc(q.id)}" data-topic-key="${esc(topicVolKey(q.subject, q.topic))}">${buildFlagPillsHtml(q, h)}</span>
             </div>
             <span style="font-size:0.72rem; font-family:ui-monospace,monospace; color:var(--text-subtle);">${highlightEsc(q.id, terms)}</span>
           </div>`;
@@ -4951,11 +5514,9 @@ function doPost(e) {
 
         const expDiv = document.createElement("div");
         expDiv.className = "exp-box";
-        expDiv.innerHTML = `<strong>Answer: ${LETTERS[q.answerIndex]}) ${highlightEsc(q.options[q.answerIndex], terms)}</strong>
-
-${highlightEsc(q.explanation || "No explanation provided.", terms)}`;
+        expDiv.innerHTML = `<div class="exp-title">Answer: ${LETTERS[q.answerIndex]}) ${highlightEsc(q.options[q.answerIndex], terms)}</div><div class="exp-md">${renderFormattedExplanation(q.explanation || "No explanation provided.", terms)}</div>`;
         revealWrap.appendChild(expDiv);
-        revealWrap.appendChild(buildMistakeTagBar(q.id));
+        revealWrap.appendChild(buildMistakeTagBar(q));
 
         const noteWrap = document.createElement("div");
         noteWrap.style.marginTop = "8px";
@@ -5020,6 +5581,8 @@ ${highlightEsc(q.explanation || "No explanation provided.", terms)}`;
           if (searchFilters.has("unattempted") && h && h.attempts > 0) return false;
           if (searchFilters.has("tagged") && (!h || !h.mistakeTags || !h.mistakeTags.length)) return false;
           if (searchFilters.has("noted") && (!h || !h.note || !h.note.trim())) return false;
+          if (searchFilters.has("red_flag") && (!h || !h.redFlag)) return false;
+          if (searchFilters.has("high_volatile") && !isQuestionVolatile(q, h)) return false;
 
           if (!terms.length) return true;
           let hay = "";
@@ -5391,12 +5954,17 @@ ${highlightEsc(q.explanation || "No explanation provided.", terms)}`;
         // Mistake Bank & Data Manager
         $("mbSubject").addEventListener("change", renderMistakeBank);
         $("mbTopic").addEventListener("change", renderMistakeBank);
+        if ($("mbFlag")) $("mbFlag").addEventListener("change", renderMistakeBank);
         $("mbTag").addEventListener("change", renderMistakeBank);
         $("mbSort").addEventListener("change", renderMistakeBank);
         $("mistakeBankExportBtn").addEventListener("click", () => openExportModal("bank"));
 
         $("backupProgressBtn").addEventListener("click", () => {
-          const payload = { exportedAt: new Date().toISOString(), history: Array.from(historyMap.values()) };
+          const payload = {
+            exportedAt: new Date().toISOString(),
+            history: Array.from(historyMap.values()),
+            volatileTopics: volatileTopicsMap
+          };
           downloadFile(JSON.stringify(payload, null, 2), "inicet-progress-backup.json", "application/json");
         });
         $("restoreProgressBtn").addEventListener("click", () => $("restoreProgressInput").click());
@@ -5411,6 +5979,10 @@ ${highlightEsc(q.explanation || "No explanation provided.", terms)}`;
               return existing ? mergeHistoryRecord(existing, item) : normalizeHistoryRecord(item);
             });
             await idbPutBatch("history", merged, 50);
+            if (parsed.volatileTopics) {
+              volatileTopicsMap = mergeVolatileTopics(volatileTopicsMap, parsed.volatileTopics);
+              persistVolatileTopics();
+            }
             await loadBankFromDB();
             renderMistakeBank();
             toast(`Merged ${merged.length} progress records!`);
@@ -5426,6 +5998,8 @@ ${highlightEsc(q.explanation || "No explanation provided.", terms)}`;
             await idbClear("images");
             await idbClear("history");
             await idbClear("sessions");
+            volatileTopicsMap = {};
+            persistVolatileTopics();
             activeSession = null;
             await loadBankFromDB();
             renderMistakeBank();
@@ -5475,6 +6049,7 @@ ${highlightEsc(q.explanation || "No explanation provided.", terms)}`;
         try {
           loadSavedModules();
           persistSavedModules();
+          loadVolatileTopics();
           db = await openDB();
           bindEvents();
           populateSyncInputs();
