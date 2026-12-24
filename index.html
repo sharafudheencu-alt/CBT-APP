@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>INICET-CBT Studio — Q-Bank, Modules & Search</title>
+  <title>INICET-CBT Studio — Q-Bank, Modules, Search &amp; History</title>
   <!-- Early theme hydration: prevents white flash on reload -->
   <script>
     (function () {
@@ -1950,6 +1950,204 @@
       .deck-quick-grid { grid-template-columns: 1fr; }
     }
 
+
+    /* ==========================================================================
+       V4: RESUME BANNER, HISTORY TAB, SUMMARY STRIP & MODULE ATTEMPT BADGES
+       ========================================================================== */
+    .nav-badge.info { background: #0284c7; }
+
+    .resume-banner {
+      background: linear-gradient(135deg, var(--amber-soft) 0%, var(--primary-soft) 100%);
+      border: 1.5px solid var(--amber-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .resume-banner-info strong {
+      display: block;
+      font-size: 0.94rem;
+      color: var(--heading);
+    }
+    .resume-banner-info span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .resume-banner-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hist-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .hist-kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .hist-kpi-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--heading);
+    }
+    .hist-kpi-lbl {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-top: 2px;
+    }
+
+    .history-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .view-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .view-switch button {
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .view-switch button.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .attempt-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .attempt-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .attempt-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--heading);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .attempt-date {
+      font-size: 0.76rem;
+      color: var(--text-subtle);
+      margin-top: 2px;
+    }
+    .attempt-metrics {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .attempt-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .mod-group-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .mod-group-head {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .mod-group-rows {
+      display: flex;
+      flex-direction: column;
+    }
+    .mod-group-row {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+    }
+    .mod-group-row:last-child { border-bottom: none; }
+
+    .mod-attempt-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .trend-up { background: var(--green-soft); color: var(--green-dark); border-color: var(--green-border); }
+    .trend-down { background: var(--red-soft); color: var(--red-dark); border-color: var(--red-border); }
+    .trend-flat { background: var(--pill-topic-bg); color: var(--pill-topic-fg); border-color: var(--pill-topic-bd); }
+
+    @media (min-width: 900px) {
+      .deck-quick-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    @media (max-width: 899px) {
+      .bottom-nav { grid-template-columns: repeat(5, 1fr); }
+      .bnav-btn { font-size: 0.64rem; padding: 4px 2px; }
+      .bnav-btn .nav-badge { right: 12%; }
+      .hist-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
   </style>
 </head>
 <body>
@@ -1962,7 +2160,7 @@
         <div class="brand-seal">INI</div>
         <div>
           <h1 class="brand-title">INI-CET CBT Studio</h1>
-          <div class="brand-sub">Offline Q-Bank &middot; Custom Modules &middot; Drive Sync</div>
+          <div class="brand-sub">Offline Q-Bank &middot; Custom Modules &middot; History &middot; Drive Sync</div>
         </div>
       </div>
 
@@ -1970,6 +2168,7 @@
         <button type="button" class="nav-btn active" data-nav="builder">Home</button>
         <button type="button" class="nav-btn" data-nav="modules">Modules</button>
         <button type="button" class="nav-btn" data-nav="search">Search Qs</button>
+        <button type="button" class="nav-btn" data-nav="history">History <span class="nav-badge info zero" id="topHistoryBadge">0</span></button>
         <button type="button" class="nav-btn" data-nav="mistakes">Mistakes <span class="nav-badge zero" id="topWeakBadge">0</span></button>
         <button type="button" class="nav-btn hidden" data-nav="exam" id="navExamBtn" disabled>Live Exam</button>
         <button type="button" class="nav-btn hidden" data-nav="review" id="navReviewBtn" disabled>Review</button>
@@ -1997,6 +2196,16 @@
        TAB 1: CUSTOM TEST BUILDER (HOME)
        ======================================================================== -->
   <main class="container screen-layer" id="screenBuilder">
+    <section class="resume-banner hidden" id="resumeBannerBuilder" data-resume-banner aria-label="Unfinished Test Saved">
+      <div class="resume-banner-info">
+        <strong data-rb-title>Unfinished Test Saved</strong>
+        <span data-rb-meta>0/0 answered &middot; 00:00 remaining</span>
+      </div>
+      <div class="resume-banner-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-act="resume-active">&#9654; Resume Test</button>
+        <button type="button" class="btn btn-danger-outline btn-sm" data-act="discard-active">Discard</button>
+      </div>
+    </section>
     <!-- COMMAND DECK HERO -->
     <section class="command-deck" aria-label="Study Command Deck">
       <div class="deck-top">
@@ -2020,6 +2229,7 @@
             <div class="mini-stat"><div class="mini-stat-val tabular" id="stSubj">0</div><div class="mini-stat-lbl">Subjects</div></div>
             <div class="mini-stat"><div class="mini-stat-val tabular" id="stTopic">0</div><div class="mini-stat-lbl">Topics</div></div>
             <div class="mini-stat"><div class="mini-stat-val tabular" id="stWeakActive">0</div><div class="mini-stat-lbl">Weak Spots</div></div>
+            <div class="mini-stat"><div class="mini-stat-val tabular" id="stTestsDone">0</div><div class="mini-stat-lbl">Tests Done</div></div>
             <div class="mini-stat"><div class="mini-stat-val tabular" id="stStorage">0 MB</div><div class="mini-stat-lbl">Storage</div></div>
           </div>
         </div>
@@ -2052,6 +2262,13 @@
           <span>
             <div class="quick-tile-title">Search Q-Bank</div>
             <div class="quick-tile-sub">Stems, options &amp; notes</div>
+          </span>
+        </button>
+        <button type="button" class="quick-tile" id="qaHistoryBtn">
+          <span class="quick-tile-ico">📊</span>
+          <span>
+            <div class="quick-tile-title">Attempt History</div>
+            <div class="quick-tile-sub" id="qaHistorySub">0 completed tests</div>
           </span>
         </button>
       </div>
@@ -2226,6 +2443,16 @@
        TAB: CUSTOM MODULES & SHAREABLE CODES (CM1)
        ======================================================================== -->
   <main class="container screen-layer hidden" id="screenModules">
+    <section class="resume-banner hidden" id="resumeBannerModules" data-resume-banner aria-label="Unfinished Test Saved">
+      <div class="resume-banner-info">
+        <strong data-rb-title>Unfinished Test Saved</strong>
+        <span data-rb-meta>0/0 answered &middot; 00:00 remaining</span>
+      </div>
+      <div class="resume-banner-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-act="resume-active">&#9654; Resume Test</button>
+        <button type="button" class="btn btn-danger-outline btn-sm" data-act="discard-active">Discard</button>
+      </div>
+    </section>
     <div class="modules-grid">
       <!-- Left: Join / Run a Module Code -->
       <section class="card">
@@ -2296,6 +2523,16 @@
        TAB: INSTANT OFFLINE Q-BANK SEARCH
        ======================================================================== -->
   <main class="container screen-layer hidden" id="screenSearch">
+    <section class="resume-banner hidden" id="resumeBannerSearch" data-resume-banner aria-label="Unfinished Test Saved">
+      <div class="resume-banner-info">
+        <strong data-rb-title>Unfinished Test Saved</strong>
+        <span data-rb-meta>0/0 answered &middot; 00:00 remaining</span>
+      </div>
+      <div class="resume-banner-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-act="resume-active">&#9654; Resume Test</button>
+        <button type="button" class="btn btn-danger-outline btn-sm" data-act="discard-active">Discard</button>
+      </div>
+    </section>
     <section class="search-hero-bar">
       <div class="search-input-wrap">
         <span class="search-ico-left">🔍</span>
@@ -2340,6 +2577,62 @@
   </main>
 
   <!-- ========================================================================
+       TAB: FULL MODULE & TEST ATTEMPT HISTORY
+       ======================================================================== -->
+  <main class="container screen-layer hidden" id="screenHistory">
+    <section class="resume-banner hidden" id="resumeBannerHistory" data-resume-banner aria-label="Unfinished Test Saved">
+      <div class="resume-banner-info">
+        <strong data-rb-title>Unfinished Test Saved</strong>
+        <span data-rb-meta>0/0 answered &middot; 00:00 remaining</span>
+      </div>
+      <div class="resume-banner-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-act="resume-active">&#9654; Resume Test</button>
+        <button type="button" class="btn btn-danger-outline btn-sm" data-act="discard-active">Discard</button>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom:14px;">
+      <div class="card-header">
+        <h2>📊 Test &amp; Module Attempt History</h2>
+        <div class="view-switch" id="historyViewSwitch">
+          <button type="button" class="active" data-hview="timeline">Timeline View</button>
+          <button type="button" data-hview="grouped">By Module View</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="hist-kpi-strip">
+          <div class="hist-kpi"><div class="hist-kpi-val tabular" id="histStatAttempts">0</div><div class="hist-kpi-lbl">Attempts</div></div>
+          <div class="hist-kpi"><div class="hist-kpi-val tabular" id="histStatAvgAcc">0%</div><div class="hist-kpi-lbl">Avg Accuracy</div></div>
+          <div class="hist-kpi"><div class="hist-kpi-val tabular" id="histStatBestAcc">0%</div><div class="hist-kpi-lbl">Best Accuracy</div></div>
+          <div class="hist-kpi"><div class="hist-kpi-val tabular" id="histStatModules">0</div><div class="hist-kpi-lbl">Unique Sets</div></div>
+        </div>
+        <div class="history-toolbar">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; flex:1;">
+            <input type="search" id="histSearchInput" class="input" style="max-width:260px; min-height:38px;" placeholder="Filter by module name, subject..." />
+            <select id="histTypeFilter" class="select" style="width:auto; min-width:155px; min-height:38px;">
+              <option value="all">Type: All Tests</option>
+              <option value="module">Custom Modules</option>
+              <option value="daily20">Daily 20 Drills</option>
+              <option value="quick20">Quick 20 Sprints</option>
+              <option value="search">Search Tests</option>
+              <option value="builder">Custom Builder</option>
+            </select>
+            <select id="histSortSelect" class="select" style="width:auto; min-width:145px; min-height:38px;">
+              <option value="newest">Sort: Newest</option>
+              <option value="oldest">Sort: Oldest</option>
+              <option value="highest">Sort: Best %</option>
+              <option value="lowest">Sort: Lowest %</option>
+            </select>
+          </div>
+          <span class="pill pill-subject tabular" id="histSummaryPill">0 attempts</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="history-list" id="historyList"></div>
+  </main>
+
+  <!-- ========================================================================
        TAB 2: CBT EXAM WINDOW
        ======================================================================== -->
   <section class="hidden" id="screenExam">
@@ -2352,6 +2645,7 @@
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <span class="timer-chip tabular" id="globalTimer">45:00</span>
           <button type="button" class="btn btn-ghost-light btn-sm" id="pauseExamBtn">Pause</button>
+          <button type="button" class="btn btn-ghost-light btn-sm" id="pauseHomeBtn" title="Pause exam safely and browse Home or History">Save &amp; Home</button>
           <button type="button" class="btn btn-ghost-light btn-sm mobile-palette-btn" id="openDrawerBtn">Palette (0/0)</button>
           <button type="button" class="btn btn-green btn-sm" id="submitTopBtn">Submit</button>
         </div>
@@ -2465,6 +2759,8 @@
 
       <div style="padding:12px 16px; display:flex; gap:8px; flex-wrap:wrap;">
         <button type="button" class="btn btn-primary btn-sm" id="reattemptWrongBtn">Re-attempt Wrong Only</button>
+        <button type="button" class="btn btn-amber btn-sm" id="reattemptFullBtn">Re-attempt Full</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="backToHistoryBtn">View Attempt History</button>
         <button type="button" class="btn btn-secondary btn-sm" id="backToBuilderBtn">Back to Test Builder</button>
       </div>
     </section>
@@ -2507,7 +2803,7 @@
         <div class="card-body">
           <div class="sync-status-line">
             <span class="sync-dot" id="cardSyncDot"></span>
-            <span id="syncStatusText">Connect your personal Google Apps Script URL to auto-sync wrong counts, tags, notes, and Daily 20 progress via <code>cbt_memory.json</code> in Drive.</span>
+            <span id="syncStatusText">Connect your personal Google Apps Script URL to auto-sync wrong counts, tags, notes, completed test history, saved modules, and Daily 20 progress via <code>cbt_memory.json</code> in Drive.</span>
           </div>
 
           <div class="field" style="margin-bottom:8px;">
@@ -2537,7 +2833,7 @@
       <section class="card">
         <div class="card-header"><h2>Backup &amp; Restore Progress</h2></div>
         <div class="card-body">
-          <p style="margin:0 0 12px; font-size:0.84rem; color:var(--text-muted);">Offline safety net: export all attempt history, Daily 20 wrong streaks, mistake tags, and doubt notes as a lightweight <code>.json</code> file. Importing merges smartly without losing data.</p>
+          <p style="margin:0 0 12px; font-size:0.84rem; color:var(--text-muted);">Offline safety net: export all question stats, Daily 20 wrong streaks, mistake tags, doubt notes, completed test attempts, and saved custom modules as a lightweight <code>.json</code> file. Importing merges smartly without losing data.</p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-navy btn-sm" id="backupProgressBtn">Export Progress (.json)</button>
             <button type="button" class="btn btn-secondary btn-sm" id="restoreProgressBtn">Import &amp; Merge (.json)</button>
@@ -2751,6 +3047,11 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <span>Search</span>
     </button>
+    <button type="button" class="bnav-btn" data-nav="history">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>History</span>
+      <span class="nav-badge info zero" id="bottomHistoryBadge">0</span>
+    </button>
     <button type="button" class="bnav-btn" data-nav="mistakes">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
       <span>Mistakes</span>
@@ -2775,6 +3076,15 @@
       const LS_SYNC = "inicet_drive_sync_cfg";
       const LS_MODULES = "inicet_custom_modules_v1";
       const LS_VOLATILE_TOPICS = "inicet_volatile_topics_v1";
+      const LS_ACTIVE_SESSION = "inicet_active_session_v1";
+      const LS_DELETED_SESSIONS = "inicet_deleted_sessions_v1";
+      const SOURCE_TYPE_LABELS = {
+        module: "Custom Module",
+        daily20: "Daily 20",
+        quick20: "Quick 20",
+        search: "Search Test",
+        builder: "Custom Builder"
+      };
 
       const MISTAKE_TAGS = [
         { key: "Silly Mistake", cls: "t-silly" },
@@ -2788,8 +3098,9 @@
         "Do NOT make rote memory cards. For every mistake, explicitly analyze WHY I picked the wrong option, the clinical pivot that rules it out, and the underlying conceptual mechanism.\n" +
         "Prioritize questions with higher Wrong Counts, mistake tags, and personal doubt notes.\n";
 
-      const APPS_SCRIPT_TEMPLATE = `// Google Apps Script Bridge for INI-CET CBT Q-Bank (Phone <-> Tablet Sync)
+      const APPS_SCRIPT_TEMPLATE = `// Google Apps Script Bridge for INI-CET CBT Q-Bank V4 (Phone <-> Tablet Sync)
 // Deploy: New deployment -> Web app -> Execute as: Me | Who has access: Anyone
+// Upgrading from an earlier version? Save and deploy a NEW version of your Web app.
 const FOLDER_NAME = "INICET_Mistakes";
 const FILE_NAME = "cbt_memory.json";
 const MY_PIN = "CHANGE_THIS_PIN"; // Must match the PIN entered in your CBT app
@@ -2799,8 +3110,21 @@ function getOrCreateFile() {
   const folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(FOLDER_NAME);
   const files = folder.getFilesByName(FILE_NAME);
   if (files.hasNext()) return files.next();
-  const initial = JSON.stringify({ updatedAt: 0, theme: null, history: [], volatileTopics: {} }, null, 2);
+  const initial = JSON.stringify({
+    updatedAt: 0,
+    theme: null,
+    history: [],
+    volatileTopics: {},
+    sessions: [],
+    savedModules: [],
+    deletedSessionIds: {}
+  }, null, 2);
   return folder.createFile(FILE_NAME, initial, MimeType.PLAIN_TEXT);
+}
+
+function inferTimestampFromSessionId(id) {
+  const m = String(id || "").match(/(\\d{12,})/);
+  return m ? Number(m[1]) : 0;
 }
 
 function mergeVolatileTopicMaps(remoteMap, localMap) {
@@ -2877,6 +3201,72 @@ function mergeHistoryLists(remoteList, localList) {
   return Object.keys(map).map(function (k) { return map[k]; });
 }
 
+function mergeDeletedSessionMaps(remoteMap, localMap) {
+  const out = {};
+  function ingest(src) {
+    if (!src || typeof src !== "object") return;
+    if (Array.isArray(src)) {
+      src.forEach(function (id) {
+        if (id && !out[id]) out[id] = 1;
+      });
+      return;
+    }
+    Object.keys(src).forEach(function (id) {
+      const ts = Number(src[id] || 0);
+      if (!out[id] || ts > out[id]) out[id] = ts || 1;
+    });
+  }
+  ingest(remoteMap);
+  ingest(localMap);
+  const keys = Object.keys(out).sort(function (a, b) {
+    return Number(out[b] || 0) - Number(out[a] || 0);
+  }).slice(0, 500);
+  const trimmed = {};
+  keys.forEach(function (k) { trimmed[k] = out[k]; });
+  return trimmed;
+}
+
+function mergeSessionLists(remoteList, localList, deletedMap) {
+  const map = {};
+  const del = deletedMap || {};
+  function ingest(arr) {
+    (arr || []).forEach(function (s) {
+      if (!s || !s.id || !Array.isArray(s.questions)) return;
+      if (del[s.id]) return;
+      const prev = map[s.id];
+      const ts = Number(s.updatedAt || s.completedAt || inferTimestampFromSessionId(s.id) || 0);
+      const prevTs = prev ? Number(prev.updatedAt || prev.completedAt || inferTimestampFromSessionId(prev.id) || 0) : -1;
+      if (!prev || ts >= prevTs) {
+        map[s.id] = Object.assign({}, s, { status: "completed" });
+      }
+    });
+  }
+  ingest(remoteList);
+  ingest(localList);
+  return Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) {
+    return Number(b.completedAt || inferTimestampFromSessionId(b.id) || 0) -
+           Number(a.completedAt || inferTimestampFromSessionId(a.id) || 0);
+  });
+}
+
+function mergeSavedModuleLists(remoteList, localList) {
+  const map = {};
+  function ingest(arr) {
+    (arr || []).forEach(function (m) {
+      if (!m || !m.code || !m.spec) return;
+      const prev = map[m.code];
+      const ts = Number(m.createdAt || 0);
+      const prevTs = prev ? Number(prev.createdAt || 0) : -1;
+      if (!prev || ts >= prevTs) map[m.code] = m;
+    });
+  }
+  ingest(remoteList);
+  ingest(localList);
+  return Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) {
+    return Number(b.createdAt || 0) - Number(a.createdAt || 0);
+  }).slice(0, 100);
+}
+
 function doPost(e) {
   const lock = LockService.getScriptLock();
   try {
@@ -2889,7 +3279,7 @@ function doPost(e) {
     }
 
     const file = getOrCreateFile();
-    let remote = { updatedAt: 0, theme: null, history: [] };
+    let remote = { updatedAt: 0, theme: null, history: [], volatileTopics: {}, sessions: [], savedModules: [], deletedSessionIds: {} };
     try {
       const txt = file.getBlob().getDataAsString();
       if (txt) remote = JSON.parse(txt);
@@ -2897,6 +3287,9 @@ function doPost(e) {
 
     const mergedHistory = mergeHistoryLists(remote.history, body.history);
     const mergedVolatileTopics = mergeVolatileTopicMaps(remote.volatileTopics, body.volatileTopics);
+    const mergedDeletedSessionIds = mergeDeletedSessionMaps(remote.deletedSessionIds, body.deletedSessionIds);
+    const mergedSessions = mergeSessionLists(remote.sessions, body.sessions, mergedDeletedSessionIds);
+    const mergedSavedModules = mergeSavedModuleLists(remote.savedModules, body.savedModules);
     const localUpdatedAt = Number(body.updatedAt || 0);
     const remoteUpdatedAt = Number(remote.updatedAt || 0);
     const mergedTheme = localUpdatedAt >= remoteUpdatedAt ? (body.theme || remote.theme) : (remote.theme || body.theme);
@@ -2905,7 +3298,10 @@ function doPost(e) {
       updatedAt: Math.max(Date.now(), localUpdatedAt, remoteUpdatedAt),
       theme: mergedTheme,
       history: mergedHistory,
-      volatileTopics: mergedVolatileTopics
+      volatileTopics: mergedVolatileTopics,
+      sessions: mergedSessions,
+      savedModules: mergedSavedModules,
+      deletedSessionIds: mergedDeletedSessionIds
     };
 
     file.setContent(JSON.stringify(payload, null, 2));
@@ -2914,7 +3310,10 @@ function doPost(e) {
       updatedAt: payload.updatedAt,
       theme: payload.theme,
       history: payload.history,
-      volatileTopics: payload.volatileTopics
+      volatileTopics: payload.volatileTopics,
+      sessions: payload.sessions,
+      savedModules: payload.savedModules,
+      deletedSessionIds: payload.deletedSessionIds
     })).setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
@@ -2932,6 +3331,10 @@ function doPost(e) {
       let selectedTopics = new Set();
       let currentPool = "all";
       let activeSession = null;
+      let reviewSession = null;
+      let completedSessions = [];
+      let historyViewMode = "timeline"; // "timeline" | "grouped"
+      let lastTimerSyncSec = 0;
       let timerHandle = null;
       let activeObjectUrls = [];
       let exportScope = "session";
@@ -2949,6 +3352,7 @@ function doPost(e) {
       let searchDebounceTimer = null;
       let libDrawerUserToggled = false;
       let volatileTopicsMap = {};
+      let deletedSessionsMap = {};
 
       const $ = (id) => document.getElementById(id);
 
@@ -3511,7 +3915,7 @@ function doPost(e) {
         $("syncPinInput").value = cfg.pin || "";
         $("syncAutoCheck").checked = cfg.auto !== false;
         if (!cfg.url || !cfg.pin) {
-          setSyncUI("unconfigured", "Connect your personal Google Apps Script URL to auto-sync wrong counts, tags, notes, and Daily 20 progress via cbt_memory.json in Drive.");
+          setSyncUI("unconfigured", "Connect your personal Google Apps Script URL to auto-sync wrong counts, tags, notes, completed test history, saved modules, and Daily 20 progress via cbt_memory.json in Drive.");
         } else if (cfg.lastSyncedAt) {
           setSyncUI("synced", `Last synced: ${new Date(cfg.lastSyncedAt).toLocaleString()}`);
         } else {
@@ -3535,12 +3939,16 @@ function doPost(e) {
         }
         if (syncInFlight) return false;
         syncInFlight = true;
-        setSyncUI("syncing", "Syncing progress with Google Drive...");
+        setSyncUI("syncing", "Syncing progress, history & modules with Google Drive...");
 
         try {
           const localHistory = Array.from(historyMap.values()).map(normalizeHistoryRecord);
           const volMaxTs = Object.values(volatileTopicsMap).reduce((mx, r) => Math.max(mx, Number(r.updatedAt || 0)), 0);
-          const localMaxTs = Math.max(volMaxTs, localHistory.reduce((mx, r) => Math.max(mx, r.updatedAt || 0), 0));
+          const histMaxTs = localHistory.reduce((mx, r) => Math.max(mx, r.updatedAt || 0), 0);
+          const sessMaxTs = completedSessions.reduce((mx, s) => Math.max(mx, Number(s.updatedAt || s.completedAt || 0)), 0);
+          const modMaxTs = savedModules.reduce((mx, m) => Math.max(mx, Number(m.createdAt || 0)), 0);
+          const delMaxTs = Object.values(deletedSessionsMap).reduce((mx, ts) => Math.max(mx, Number(ts || 0)), 0);
+          const localMaxTs = Math.max(volMaxTs, histMaxTs, sessMaxTs, modMaxTs, delMaxTs);
 
           const res = await fetch(cfg.url, {
             method: "POST",
@@ -3550,7 +3958,10 @@ function doPost(e) {
               updatedAt: localMaxTs || Date.now(),
               theme: getCurrentTheme(),
               history: localHistory,
-              volatileTopics: volatileTopicsMap
+              volatileTopics: volatileTopicsMap,
+              sessions: completedSessions,
+              savedModules: savedModules,
+              deletedSessionIds: deletedSessionsMap
             })
           });
 
@@ -3575,13 +3986,57 @@ function doPost(e) {
             persistVolatileTopics();
           }
 
+          if (data.deletedSessionIds) {
+            deletedSessionsMap = mergeDeletedSessions(deletedSessionsMap, data.deletedSessionIds);
+            persistDeletedSessions();
+            for (const s of completedSessions) {
+              if (deletedSessionsMap[s.id]) {
+                try { await idbDelete("sessions", s.id); } catch (_) {}
+                if (reviewSession && reviewSession.id === s.id) reviewSession = null;
+              }
+            }
+          }
+
+          let syncedSessionsCount = completedSessions.length;
+          if (Array.isArray(data.sessions)) {
+            const localById = new Map(completedSessions.map((s) => [s.id, s]));
+            const mergedSessions = mergeSessionsByKey(completedSessions, data.sessions, deletedSessionsMap);
+            const toWrite = mergedSessions.filter((s) => {
+              const prev = localById.get(s.id);
+              if (!prev) return true;
+              const prevTs = Number(prev.updatedAt || prev.completedAt || inferTimestampFromSessionId(prev.id) || 0);
+              const nextTs = Number(s.updatedAt || s.completedAt || inferTimestampFromSessionId(s.id) || 0);
+              return nextTs > prevTs;
+            });
+            if (toWrite.length) {
+              await idbPutBatch("sessions", toWrite, 50);
+            }
+            await loadCompletedSessions();
+            syncedSessionsCount = completedSessions.length;
+          } else if (data.deletedSessionIds) {
+            await loadCompletedSessions();
+            syncedSessionsCount = completedSessions.length;
+          }
+
+          let syncedModulesCount = savedModules.length;
+          if (Array.isArray(data.savedModules)) {
+            savedModules = mergeSavedModulesByCode(savedModules, data.savedModules);
+            persistSavedModules();
+            syncedModulesCount = savedModules.length;
+          }
+
           cfg.lastSyncedAt = Date.now();
           saveSyncConfig(cfg);
-          setSyncUI("synced", `Synced ${mergedToStore.length} records at ${new Date(cfg.lastSyncedAt).toLocaleTimeString()}`);
+          setSyncUI(
+            "synced",
+            `Synced ${mergedToStore.length} Qs · ${syncedSessionsCount} tests · ${syncedModulesCount} modules (${new Date(cfg.lastSyncedAt).toLocaleTimeString()})`
+          );
           await updateStorageStats();
           if (currentScreen === "builder") renderBuilder();
           if (currentScreen === "mistakes") renderMistakeBank();
-          if (!silent) toast(`Drive synced (${mergedToStore.length} records)!`);
+          if (currentScreen === "history") renderHistoryScreen();
+          if (currentScreen === "modules") renderModulesScreen();
+          if (!silent) toast(`Drive synced (${mergedToStore.length} Qs, ${syncedSessionsCount} tests, ${syncedModulesCount} modules)!`);
           return true;
         } catch (err) {
           setSyncUI("error", `Sync failed: ${err.message}`);
@@ -3648,6 +4103,549 @@ function doPost(e) {
           tx.objectStore(storeName).put(val);
           tx.oncomplete = () => resolve();
           tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      function idbDelete(storeName, key) {
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, "readwrite");
+          tx.objectStore(storeName).delete(key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      function hashModuleCode(str) {
+        let h = 2166136261;
+        const s = String(str || "");
+        for (let i = 0; i < s.length; i++) {
+          h ^= s.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(36);
+      }
+
+      function inferSourceType(sess) {
+        if (sess && sess.sourceType) return sess.sourceType;
+        const t = String((sess && sess.title) || "");
+        if (/^daily\s+\d+/i.test(t)) return "daily20";
+        if (/^quick\s+20/i.test(t)) return "quick20";
+        if (/^search:|^filtered search/i.test(t)) return "search";
+        return "builder";
+      }
+
+      function deriveModuleKey(sess) {
+        if (sess && sess.moduleKey) {
+          const mk = String(sess.moduleKey);
+          if (mk.startsWith("mod:CM1:")) {
+            const isWrong = mk.endsWith(":wrong");
+            const rawCode = isWrong ? mk.slice(4, -6) : mk.slice(4);
+            return `mod:${hashModuleCode(rawCode)}${isWrong ? ":wrong" : ""}`;
+          }
+          return mk;
+        }
+        if (sess && sess.moduleCode) return `mod:${hashModuleCode(sess.moduleCode)}`;
+        const st = inferSourceType(sess);
+        if (st === "daily20") return "preset:daily20";
+        if (st === "quick20") return "preset:quick20";
+        return `title:${String((sess && sess.title) || "Custom Test").trim().toLowerCase()}`;
+      }
+
+      function evalOutcomeFor(sess, q) {
+        if (!sess || !q) return "Unanswered";
+        const r = (sess.responses || {})[q.id];
+        if (!r || r.selected === null || r.selected === undefined) return "Unanswered";
+        if (r.marked && sess.mfrZero) return "Unanswered";
+        return r.selected === q.answerIndex ? "Correct" : "Incorrect";
+      }
+
+      function evalSessionOutcome(q, sess) {
+        return evalOutcomeFor(sess || reviewSession || activeSession, q);
+      }
+
+      function computeSessionStats(sess) {
+        let cor = 0, inc = 0, una = 0, tSum = 0;
+        const subjSet = new Set();
+        const qs = (sess && Array.isArray(sess.questions)) ? sess.questions : [];
+        qs.forEach((q) => {
+          subjSet.add(q.subject);
+          const r = (sess.responses || {})[q.id];
+          const out = evalOutcomeFor(sess, q);
+          if (out === "Correct") cor++;
+          else if (out === "Incorrect") inc++;
+          else una++;
+          tSum += Number((r && r.timeSpent) || 0);
+        });
+        const pos = Number(sess.posMarks ?? 1);
+        const neg = Number(sess.negMarks ?? -0.3333);
+        const score = cor * pos + inc * neg;
+        const maxScore = qs.length * pos;
+        const att = cor + inc;
+        const accuracy = att > 0 ? Math.round((cor / att) * 100) : 0;
+        const totalTimeSec = tSum || Number(sess.elapsedSec || 0);
+        const avgSec = qs.length > 0 ? Math.round(totalTimeSec / qs.length) : 0;
+        return {
+          correct: cor,
+          incorrect: inc,
+          unanswered: una,
+          score: Number(score.toFixed(2)),
+          maxScore: Number(maxScore.toFixed(2)),
+          accuracy,
+          totalTimeSec,
+          avgSec,
+          subjects: Array.from(subjSet).sort()
+        };
+      }
+
+      function inferTimestampFromSessionId(id) {
+        const m = String(id || "").match(/(\d{12,})/);
+        return m ? Number(m[1]) : 0;
+      }
+
+      async function loadCompletedSessions() {
+        const raw = await idbGetAll("sessions");
+        const list = raw
+          .filter((s) => s && s.id && s.status === "completed" && Array.isArray(s.questions) && !deletedSessionsMap[s.id])
+          .map((s) => {
+            const completedAt = Number(s.completedAt || inferTimestampFromSessionId(s.id) || Date.now());
+            const updatedAt = Number(s.updatedAt || completedAt);
+            const sourceType = inferSourceType(s);
+            const moduleKey = deriveModuleKey({ ...s, sourceType });
+            const normalized = {
+              ...s,
+              sourceType,
+              moduleKey,
+              completedAt,
+              updatedAt
+            };
+            normalized.stats = computeSessionStats(normalized);
+            normalized.subjects = normalized.stats.subjects;
+            return normalized;
+          });
+
+        const asc = list.slice().sort((a, b) => a.completedAt - b.completedAt);
+        const counter = new Map();
+        asc.forEach((s) => {
+          const next = (counter.get(s.moduleKey) || 0) + 1;
+          if (!s.attemptNumber || s.attemptNumber < next) s.attemptNumber = next;
+          counter.set(s.moduleKey, Math.max(next, s.attemptNumber));
+        });
+
+        completedSessions = list.sort((a, b) => b.completedAt - a.completedAt);
+      }
+
+      function getNextAttemptNumber(moduleKey) {
+        const prev = completedSessions.filter((s) => deriveModuleKey(s) === moduleKey);
+        return prev.reduce((mx, s) => Math.max(mx, Number(s.attemptNumber || 0)), prev.length) + 1;
+      }
+
+      function mergeSessionsByKey(localArr, remoteArr, deletedMap) {
+        const map = new Map();
+        const del = deletedMap || {};
+        const ingest = (arr) => {
+          (arr || []).forEach((s) => {
+            if (!s || !s.id || !Array.isArray(s.questions)) return;
+            if (del[s.id]) return;
+            const prev = map.get(s.id);
+            const ts = Number(s.updatedAt || s.completedAt || inferTimestampFromSessionId(s.id) || 0);
+            const prevTs = prev ? Number(prev.updatedAt || prev.completedAt || inferTimestampFromSessionId(prev.id) || 0) : -1;
+            if (!prev || ts >= prevTs) map.set(s.id, { ...s, status: "completed" });
+          });
+        };
+        ingest(localArr);
+        ingest(remoteArr);
+        return Array.from(map.values());
+      }
+
+      function mergeSavedModulesByCode(localArr, remoteArr) {
+        const map = new Map();
+        const ingest = (arr) => {
+          (arr || []).forEach((m) => {
+            if (!m || !m.code || !m.spec) return;
+            const prev = map.get(m.code);
+            const ts = Number(m.createdAt || 0);
+            const prevTs = prev ? Number(prev.createdAt || 0) : -1;
+            if (!prev || ts >= prevTs) map.set(m.code, m);
+          });
+        };
+        ingest(localArr);
+        ingest(remoteArr);
+        return Array.from(map.values())
+          .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0))
+          .slice(0, 100);
+      }
+
+      function loadDeletedSessions() {
+        try {
+          const raw = localStorage.getItem(LS_DELETED_SESSIONS);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              deletedSessionsMap = mergeDeletedSessions({}, parsed);
+              return;
+            }
+          }
+        } catch (_) {}
+        deletedSessionsMap = {};
+      }
+
+      function persistDeletedSessions() {
+        try {
+          localStorage.setItem(LS_DELETED_SESSIONS, JSON.stringify(deletedSessionsMap));
+        } catch (_) {}
+      }
+
+      function mergeDeletedSessions(aMap, bMap) {
+        const out = {};
+        const ingest = (src) => {
+          if (!src || typeof src !== "object") return;
+          if (Array.isArray(src)) {
+            src.forEach((id) => { if (id && !out[id]) out[id] = 1; });
+            return;
+          }
+          Object.keys(src).forEach((id) => {
+            const ts = Number(src[id] || 0);
+            if (!out[id] || ts > out[id]) out[id] = ts || 1;
+          });
+        };
+        ingest(aMap);
+        ingest(bMap);
+        const trimmed = {};
+        Object.keys(out)
+          .sort((a, b) => Number(out[b] || 0) - Number(out[a] || 0))
+          .slice(0, 500)
+          .forEach((k) => { trimmed[k] = out[k]; });
+        return trimmed;
+      }
+
+      function getSourceTypeLabel(type) {
+        return SOURCE_TYPE_LABELS[type] || "Custom Builder";
+      }
+
+      function getAccuracyPillClass(acc) {
+        if (acc >= 70) return "pill-correct";
+        if (acc >= 45) return "pill-unanswered";
+        return "pill-incorrect";
+      }
+
+      function getMarkingCodeForSession(s) {
+        if (s.posMarks === 4) return "neetpg";
+        if (s.negMarks === 0) return "noneg";
+        return "inicet";
+      }
+
+      function launchSessionReattempt(s, wrongOnly) {
+        if (!s || !Array.isArray(s.questions)) return;
+        const qs = wrongOnly
+          ? s.questions.filter((q) => evalOutcomeFor(s, q) === "Incorrect")
+          : s.questions.slice();
+        if (!qs.length) {
+          toast("No incorrect questions to retry in this attempt.");
+          return;
+        }
+        const baseKey = deriveModuleKey(s).replace(/:wrong$/, "");
+        startCustomTest(qs, wrongOnly ? `Re-attempt Wrong: ${s.title}` : s.title, {
+          mode: s.mode,
+          marking: getMarkingCodeForSession(s),
+          mfrZero: Boolean(s.mfrZero),
+          moduleKey: wrongOnly ? `${baseKey}:wrong` : baseKey,
+          sourceType: inferSourceType(s),
+          moduleCode: wrongOnly ? "" : (s.moduleCode || "")
+        });
+      }
+
+      function confirmDeleteAttempt(s) {
+        openConfirm(
+          "Delete Attempt?",
+          `Remove "${s.title}" (Attempt #${s.attemptNumber || 1}) from your test history? Question-level weak-spot stats will stay intact.`,
+          async () => {
+            deletedSessionsMap[s.id] = Date.now();
+            deletedSessionsMap = mergeDeletedSessions({}, deletedSessionsMap);
+            persistDeletedSessions();
+            await idbDelete("sessions", s.id);
+            if (reviewSession && reviewSession.id === s.id) reviewSession = null;
+            await loadCompletedSessions();
+            await updateStorageStats();
+            renderHistoryScreen();
+            if (currentScreen === "modules") renderSavedModules();
+            toast("Attempt deleted.");
+            const cfg = loadSyncConfig();
+            if (cfg.url && cfg.pin && cfg.auto !== false && navigator.onLine) {
+              syncWithGoogleDrive(true);
+            }
+          }
+        );
+      }
+
+      function getModuleAttemptStats(code, fallbackTitle) {
+        const cleanCode = String(code || "").trim().replace(/\s+/g, "");
+        const hashKey = cleanCode ? `mod:${hashModuleCode(cleanCode)}` : "";
+        const rawCodeKey = cleanCode ? `mod:${cleanCode}` : "";
+        const titleKey = fallbackTitle ? `title:${String(fallbackTitle).trim().toLowerCase()}` : "";
+        const matches = completedSessions.filter((s) => {
+          const mk = deriveModuleKey(s);
+          if (mk.endsWith(":wrong")) return false;
+          if (cleanCode && (mk === hashKey || mk === rawCodeKey || s.moduleCode === cleanCode)) return true;
+          return Boolean(titleKey && !s.moduleCode && !mk.startsWith("mod:") && mk === titleKey);
+        });
+        if (!matches.length) return { count: 0, bestAcc: 0, latestAcc: 0, avgAcc: 0, matches: [] };
+        const accs = matches.map((s) => (s.stats || computeSessionStats(s)).accuracy);
+        return {
+          count: matches.length,
+          bestAcc: Math.max(...accs),
+          latestAcc: accs[0],
+          avgAcc: Math.round(accs.reduce((a, b) => a + b, 0) / accs.length),
+          matches
+        };
+      }
+
+      function jumpToModuleHistory(searchQuery) {
+        historyViewMode = "grouped";
+        const sw = $("historyViewSwitch");
+        if (sw) {
+          sw.querySelectorAll("button[data-hview]").forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.hview === "grouped");
+          });
+        }
+        if ($("histSearchInput")) $("histSearchInput").value = searchQuery || "";
+        if ($("histTypeFilter")) $("histTypeFilter").value = "all";
+        showScreen("history");
+      }
+
+      function buildTrendPillHtml(itemsAsc) {
+        if (itemsAsc.length < 2) {
+          return `<span class="pill trend-flat tabular">First Attempt</span>`;
+        }
+        const firstAcc = (itemsAsc[0].stats || computeSessionStats(itemsAsc[0])).accuracy;
+        const prevAcc = (itemsAsc[itemsAsc.length - 2].stats || computeSessionStats(itemsAsc[itemsAsc.length - 2])).accuracy;
+        const lastAcc = (itemsAsc[itemsAsc.length - 1].stats || computeSessionStats(itemsAsc[itemsAsc.length - 1])).accuracy;
+        const delta = lastAcc - prevAcc;
+        const titleAttr = `vs previous attempt (${prevAcc}% → ${lastAcc}% · Overall: ${firstAcc}% → ${lastAcc}%)`;
+        if (delta > 0) return `<span class="pill trend-up tabular" title="${esc(titleAttr)}">&#8593; +${delta}%</span>`;
+        if (delta < 0) return `<span class="pill trend-down tabular" title="${esc(titleAttr)}">&#8595; ${delta}%</span>`;
+        return `<span class="pill trend-flat tabular" title="${esc(titleAttr)}">&#8594; 0%</span>`;
+      }
+
+      function renderHistoryScreen() {
+        renderResumeBanners();
+
+        // Global KPI strip
+        const allAccList = completedSessions.map((s) => (s.stats || computeSessionStats(s)).accuracy);
+        const avgAcc = allAccList.length
+          ? Math.round(allAccList.reduce((a, b) => a + b, 0) / allAccList.length)
+          : 0;
+        const bestAcc = allAccList.length ? Math.max(...allAccList) : 0;
+        const uniqMods = new Set(completedSessions.map((s) => deriveModuleKey(s))).size;
+        if ($("histStatAttempts")) $("histStatAttempts").textContent = completedSessions.length;
+        if ($("histStatAvgAcc")) $("histStatAvgAcc").textContent = `${avgAcc}%`;
+        if ($("histStatBestAcc")) $("histStatBestAcc").textContent = `${bestAcc}%`;
+        if ($("histStatModules")) $("histStatModules").textContent = uniqMods;
+
+        const qText = ($("histSearchInput") ? $("histSearchInput").value : "").trim().toLowerCase();
+        const typeFilter = $("histTypeFilter") ? $("histTypeFilter").value : "all";
+        const sortBy = $("histSortSelect") ? $("histSortSelect").value : "newest";
+
+        const filtered = completedSessions.filter((s) => {
+          const st = s.stats || computeSessionStats(s);
+          const sType = inferSourceType(s);
+          if (typeFilter !== "all" && sType !== typeFilter) return false;
+          if (!qText) return true;
+          const modHash = s.moduleCode ? hashModuleCode(s.moduleCode) : "";
+          const haystack = [
+            s.title || "",
+            s.moduleCode || "",
+            modHash,
+            getSourceTypeLabel(sType),
+            (s.subjects || st.subjects || []).join(" ")
+          ].join(" ").toLowerCase();
+          return haystack.includes(qText);
+        });
+
+        if ($("histSummaryPill")) {
+          $("histSummaryPill").textContent = filtered.length === completedSessions.length
+            ? `${filtered.length} attempt${filtered.length === 1 ? "" : "s"}`
+            : `${filtered.length} of ${completedSessions.length} shown`;
+        }
+
+        const wrap = $("historyList");
+        if (!wrap) return;
+        wrap.innerHTML = "";
+
+        if (!completedSessions.length) {
+          wrap.innerHTML = `<div class="card" style="padding:26px; text-align:center; color:var(--text-subtle);">No completed attempts yet. Complete a test to inspect scores, track trends, re-attempt, or review later.</div>`;
+          return;
+        }
+        if (!filtered.length) {
+          const empty = document.createElement("div");
+          empty.className = "card";
+          empty.style.cssText = "padding:24px; text-align:center; color:var(--text-subtle);";
+          empty.innerHTML = `
+            <div style="margin-bottom:10px;">No attempts match your current search or filter.</div>
+            <button type="button" class="btn btn-secondary btn-sm" id="histResetFiltersBtn">Reset Filters</button>`;
+          empty.querySelector("#histResetFiltersBtn").addEventListener("click", () => {
+            if ($("histSearchInput")) $("histSearchInput").value = "";
+            if ($("histTypeFilter")) $("histTypeFilter").value = "all";
+            if ($("histSortSelect")) $("histSortSelect").value = "newest";
+            renderHistoryScreen();
+          });
+          wrap.appendChild(empty);
+          return;
+        }
+
+        if (historyViewMode === "grouped") {
+          const groupsMap = new Map();
+          filtered.forEach((s) => {
+            const key = deriveModuleKey(s);
+            if (!groupsMap.has(key)) {
+              groupsMap.set(key, { key, title: s.title, sourceType: inferSourceType(s), items: [] });
+            }
+            groupsMap.get(key).items.push(s);
+          });
+
+          const groups = Array.from(groupsMap.values()).map((g) => {
+            const asc = g.items.slice().sort((a, b) => a.completedAt - b.completedAt);
+            const latest = asc[asc.length - 1];
+            const accs = asc.map((x) => (x.stats || computeSessionStats(x)).accuracy);
+            return {
+              ...g,
+              title: latest.title || g.title,
+              itemsAsc: asc,
+              itemsDesc: asc.slice().reverse(),
+              latestAt: latest.completedAt,
+              latest,
+              bestAcc: Math.max(...accs),
+              avgAcc: Math.round(accs.reduce((a, b) => a + b, 0) / accs.length)
+            };
+          });
+
+          groups.sort((a, b) => {
+            if (sortBy === "oldest") return a.latestAt - b.latestAt;
+            if (sortBy === "highest") return b.bestAcc - a.bestAcc || b.latestAt - a.latestAt;
+            if (sortBy === "lowest") return a.bestAcc - b.bestAcc || b.latestAt - a.latestAt;
+            return b.latestAt - a.latestAt;
+          });
+
+          groups.forEach((g) => {
+            const latestSt = g.latest.stats || computeSessionStats(g.latest);
+            const isWrongGroup = g.key.endsWith(":wrong");
+            const card = document.createElement("article");
+            card.className = "mod-group-card";
+            card.innerHTML = `
+              <div class="mod-group-head">
+                <div>
+                  <h3 class="attempt-title">
+                    <span>${esc(g.title)}</span>
+                    <span class="pill pill-subject">${esc(getSourceTypeLabel(g.sourceType))}</span>
+                    ${isWrongGroup ? `<span class="pill pill-unanswered">Wrong Retry</span>` : ""}
+                    ${buildTrendPillHtml(g.itemsAsc)}
+                  </h3>
+                  <div class="attempt-date">${g.itemsAsc.length} attempt${g.itemsAsc.length === 1 ? "" : "s"} &middot; Best ${g.bestAcc}% &middot; Avg ${g.avgAcc}% &middot; Latest ${new Date(g.latestAt).toLocaleString()}</div>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary btn-sm" data-gact="reattempt">Re-attempt Full</button>
+                  <button type="button" class="btn btn-amber btn-sm" data-gact="retry-wrong" ${latestSt.incorrect ? "" : "disabled"}>Retry Wrong (${latestSt.incorrect})</button>
+                </div>
+              </div>
+              <div class="mod-group-rows"></div>`;
+
+            card.querySelector('[data-gact="reattempt"]').addEventListener("click", () => launchSessionReattempt(g.latest, false));
+            card.querySelector('[data-gact="retry-wrong"]').addEventListener("click", () => launchSessionReattempt(g.latest, true));
+
+            const rowsWrap = card.querySelector(".mod-group-rows");
+            g.itemsDesc.forEach((s) => {
+              const st = s.stats || computeSessionStats(s);
+              const row = document.createElement("div");
+              row.className = "mod-group-row";
+              row.innerHTML = `
+                <div>
+                  <strong>Attempt #${s.attemptNumber || 1}</strong>
+                  <span style="color:var(--text-subtle); margin-left:6px;">${new Date(s.completedAt).toLocaleString()}</span>
+                  <div class="attempt-metrics" style="margin-top:4px;">
+                    <span class="pill pill-subject tabular">${st.score.toFixed(2)} / ${st.maxScore}</span>
+                    <span class="pill ${getAccuracyPillClass(st.accuracy)} tabular">${st.accuracy}%</span>
+                    <span class="pill pill-correct tabular">&#10003; ${st.correct}</span>
+                    <span class="pill pill-incorrect tabular">&#10007; ${st.incorrect}</span>
+                    <span class="pill pill-unanswered tabular">&#8211; ${st.unanswered}</span>
+                    <span class="pill pill-topic tabular">${fmtMMSS(st.totalTimeSec)} (${st.avgSec}s/Q)</span>
+                  </div>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary btn-sm" data-act="review">Review</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-act="reattempt">Re-attempt</button>
+                  <button type="button" class="btn btn-amber btn-sm" data-act="retry-wrong" ${st.incorrect ? "" : "disabled"}>Wrong (${st.incorrect})</button>
+                  <button type="button" class="btn btn-danger-outline btn-sm" data-act="delete">Delete</button>
+                </div>`;
+              row.querySelector('[data-act="review"]').addEventListener("click", () => {
+                reviewSession = s;
+                showScreen("review");
+              });
+              row.querySelector('[data-act="reattempt"]').addEventListener("click", () => launchSessionReattempt(s, false));
+              row.querySelector('[data-act="retry-wrong"]').addEventListener("click", () => launchSessionReattempt(s, true));
+              row.querySelector('[data-act="delete"]').addEventListener("click", () => confirmDeleteAttempt(s));
+              rowsWrap.appendChild(row);
+            });
+
+            wrap.appendChild(card);
+          });
+          return;
+        }
+
+        // Timeline View
+        const sorted = filtered.slice().sort((a, b) => {
+          const sa = a.stats || computeSessionStats(a);
+          const sb = b.stats || computeSessionStats(b);
+          if (sortBy === "oldest") return a.completedAt - b.completedAt;
+          if (sortBy === "highest") return sb.accuracy - sa.accuracy || sb.score - sa.score || b.completedAt - a.completedAt;
+          if (sortBy === "lowest") return sa.accuracy - sb.accuracy || sa.score - sb.score || b.completedAt - a.completedAt;
+          return b.completedAt - a.completedAt;
+        });
+
+        sorted.forEach((s) => {
+          const st = s.stats || computeSessionStats(s);
+          const sType = inferSourceType(s);
+          const allSubjs = s.subjects || st.subjects || [];
+          const subjLabel = allSubjs.length > 4 ? `${allSubjs.slice(0, 4).join(", ")} +${allSubjs.length - 4}` : allSubjs.join(", ");
+          const isWrongRetry = deriveModuleKey(s).endsWith(":wrong");
+          const card = document.createElement("article");
+          card.className = "attempt-card";
+          card.innerHTML = `
+            <div class="attempt-head">
+              <div>
+                <h3 class="attempt-title">
+                  <span>${esc(s.title)}</span>
+                  <span class="pill pill-conf">Attempt #${s.attemptNumber || 1}</span>
+                  <span class="pill pill-topic">${esc(getSourceTypeLabel(sType))}</span>
+                  ${isWrongRetry ? `<span class="pill pill-unanswered">Wrong Retry</span>` : ""}
+                </h3>
+                <div class="attempt-date">
+                  ${new Date(s.completedAt).toLocaleString()}
+                  ${s.markLabel ? ` &middot; ${esc(s.markLabel)}` : ""}
+                  ${subjLabel ? ` &middot; ${esc(subjLabel)}` : ""}
+                </div>
+              </div>
+              <div class="attempt-metrics">
+                <span class="pill pill-subject tabular">${st.score.toFixed(2)} / ${st.maxScore}</span>
+                <span class="pill ${getAccuracyPillClass(st.accuracy)} tabular">${st.accuracy}% Acc</span>
+                <span class="pill pill-correct tabular">&#10003; ${st.correct}</span>
+                <span class="pill pill-incorrect tabular">&#10007; ${st.incorrect}</span>
+                <span class="pill pill-unanswered tabular">&#8211; ${st.unanswered}</span>
+                <span class="pill pill-topic tabular">${fmtMMSS(st.totalTimeSec)} &middot; ${st.avgSec}s/Q</span>
+              </div>
+            </div>
+            <div class="attempt-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-act="review">Review Attempt</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-act="reattempt">Re-attempt Full</button>
+              <button type="button" class="btn btn-amber btn-sm" data-act="retry-wrong" ${st.incorrect ? "" : "disabled"}>Retry Wrong (${st.incorrect})</button>
+              <button type="button" class="btn btn-danger-outline btn-sm" data-act="delete" style="margin-left:auto;">Delete</button>
+            </div>`;
+          card.querySelector('[data-act="review"]').addEventListener("click", () => {
+            reviewSession = s;
+            showScreen("review");
+          });
+          card.querySelector('[data-act="reattempt"]').addEventListener("click", () => launchSessionReattempt(s, false));
+          card.querySelector('[data-act="retry-wrong"]').addEventListener("click", () => launchSessionReattempt(s, true));
+          card.querySelector('[data-act="delete"]').addEventListener("click", () => confirmDeleteAttempt(s));
+          wrap.appendChild(card);
         });
       }
 
@@ -3991,6 +4989,7 @@ function doPost(e) {
         historyMap = new Map(histArr.map((h) => [h.id, normalizeHistoryRecord(h)]));
         const imgKeys = await idbGetAllKeys("images");
         imagePathSet = new Set(imgKeys);
+        await loadCompletedSessions();
 
         selectedSubjects = new Set(allQuestions.map((q) => q.subject));
         selectedTopics = new Set(allQuestions.map((q) => q.topic));
@@ -4028,7 +5027,7 @@ function doPost(e) {
         const volCnt = allQuestions.filter((q) => isQuestionVolatile(q, historyMap.get(q.id))).length;
         $("storageDetailsText").innerHTML =
           `<strong>Storage Used:</strong> ${storageText} &middot; <strong>Persistent:</strong> ${persisted ? "Yes" : "Browser Default"}<br>` +
-          `<strong>Stored:</strong> ${allQuestions.length} Questions &middot; ${imagePathSet.size} Image Keys &middot; ${historyMap.size} History Records &middot; 🚩 ${redFlagCnt} Red Flagged &middot; ⚡ ${volCnt} High Volatile`;
+          `<strong>Stored:</strong> ${allQuestions.length} Questions &middot; ${imagePathSet.size} Image Keys &middot; ${historyMap.size} History Records &middot; ${completedSessions.length} Completed Tests &middot; 🚩 ${redFlagCnt} Red Flagged &middot; ⚡ ${volCnt} High Volatile`;
 
         // Update Command Deck circular accuracy ring & app badges
         let totalCor = 0, totalWr = 0;
@@ -4053,6 +5052,16 @@ function doPost(e) {
           if (!b) return;
           b.textContent = activeWeak > 99 ? "99+" : String(activeWeak);
           b.classList.toggle("zero", activeWeak === 0);
+        });
+
+        const testCnt = completedSessions.length;
+        if ($("stTestsDone")) $("stTestsDone").textContent = testCnt;
+        if ($("qaHistorySub")) $("qaHistorySub").textContent = testCnt ? `${testCnt} completed test${testCnt === 1 ? "" : "s"}` : "0 completed tests";
+        ["topHistoryBadge", "bottomHistoryBadge"].forEach((id) => {
+          const b = $(id);
+          if (!b) return;
+          b.textContent = testCnt > 99 ? "99+" : String(testCnt);
+          b.classList.toggle("zero", testCnt === 0);
         });
 
         const drawerPill = $("libDrawerStatusPill");
@@ -4191,7 +5200,7 @@ function doPost(e) {
       function showScreen(name) {
         currentScreen = name;
         clearObjectUrls();
-        ["builder", "modules", "search", "exam", "review", "mistakes"].forEach((s) => {
+        ["builder", "modules", "search", "history", "exam", "review", "mistakes"].forEach((s) => {
           const el = $(`screen${s.charAt(0).toUpperCase() + s.slice(1)}`);
           if (el) el.classList.toggle("hidden", s !== name);
         });
@@ -4202,7 +5211,7 @@ function doPost(e) {
         });
 
         const hasActiveExam = Boolean(activeSession && activeSession.status === "active");
-        const hasReview = Boolean(activeSession && activeSession.status === "completed");
+        const hasReview = Boolean(reviewSession);
         $("navExamBtn").disabled = !hasActiveExam;
         $("navExamBtn").classList.toggle("hidden", !hasActiveExam);
         $("navReviewBtn").disabled = !hasReview;
@@ -4214,12 +5223,14 @@ function doPost(e) {
           populateSearchSubjects();
           runQuestionSearch(false);
         }
+        if (name === "history") renderHistoryScreen();
         if (name === "exam" && activeSession) renderExamQuestion();
-        if (name === "review" && activeSession) renderReviewScreen();
+        if (name === "review" && reviewSession) renderReviewScreen();
         if (name === "mistakes") {
           populateSyncInputs();
           renderMistakeBank();
         }
+        renderResumeBanners();
         window.scrollTo({ top: 0, behavior: "instant" });
       }
 
@@ -4248,7 +5259,7 @@ function doPost(e) {
           toast("No active weak spots yet — complete a test first!");
           return;
         }
-        startCustomTest(qs, `Daily ${qs.length} Frequently Wrong`);
+        startCustomTest(qs, `Daily ${qs.length} Frequently Wrong`, { moduleKey: "preset:daily20", sourceType: "daily20" });
       }
 
       function getMarkingValuesFor(code) {
@@ -4260,6 +5271,14 @@ function doPost(e) {
 
       function startCustomTest(overrideQuestions, customTitle, opts) {
         const cfg = opts || {};
+        if (activeSession && activeSession.status === "active" && !cfg.bypassActiveGuard) {
+          openConfirm(
+            "Replace Unfinished Test?",
+            `"${activeSession.title}" is currently paused/active. Starting a new test will discard its saved progress.`,
+            () => startCustomTest(overrideQuestions, customTitle, { ...cfg, bypassActiveGuard: true })
+          );
+          return;
+        }
         let pool = overrideQuestions ? overrideQuestions.slice() : getMatchingQuestions();
         if (!pool.length) return;
         if (!overrideQuestions) {
@@ -4291,6 +5310,9 @@ function doPost(e) {
         activeSession = {
           id: `sess_${Date.now()}`,
           title: customTitle || `Custom Test (${qs.length} Qs)`,
+          moduleKey: cfg.moduleKey || "",
+          sourceType: cfg.sourceType || "builder",
+          moduleCode: cfg.moduleCode || "",
           mode: cfg.mode || $("cfgMode").value,
           posMarks: mark.pos,
           negMarks: mark.neg,
@@ -4301,16 +5323,153 @@ function doPost(e) {
           elapsedSec: 0,
           paused: false,
           currentIdx: 0,
+          startedAt: Date.now(),
+          savedAt: Date.now(),
           questions: qs,
           responses
         };
 
+        lastTimerSyncSec = 0;
+        saveActiveSessionNow(false);
         startExamTimer();
         showScreen("exam");
       }
 
       function stopExamTimer() {
         if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+      }
+
+      function ensureResponseShape(r) {
+        return {
+          selected: r && (r.selected === 0 || Number(r.selected) > 0) ? Number(r.selected) : null,
+          visited: Boolean(r && r.visited),
+          marked: Boolean(r && r.marked),
+          eliminated: Array.isArray(r && r.eliminated) ? r.eliminated.slice() : [],
+          confidence: (r && r.confidence) || null,
+          timeSpent: Number((r && r.timeSpent) || 0),
+          checked: Boolean(r && r.checked)
+        };
+      }
+
+      function buildCompactActiveSnapshot(sess) {
+        if (!sess || sess.status !== "active") return null;
+        return {
+          v: 1,
+          id: sess.id,
+          title: sess.title,
+          moduleKey: sess.moduleKey || "",
+          sourceType: sess.sourceType || "builder",
+          moduleCode: sess.moduleCode || "",
+          mode: sess.mode,
+          posMarks: sess.posMarks,
+          negMarks: sess.negMarks,
+          markLabel: sess.markLabel,
+          mfrZero: Boolean(sess.mfrZero),
+          remainingSec: sess.remainingSec,
+          elapsedSec: sess.elapsedSec,
+          currentIdx: sess.currentIdx,
+          startedAt: sess.startedAt || Date.now(),
+          savedAt: Date.now(),
+          qIds: sess.questions.map((q) => q.id),
+          responses: sess.responses
+        };
+      }
+
+      function renderResumeBanners() {
+        const active = Boolean(activeSession && activeSession.status === "active");
+        const ansCount = active
+          ? activeSession.questions.filter((q) => activeSession.responses[q.id]?.selected !== null).length
+          : 0;
+        const metaText = active
+          ? `${ansCount}/${activeSession.questions.length} answered · Q${activeSession.currentIdx + 1} · ${fmtMMSS(activeSession.remainingSec)} left`
+          : "";
+        document.querySelectorAll("[data-resume-banner]").forEach((el) => {
+          el.classList.toggle("hidden", !active);
+          if (active) {
+            el.querySelector("[data-rb-title]").textContent = `Unfinished Test Saved: ${activeSession.title}`;
+            el.querySelector("[data-rb-meta]").textContent = metaText;
+          }
+        });
+      }
+
+      function saveActiveSessionNow(skipIdb) {
+        if (!activeSession || activeSession.status !== "active") return;
+        activeSession.savedAt = Date.now();
+        try {
+          localStorage.setItem(LS_ACTIVE_SESSION, JSON.stringify(buildCompactActiveSnapshot(activeSession)));
+        } catch (_) {}
+        if (!skipIdb && db) {
+          idbPut("meta", { key: "activeSession", session: activeSession, savedAt: activeSession.savedAt }).catch(() => {});
+        }
+        renderResumeBanners();
+      }
+
+      async function clearSavedActiveSession() {
+        try { localStorage.removeItem(LS_ACTIVE_SESSION); } catch (_) {}
+        if (db) {
+          try { await idbDelete("meta", "activeSession"); } catch (_) {}
+        }
+        lastTimerSyncSec = 0;
+        renderResumeBanners();
+      }
+
+      async function restoreActiveSessionOnBoot() {
+        let lsSnap = null;
+        try {
+          const raw = localStorage.getItem(LS_ACTIVE_SESSION);
+          if (raw) lsSnap = JSON.parse(raw);
+        } catch (_) {}
+
+        let idbRec = null;
+        try { idbRec = await idbGet("meta", "activeSession"); } catch (_) {}
+
+        const idbSess = idbRec && idbRec.session && idbRec.session.status === "active" ? idbRec.session : null;
+        const lsTs = Number((lsSnap && lsSnap.savedAt) || 0);
+        const idbTs = Number((idbRec && idbRec.savedAt) || (idbSess && idbSess.savedAt) || 0);
+
+        let restored = null;
+        if (lsSnap && lsTs >= idbTs && Array.isArray(lsSnap.qIds) && lsSnap.qIds.length) {
+          const byId = new Map(allQuestions.map((q) => [String(q.id), q]));
+          if (idbSess && Array.isArray(idbSess.questions)) {
+            idbSess.questions.forEach((q) => { if (!byId.has(String(q.id))) byId.set(String(q.id), q); });
+          }
+          const qs = lsSnap.qIds.map((id) => byId.get(String(id))).filter(Boolean);
+          if (qs.length) {
+            const resp = {};
+            qs.forEach((q) => { resp[q.id] = ensureResponseShape((lsSnap.responses || {})[q.id]); });
+            restored = {
+              ...lsSnap,
+              status: "active",
+              paused: true,
+              currentIdx: Math.min(Math.max(0, Number(lsSnap.currentIdx) || 0), qs.length - 1),
+              questions: qs,
+              responses: resp
+            };
+          }
+        }
+        if (!restored && idbSess && Array.isArray(idbSess.questions) && idbSess.questions.length) {
+          const resp = {};
+          idbSess.questions.forEach((q) => { resp[q.id] = ensureResponseShape((idbSess.responses || {})[q.id]); });
+          restored = {
+            ...idbSess,
+            status: "active",
+            paused: true,
+            currentIdx: Math.min(Math.max(0, Number(idbSess.currentIdx) || 0), idbSess.questions.length - 1),
+            responses: resp
+          };
+        }
+
+        if (restored) {
+          activeSession = restored;
+          lastTimerSyncSec = activeSession.elapsedSec || 0;
+          startExamTimer();
+          renderResumeBanners();
+          showScreen("exam");
+          toast("Restored your unfinished test (paused so no time was lost).");
+          return true;
+        }
+        renderResumeBanners();
+        return false;
       }
 
       function startExamTimer() {
@@ -4326,6 +5485,10 @@ function doPost(e) {
           const q = activeSession.questions[activeSession.currentIdx];
           if (q && activeSession.responses[q.id]) activeSession.responses[q.id].timeSpent++;
           updateExamTimerUI();
+          if (Math.abs(activeSession.elapsedSec - lastTimerSyncSec) >= 2) {
+            lastTimerSyncSec = activeSession.elapsedSec;
+            saveActiveSessionNow(false);
+          }
         }, 1000);
       }
 
@@ -4410,7 +5573,7 @@ function doPost(e) {
           mainBtn.type = "button";
           mainBtn.className = "opt-main";
           mainBtn.innerHTML = `<span class="opt-letter">${LETTERS[idx]}</span><span class="opt-text">${esc(txt)}</span>`;
-          mainBtn.addEventListener("click", () => { r.selected = idx; renderExamQuestion(); });
+          mainBtn.addEventListener("click", () => { r.selected = idx; saveActiveSessionNow(false); renderExamQuestion(); });
 
           const elBtn = document.createElement("button");
           elBtn.type = "button";
@@ -4421,6 +5584,7 @@ function doPost(e) {
             e.stopPropagation();
             const pos = r.eliminated.indexOf(idx);
             if (pos === -1) r.eliminated.push(idx); else r.eliminated.splice(pos, 1);
+            saveActiveSessionNow(false);
             renderExamQuestion();
           });
 
@@ -4501,6 +5665,7 @@ function doPost(e) {
           btn.textContent = String(idx + 1);
           btn.addEventListener("click", () => {
             activeSession.currentIdx = idx;
+            saveActiveSessionNow(false);
             closePaletteDrawer();
             renderExamQuestion();
           });
@@ -4541,25 +5706,28 @@ function doPost(e) {
         $("submitModal").classList.remove("hidden");
       }
 
-      function evalSessionOutcome(q) {
-        const r = activeSession.responses[q.id];
-        if (!r || r.selected === null) return "Unanswered";
-        if (r.marked && activeSession.mfrZero) return "Unanswered";
-        return r.selected === q.answerIndex ? "Correct" : "Incorrect";
-      }
-
       async function finalizeExam(auto) {
+        if (!activeSession) return;
         $("submitModal").classList.add("hidden");
         closePaletteDrawer();
         stopExamTimer();
-        activeSession.status = "completed";
-        activeSession.paused = false;
 
+        const finished = activeSession;
         const now = Date.now();
+        finished.status = "completed";
+        finished.paused = false;
+        finished.completedAt = now;
+        finished.updatedAt = now;
+        finished.sourceType = inferSourceType(finished);
+        finished.moduleKey = deriveModuleKey(finished);
+        finished.attemptNumber = getNextAttemptNumber(finished.moduleKey);
+        finished.stats = computeSessionStats(finished);
+        finished.subjects = finished.stats.subjects;
+
         const histUpdates = [];
-        activeSession.questions.forEach((q) => {
-          const r = activeSession.responses[q.id];
-          const out = evalSessionOutcome(q);
+        finished.questions.forEach((q) => {
+          const r = finished.responses[q.id];
+          const out = evalOutcomeFor(finished, q);
           const prev = normalizeHistoryRecord(historyMap.get(q.id) || { id: q.id });
 
           if (out !== "Unanswered") {
@@ -4577,7 +5745,7 @@ function doPost(e) {
             prev.consecutiveCorrect = 0;
             prev.lastMissedAt = now;
           }
-          if (r.marked) {
+          if (r && r.marked) {
             prev.bookmarked = true;
             prev.updatedAt = now;
           }
@@ -4586,7 +5754,12 @@ function doPost(e) {
         });
 
         await idbPutBatch("history", histUpdates, 50);
-        await idbPut("sessions", activeSession);
+        await idbPut("sessions", finished);
+        await clearSavedActiveSession();
+
+        reviewSession = finished;
+        activeSession = null;
+        await loadCompletedSessions();
         await updateStorageStats();
 
         if (auto) toast("Time is up! Test auto-submitted.");
@@ -4686,9 +5859,9 @@ function doPost(e) {
         return bar;
       }
 
-      async function buildReviewCard(q, idxNum, sessionResp) {
+      async function buildReviewCard(q, idxNum, sessionResp, sessionCtx) {
         const h = getOrInitHistory(q.id);
-        const out = sessionResp ? evalSessionOutcome(q) : h.lastResult;
+        const out = sessionResp ? evalOutcomeFor(sessionCtx || reviewSession || activeSession, q) : h.lastResult;
         const pCls = out === "Correct" ? "pill-correct" : out === "Incorrect" ? "pill-incorrect" : "pill-unanswered";
         const freqBadge = h.wrongCount > 0
           ? `<span class="pill ${isGraduatedWeakSpot(h) ? "pill-correct" : "pill-freq"}">${isGraduatedWeakSpot(h) ? `Mastered (was ${h.wrongCount}× wrong)` : `Wrong ${h.wrongCount}× · Streak ${h.consecutiveCorrect || 0}/${WEAK_GRADUATION_STREAK}`}</span>`
@@ -4781,11 +5954,13 @@ function doPost(e) {
          12. TAB 3: POST-SUBMISSION REVIEW SCREEN
          ====================================================================== */
       async function renderReviewScreen() {
+        const sess = reviewSession;
+        if (!sess) return;
         let cor = 0, inc = 0, una = 0, tSum = 0;
         const subjMap = {};
-        activeSession.questions.forEach((q) => {
-          const r = activeSession.responses[q.id];
-          const out = evalSessionOutcome(q);
+        sess.questions.forEach((q) => {
+          const r = (sess.responses || {})[q.id] || { timeSpent: 0 };
+          const out = evalOutcomeFor(sess, q);
           if (out === "Correct") cor++; else if (out === "Incorrect") inc++; else una++;
           tSum += r.timeSpent || 0;
           if (!subjMap[q.subject]) subjMap[q.subject] = { c: 0, t: 0 };
@@ -4793,13 +5968,13 @@ function doPost(e) {
           if (out === "Correct") subjMap[q.subject].c++;
         });
 
-        const score = cor * activeSession.posMarks + inc * activeSession.negMarks;
-        const maxScore = activeSession.questions.length * activeSession.posMarks;
+        const score = cor * sess.posMarks + inc * sess.negMarks;
+        const maxScore = sess.questions.length * sess.posMarks;
         const att = cor + inc;
         const acc = att > 0 ? Math.round((cor / att) * 100) : 0;
-        const avgSec = activeSession.questions.length > 0 ? Math.round(tSum / activeSession.questions.length) : 0;
+        const avgSec = sess.questions.length > 0 ? Math.round(tSum / sess.questions.length) : 0;
 
-        $("reviewSubline").textContent = `${activeSession.title} · ${activeSession.markLabel}`;
+        $("reviewSubline").textContent = `${sess.title} · Attempt #${sess.attemptNumber || 1} · ${new Date(sess.completedAt || Date.now()).toLocaleString()} · ${sess.markLabel}`;
         $("rScore").textContent = score.toFixed(2);
         $("rMaxScore").textContent = `Score (/${maxScore})`;
         $("rAcc").textContent = `${acc}%`;
@@ -4825,13 +6000,15 @@ function doPost(e) {
       }
 
       async function renderReviewList() {
+        const sess = reviewSession;
+        if (!sess) return;
         clearObjectUrls();
         const stF = $("rfStatus").value;
         const tF = $("rfTag").value;
-        const items = activeSession.questions.filter((q) => {
-          const r = activeSession.responses[q.id];
+        const items = sess.questions.filter((q) => {
+          const r = (sess.responses || {})[q.id] || {};
           const h = getOrInitHistory(q.id);
-          const out = evalSessionOutcome(q);
+          const out = evalOutcomeFor(sess, q);
           if (stF === "Marked" && !r.marked) return false;
           else if (stF === "RedFlag" && !h.redFlag) return false;
           else if (stF === "HighVolatile" && !isQuestionVolatile(q, h)) return false;
@@ -4841,7 +6018,7 @@ function doPost(e) {
           return true;
         });
 
-        $("reviewCountLbl").textContent = `${items.length} of ${activeSession.questions.length} shown`;
+        $("reviewCountLbl").textContent = `${items.length} of ${sess.questions.length} shown`;
         const wrap = $("reviewList");
         wrap.innerHTML = "";
         if (!items.length) {
@@ -4849,8 +6026,8 @@ function doPost(e) {
           return;
         }
         for (const q of items) {
-          const idxNum = activeSession.questions.indexOf(q) + 1;
-          wrap.appendChild(await buildReviewCard(q, idxNum, activeSession.responses[q.id]));
+          const idxNum = sess.questions.indexOf(q) + 1;
+          wrap.appendChild(await buildReviewCard(q, idxNum, (sess.responses || {})[q.id], sess));
         }
       }
 
@@ -4935,7 +6112,7 @@ function doPost(e) {
       function openExportModal(scope) {
         exportScope = scope;
         $("exportModalTitle").textContent = scope === "session" ? "Export Current Test Mistakes for AI" : "Export Cumulative Mistake Bank for AI";
-        const sourceQs = scope === "session" ? activeSession.questions : getCumulativeMistakes();
+        const sourceQs = scope === "session" ? (reviewSession ? reviewSession.questions : []) : getCumulativeMistakes();
 
         const sSel = $("expSubjSel");
         sSel.innerHTML = `<option value="all">All Subjects</option>`;
@@ -4958,7 +6135,7 @@ function doPost(e) {
       }
 
       function getExportFilteredItems() {
-        const sourceQs = exportScope === "session" ? activeSession.questions : getCumulativeMistakes();
+        const sourceQs = exportScope === "session" ? (reviewSession ? reviewSession.questions : []) : getCumulativeMistakes();
         const outs = getCheckedVals("expOutcomeBox");
         const tags = getCheckedVals("expTagBox");
         const subj = $("expSubjSel").value;
@@ -4966,8 +6143,8 @@ function doPost(e) {
 
         return sourceQs.filter((q) => {
           const h = getOrInitHistory(q.id);
-          const r = exportScope === "session" ? activeSession.responses[q.id] : null;
-          const out = r ? evalSessionOutcome(q) : h.lastResult;
+          const r = exportScope === "session" && reviewSession ? (reviewSession.responses || {})[q.id] : null;
+          const out = r ? evalOutcomeFor(reviewSession, q) : h.lastResult;
           const isMarked = r ? r.marked : h.bookmarked;
 
           const outMatch = outs.includes(out)
@@ -4991,10 +6168,10 @@ function doPost(e) {
         if (exportFmt === "json") {
           return JSON.stringify(items.map((q) => {
             const h = getOrInitHistory(q.id);
-            const r = exportScope === "session" ? activeSession.responses[q.id] : null;
+            const r = exportScope === "session" && reviewSession ? (reviewSession.responses || {})[q.id] : null;
             return {
               subject: q.subject, topic: q.topic,
-              outcome: r ? evalSessionOutcome(q) : h.lastResult,
+              outcome: r ? evalOutcomeFor(reviewSession, q) : h.lastResult,
               wrongCount: h.wrongCount,
               redFlag: Boolean(h.redFlag),
               highVolatile: Boolean(h.highVolatile),
@@ -5015,13 +6192,13 @@ function doPost(e) {
           const rows = [head.map(escCsv).join(",")];
           items.forEach((q) => {
             const h = getOrInitHistory(q.id);
-            const r = exportScope === "session" ? activeSession.responses[q.id] : null;
+            const r = exportScope === "session" && reviewSession ? (reviewSession.responses || {})[q.id] : null;
             const flags = [];
             if (h.redFlag) flags.push("Red Flag");
             if (h.highVolatile) flags.push("High Volatile");
             if (isTopicVolatile(q.subject, q.topic)) flags.push("Volatile Topic");
             rows.push([
-              q.subject, q.topic, r ? evalSessionOutcome(q) : h.lastResult, h.wrongCount, flags.join("; "), h.mistakeTags.join("; "),
+              q.subject, q.topic, r ? evalOutcomeFor(reviewSession, q) : h.lastResult, h.wrongCount, flags.join("; "), h.mistakeTags.join("; "),
               q.question,
               r && r.selected !== null ? `${LETTERS[r.selected]}) ${q.options[r.selected]}` : "Unattempted",
               `${LETTERS[q.answerIndex]}) ${q.options[q.answerIndex]}`,
@@ -5037,8 +6214,8 @@ function doPost(e) {
         }
         items.forEach((q, i) => {
           const h = getOrInitHistory(q.id);
-          const r = exportScope === "session" ? activeSession.responses[q.id] : null;
-          const out = r ? evalSessionOutcome(q) : h.lastResult;
+          const r = exportScope === "session" && reviewSession ? (reviewSession.responses || {})[q.id] : null;
+          const out = r ? evalOutcomeFor(reviewSession, q) : h.lastResult;
           const freq = h.wrongCount > 0 ? ` | Wrong Count: ${h.wrongCount}x` : "";
           const flg = [];
           if (h.redFlag) flg.push("🚩 Red Flag");
@@ -5253,17 +6430,23 @@ function doPost(e) {
         toast(`Applied "${spec.t || "Module"}" to Test Builder`);
       }
 
-      function launchModuleSpec(spec) {
+      function launchModuleSpec(spec, rawCode) {
         const res = resolveModuleQuestions(spec);
         if (!res.questions.length) {
           toast("0 matching questions found in your local Q-Bank for this module.");
           return;
         }
+        const modCode = (typeof rawCode === "string" && rawCode.trim())
+          ? rawCode.trim().replace(/\s+/g, "")
+          : encodeModuleSpec(spec);
         startCustomTest(res.questions, spec.t || `Module (${res.questions.length} Qs)`, {
           durationMin: spec.d,
           mode: spec.m,
           marking: spec.k,
-          mfrZero: Boolean(spec.z)
+          mfrZero: Boolean(spec.z),
+          moduleKey: `mod:${hashModuleCode(modCode)}`,
+          moduleCode: modCode,
+          sourceType: "module"
         });
       }
 
@@ -5275,7 +6458,15 @@ function doPost(e) {
           const res = resolveModuleQuestions(spec);
           pendingDecodedModule = { spec, code: codeStr.trim().replace(/\s+/g, "") };
           const mark = getMarkingValuesFor(spec.k);
+          const modStats = getModuleAttemptStats(pendingDecodedModule.code, spec.t);
           const subjLabel = Array.isArray(spec.s) && spec.s.length ? spec.s.slice(0, 4).join(", ") + (spec.s.length > 4 ? ` +${spec.s.length - 4}` : "") : "All Subjects";
+          const previewAttemptRow = modStats.count > 0
+            ? `<div class="mod-attempt-row" style="margin-bottom:10px;">
+                 <span class="pill pill-conf tabular">${modStats.count} Attempt${modStats.count === 1 ? "" : "s"}</span>
+                 <span class="pill ${getAccuracyPillClass(modStats.bestAcc)} tabular">Best ${modStats.bestAcc}%</span>
+                 <button type="button" class="btn btn-secondary btn-sm" id="modPreviewHistBtn">History</button>
+               </div>`
+            : "";
           box.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
               <div>
@@ -5291,12 +6482,16 @@ function doPost(e) {
               ${res.exact ? `<span class="pill pill-conf">Exact Q-Set Locked</span>` : `<span class="pill pill-topic">Pool: ${esc(({ all: "All", unattempted: "Unattempted", freq_wrong: "Frequently Wrong", wrong: "Ever Wrong", image: "Image Qs", tagged: "Tagged", red_flag: "🚩 Red Flagged", high_volatile: "⚡ High Volatile" })[spec.p || "all"] || spec.p || "all")}</span>`}
               ${res.missing > 0 ? `<span class="pill pill-incorrect">${res.missing} IDs missing in local bank</span>` : ""}
             </div>
+            ${previewAttemptRow}
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="btn btn-primary btn-sm" id="modPreviewRunBtn" ${res.questions.length ? "" : "disabled"}>▶ Start Module Now</button>
               <button type="button" class="btn btn-secondary btn-sm" id="modPreviewApplyBtn">Load into Builder</button>
               <button type="button" class="btn btn-navy btn-sm" id="modPreviewSaveBtn">Save Module</button>
             </div>`;
-          $("modPreviewRunBtn").addEventListener("click", () => launchModuleSpec(spec));
+          $("modPreviewRunBtn").addEventListener("click", () => launchModuleSpec(spec, pendingDecodedModule ? pendingDecodedModule.code : ""));
+          if ($("modPreviewHistBtn")) {
+            $("modPreviewHistBtn").addEventListener("click", () => jumpToModuleHistory(spec.t || pendingDecodedModule.code));
+          }
           $("modPreviewApplyBtn").addEventListener("click", () => applyModuleSpecToBuilder(spec));
           $("modPreviewSaveBtn").addEventListener("click", () => {
             saveModuleEntry(spec, pendingDecodedModule.code);
@@ -5317,7 +6512,7 @@ function doPost(e) {
           spec,
           createdAt: Date.now()
         };
-        savedModules = [entry, ...savedModules.filter((m) => m.code !== code)].slice(0, 40);
+        savedModules = [entry, ...savedModules.filter((m) => m.code !== code)].slice(0, 100);
         persistSavedModules();
         toast(`Saved "${entry.title}" to My Modules`);
       }
@@ -5335,6 +6530,14 @@ function doPost(e) {
         savedModules.forEach((entry) => {
           const res = resolveModuleQuestions(entry.spec);
           const mark = getMarkingValuesFor(entry.spec.k);
+          const modStats = getModuleAttemptStats(entry.code, entry.title);
+          const attemptRowHtml = modStats.count > 0
+            ? `<div class="mod-attempt-row">
+                 <span class="pill pill-conf tabular">${modStats.count} Attempt${modStats.count === 1 ? "" : "s"}</span>
+                 <span class="pill ${getAccuracyPillClass(modStats.bestAcc)} tabular">Best ${modStats.bestAcc}%</span>
+                 <button type="button" class="btn btn-secondary btn-sm" data-act="mod-history" style="min-height:28px; padding:3px 10px; font-size:0.74rem;">History</button>
+               </div>`
+            : `<div class="mod-attempt-row"><span class="pill pill-topic">Not attempted yet</span></div>`;
           const card = document.createElement("article");
           card.className = "mod-card";
           card.innerHTML = `
@@ -5348,13 +6551,18 @@ function doPost(e) {
               <span class="pill pill-topic">${esc(mark.label)}</span>
               ${res.exact ? `<span class="pill pill-conf">Exact Qs</span>` : ""}
             </div>
+            ${attemptRowHtml}
             <div class="mod-card-actions">
               <button type="button" class="btn btn-primary btn-sm" data-act="run">▶ Launch</button>
               <button type="button" class="btn btn-secondary btn-sm" data-act="copy">Copy Code</button>
               <button type="button" class="btn btn-secondary btn-sm" data-act="load">Builder</button>
               <button type="button" class="btn btn-danger-outline btn-sm" data-act="del" style="margin-left:auto;">&times;</button>
             </div>`;
-          card.querySelector('[data-act="run"]').addEventListener("click", () => launchModuleSpec(entry.spec));
+          const histBtn = card.querySelector('[data-act="mod-history"]');
+          if (histBtn) {
+            histBtn.addEventListener("click", () => jumpToModuleHistory(entry.title || (entry.spec && entry.spec.t) || entry.code));
+          }
+          card.querySelector('[data-act="run"]').addEventListener("click", () => launchModuleSpec(entry.spec, entry.code));
           card.querySelector('[data-act="copy"]').addEventListener("click", () => copyText(entry.code));
           card.querySelector('[data-act="load"]').addEventListener("click", () => applyModuleSpecToBuilder(entry.spec));
           card.querySelector('[data-act="del"]').addEventListener("click", () => {
@@ -5651,9 +6859,11 @@ function doPost(e) {
 
         if (["1", "2", "3", "4"].includes(k)) {
           activeSession.responses[q.id].selected = Number(k) - 1;
+          saveActiveSessionNow(false);
           renderExamQuestion();
         } else if (["a", "b", "c", "d"].includes(k) && !e.ctrlKey && !e.metaKey) {
           activeSession.responses[q.id].selected = k.charCodeAt(0) - 97;
+          saveActiveSessionNow(false);
           renderExamQuestion();
         } else if (e.key === "ArrowRight") {
           e.preventDefault();
@@ -5685,7 +6895,7 @@ function doPost(e) {
           if (!allQuestions.length) { toast("Import a Q-Bank first!"); return; }
           const unatt = allQuestions.filter((q) => !historyMap.has(q.id) || historyMap.get(q.id).attempts === 0);
           const pool = unatt.length >= 20 ? shuffleArray(unatt) : shuffleArray(allQuestions);
-          startCustomTest(pool.slice(0, 20), "Quick 20 Sprint", { durationMin: 18 });
+          startCustomTest(pool.slice(0, 20), "Quick 20 Sprint", { durationMin: 18, moduleKey: "preset:quick20", sourceType: "quick20" });
         });
         $("qaModuleCodeBtn").addEventListener("click", () => {
           showScreen("modules");
@@ -5695,6 +6905,7 @@ function doPost(e) {
           showScreen("search");
           setTimeout(() => { if ($("qSearchInput")) $("qSearchInput").focus(); }, 50);
         });
+        $("qaHistoryBtn").addEventListener("click", () => showScreen("history"));
         $("libDrawerToggle").addEventListener("click", () => {
           libDrawerUserToggled = true;
           const isCollapsed = $("libDrawerBody").classList.contains("collapsed");
@@ -5736,7 +6947,7 @@ function doPost(e) {
           }
         });
         $("modRunGenBtn").addEventListener("click", () => {
-          if (lastGeneratedModule) launchModuleSpec(lastGeneratedModule.spec);
+          if (lastGeneratedModule) launchModuleSpec(lastGeneratedModule.spec, lastGeneratedModule.code);
         });
 
         // Instant Search Screen Events
@@ -5767,7 +6978,7 @@ function doPost(e) {
           if (!searchMatches.length) return;
           const kw = ($("qSearchInput").value || "").trim();
           const title = kw ? `Search: "${kw}" (${searchMatches.length} Qs)` : `Filtered Search (${searchMatches.length} Qs)`;
-          startCustomTest(searchMatches, title);
+          startCustomTest(searchMatches, title, { sourceType: "search" });
         });
         $("qSearchMakeCodeBtn").addEventListener("click", () => {
           if (!searchMatches.length) return;
@@ -5877,8 +7088,35 @@ function doPost(e) {
         $("startTestBtn").addEventListener("click", () => startCustomTest());
 
         // Exam controls
-        $("pauseExamBtn").addEventListener("click", () => { activeSession.paused = !activeSession.paused; updateExamTimerUI(); });
-        $("resumeBannerBtn").addEventListener("click", () => { activeSession.paused = false; updateExamTimerUI(); });
+        $("pauseExamBtn").addEventListener("click", () => { activeSession.paused = !activeSession.paused; saveActiveSessionNow(false); updateExamTimerUI(); });
+        $("resumeBannerBtn").addEventListener("click", () => { activeSession.paused = false; saveActiveSessionNow(false); updateExamTimerUI(); });
+        $("pauseHomeBtn").addEventListener("click", () => {
+          if (activeSession && activeSession.status === "active") {
+            activeSession.paused = true;
+            saveActiveSessionNow(false);
+          }
+          showScreen("builder");
+          toast("Test paused & saved safely. Resume anytime.");
+        });
+
+        // Resume / Discard banners across screens
+        document.querySelectorAll('[data-act="resume-active"]').forEach((b) => {
+          b.addEventListener("click", () => {
+            if (activeSession && activeSession.status === "active") showScreen("exam");
+          });
+        });
+        document.querySelectorAll('[data-act="discard-active"]').forEach((b) => {
+          b.addEventListener("click", () => {
+            if (!activeSession) return;
+            openConfirm("Discard Unfinished Test?", `Permanently discard "${activeSession.title}"?`, async () => {
+              stopExamTimer();
+              activeSession = null;
+              await clearSavedActiveSession();
+              showScreen(currentScreen === "exam" ? "builder" : currentScreen);
+              toast("Unfinished test discarded.");
+            });
+          });
+        });
         $("openDrawerBtn").addEventListener("click", openPaletteDrawer);
         $("closeDrawerBtn").addEventListener("click", closePaletteDrawer);
         $("drawerBackdrop").addEventListener("click", closePaletteDrawer);
@@ -5890,6 +7128,7 @@ function doPost(e) {
         $("examQMarkedPill").addEventListener("click", () => {
           const q = activeSession.questions[activeSession.currentIdx];
           activeSession.responses[q.id].marked = false;
+          saveActiveSessionNow(false);
           renderExamQuestion();
           toast("Removed Marked for Review (answer kept).");
         });
@@ -5898,11 +7137,13 @@ function doPost(e) {
           const r = activeSession.responses[q.id];
           if (r.marked) {
             r.marked = false;
+            saveActiveSessionNow(false);
             renderExamQuestion();
             toast("Unmarked for Review (answer kept).");
           } else {
             r.marked = true;
             if (activeSession.currentIdx < activeSession.questions.length - 1) activeSession.currentIdx++;
+            saveActiveSessionNow(false);
             renderExamQuestion();
           }
         });
@@ -5913,15 +7154,18 @@ function doPost(e) {
           r.checked = false;
           r.marked = false;
           r.confidence = null;
+          saveActiveSessionNow(false);
           renderExamQuestion();
           toast("Cleared response & review flag.");
         });
         $("prevQBtn").addEventListener("click", () => {
-          if (activeSession.currentIdx > 0) { activeSession.currentIdx--; renderExamQuestion(); }
+          if (activeSession.currentIdx > 0) { activeSession.currentIdx--; saveActiveSessionNow(false); renderExamQuestion(); }
         });
         $("saveNextBtn").addEventListener("click", () => {
+          saveActiveSessionNow(false);
           if (activeSession.currentIdx < activeSession.questions.length - 1) {
             activeSession.currentIdx++;
+            saveActiveSessionNow(false);
             renderExamQuestion();
           } else {
             toast("Saved (last question).");
@@ -5930,25 +7174,46 @@ function doPost(e) {
         $("practiceCheckBtn").addEventListener("click", () => {
           const q = activeSession.questions[activeSession.currentIdx];
           activeSession.responses[q.id].checked = true;
+          saveActiveSessionNow(false);
           renderExamQuestion();
         });
         document.querySelectorAll(".conf-chip").forEach((c) => {
           c.addEventListener("click", () => {
             const r = activeSession.responses[activeSession.questions[activeSession.currentIdx].id];
             r.confidence = r.confidence === c.dataset.conf ? null : c.dataset.conf;
+            saveActiveSessionNow(false);
             renderExamQuestion();
           });
         });
+
+        // History screen controls
+        const hvSwitch = $("historyViewSwitch");
+        if (hvSwitch) {
+          hvSwitch.addEventListener("click", (e) => {
+            const btn = e.target.closest("button[data-hview]");
+            if (!btn) return;
+            historyViewMode = btn.dataset.hview === "grouped" ? "grouped" : "timeline";
+            hvSwitch.querySelectorAll("button[data-hview]").forEach((b) => {
+              b.classList.toggle("active", b === btn);
+            });
+            renderHistoryScreen();
+          });
+        }
+        if ($("histSearchInput")) $("histSearchInput").addEventListener("input", renderHistoryScreen);
+        if ($("histTypeFilter")) $("histTypeFilter").addEventListener("change", renderHistoryScreen);
+        if ($("histSortSelect")) $("histSortSelect").addEventListener("change", renderHistoryScreen);
 
         // Review screen
         $("rfStatus").addEventListener("change", renderReviewList);
         $("rfTag").addEventListener("change", renderReviewList);
         $("reviewExportBtn").addEventListener("click", () => openExportModal("session"));
         $("backToBuilderBtn").addEventListener("click", () => showScreen("builder"));
+        $("backToHistoryBtn").addEventListener("click", () => showScreen("history"));
+        $("reattemptFullBtn").addEventListener("click", () => {
+          if (reviewSession) launchSessionReattempt(reviewSession, false);
+        });
         $("reattemptWrongBtn").addEventListener("click", () => {
-          const wrongQs = activeSession.questions.filter((q) => evalSessionOutcome(q) === "Incorrect");
-          if (!wrongQs.length) { toast("No incorrect questions to re-attempt!"); return; }
-          startCustomTest(wrongQs, `Re-attempt Wrong (${wrongQs.length} Qs)`);
+          if (reviewSession) launchSessionReattempt(reviewSession, true);
         });
 
         // Mistake Bank & Data Manager
@@ -5961,11 +7226,15 @@ function doPost(e) {
 
         $("backupProgressBtn").addEventListener("click", () => {
           const payload = {
+            version: 4,
             exportedAt: new Date().toISOString(),
             history: Array.from(historyMap.values()),
-            volatileTopics: volatileTopicsMap
+            volatileTopics: volatileTopicsMap,
+            sessions: completedSessions,
+            savedModules: savedModules
           };
           downloadFile(JSON.stringify(payload, null, 2), "inicet-progress-backup.json", "application/json");
+          toast(`Exported ${payload.history.length} Q stats, ${payload.sessions.length} tests & ${payload.savedModules.length} modules.`);
         });
         $("restoreProgressBtn").addEventListener("click", () => $("restoreProgressInput").click());
         $("restoreProgressInput").addEventListener("change", async (e) => {
@@ -5973,19 +7242,52 @@ function doPost(e) {
           if (!f) return;
           try {
             const parsed = JSON.parse(await f.text());
-            if (!parsed || !Array.isArray(parsed.history)) throw new Error("Invalid backup format.");
-            const merged = parsed.history.map((item) => {
-              const existing = historyMap.get(item.id);
-              return existing ? mergeHistoryRecord(existing, item) : normalizeHistoryRecord(item);
-            });
-            await idbPutBatch("history", merged, 50);
+            const hasHist = parsed && Array.isArray(parsed.history);
+            const hasSess = parsed && Array.isArray(parsed.sessions);
+            const hasMods = parsed && Array.isArray(parsed.savedModules);
+            if (!hasHist && !hasSess && !hasMods) throw new Error("Invalid backup format.");
+
+            let mergedHistCount = 0;
+            if (hasHist) {
+              const merged = parsed.history.map((item) => {
+                const existing = historyMap.get(item.id);
+                return existing ? mergeHistoryRecord(existing, item) : normalizeHistoryRecord(item);
+              });
+              if (merged.length) await idbPutBatch("history", merged, 50);
+              mergedHistCount = merged.length;
+            }
             if (parsed.volatileTopics) {
               volatileTopicsMap = mergeVolatileTopics(volatileTopicsMap, parsed.volatileTopics);
               persistVolatileTopics();
             }
+
+            let mergedSessCount = 0;
+            if (hasSess) {
+              let delChanged = false;
+              parsed.sessions.forEach((s) => {
+                if (s && s.id && deletedSessionsMap[s.id]) {
+                  delete deletedSessionsMap[s.id];
+                  delChanged = true;
+                }
+              });
+              if (delChanged) persistDeletedSessions();
+              const mergedSessions = mergeSessionsByKey(completedSessions, parsed.sessions, null);
+              if (mergedSessions.length) await idbPutBatch("sessions", mergedSessions, 50);
+              mergedSessCount = parsed.sessions.filter((s) => s && s.id && Array.isArray(s.questions)).length;
+            }
+
+            let mergedModCount = 0;
+            if (hasMods) {
+              savedModules = mergeSavedModulesByCode(savedModules, parsed.savedModules);
+              persistSavedModules();
+              mergedModCount = parsed.savedModules.filter((m) => m && m.code && m.spec).length;
+            }
+
             await loadBankFromDB();
             renderMistakeBank();
-            toast(`Merged ${merged.length} progress records!`);
+            renderHistoryScreen();
+            renderModulesScreen();
+            toast(`Merged ${mergedHistCount} Q records, ${mergedSessCount} tests & ${mergedModCount} modules!`);
           } catch (err) {
             toast(`Restore failed: ${err.message}`);
           }
@@ -6000,9 +7302,16 @@ function doPost(e) {
             await idbClear("sessions");
             volatileTopicsMap = {};
             persistVolatileTopics();
+            deletedSessionsMap = {};
+            persistDeletedSessions();
+            stopExamTimer();
             activeSession = null;
+            reviewSession = null;
+            completedSessions = [];
+            await clearSavedActiveSession();
             await loadBankFromDB();
             renderMistakeBank();
+            renderHistoryScreen();
             toast("Q-Bank cleared.");
           });
         });
@@ -6041,6 +7350,23 @@ function doPost(e) {
         });
 
         document.addEventListener("keydown", handleExamKeydown);
+
+        // Background / refresh lifecycle persistence
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "hidden" && activeSession && activeSession.status === "active") {
+            saveActiveSessionNow(false);
+          }
+        });
+        window.addEventListener("pagehide", () => {
+          if (activeSession && activeSession.status === "active") saveActiveSessionNow(true);
+        });
+        window.addEventListener("beforeunload", (e) => {
+          if (activeSession && activeSession.status === "active") {
+            saveActiveSessionNow(true);
+            e.preventDefault();
+            e.returnValue = "";
+          }
+        });
       }
 
       window.addEventListener("DOMContentLoaded", async () => {
@@ -6050,11 +7376,13 @@ function doPost(e) {
           loadSavedModules();
           persistSavedModules();
           loadVolatileTopics();
+          loadDeletedSessions();
           db = await openDB();
           bindEvents();
           populateSyncInputs();
           await loadBankFromDB();
-          showScreen("builder");
+          const restored = await restoreActiveSessionOnBoot();
+          if (!restored) showScreen("builder");
 
           const cfg = loadSyncConfig();
           if (cfg.url && cfg.pin && cfg.auto !== false) {
